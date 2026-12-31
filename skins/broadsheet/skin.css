@@ -174,12 +174,12 @@ html[data-skin="broadsheet"] .site-nav-list {
   justify-content: center;
   margin: 0;
   padding: 0.25rem 0;
-  font-size: 1.125rem;
+  letter-spacing: 0.03em;
   list-style: none;
 }
 
 html[data-skin="broadsheet"] .site-nav-item {
-  padding: 0 0.25rem;
+  padding: 0 0.125rem;
 }
 
 html[data-skin="broadsheet"] .site-nav-item + .site-nav-item {
@@ -264,8 +264,9 @@ html[data-skin="broadsheet"] .items[data-latest]::before {
   font-size: 1.0625rem;
   line-height: 1.2;
   content: "Latest entry " attr(data-latest) " \00a0\00b7\00a0  "
-    counter(broadsheet-n) " entries" / "";
+    counter(broadsheet-n) "\00a0 entries" / "";
   text-align: center;
+  text-wrap: balance;
 }
 
 html[data-skin="broadsheet"] .item {
@@ -650,7 +651,7 @@ html[data-skin="broadsheet"] .skin-picker-list {
   list-style: none;
 }
 
-html[data-skin="broadsheet"] .skin-picker-item + .skin-picker-item::before {
+html[data-skin="broadsheet"] .skin-picker-item:not(:last-child)::after {
   content: "\00b7" / "";
 }
 
@@ -665,6 +666,13 @@ html[data-skin="broadsheet"] .skin-picker-link[aria-current] {
   font-weight: 700;
 }
 
+/* The nav wraps here, so a rule would start a row. */
+@media (max-width: 22em) {
+  html[data-skin="broadsheet"] .site-nav-item + .site-nav-item {
+    border-left: 0;
+  }
+}
+
 /* 2 columns or more */
 
 @media (min-width: 48em) {
@@ -676,6 +684,11 @@ html[data-skin="broadsheet"] .skin-picker-link[aria-current] {
     position: absolute;
     top: 0.25rem;
     right: 0;
+  }
+
+  html[data-skin="broadsheet"] .site-nav-list {
+    font-size: 1.125rem;
+    letter-spacing: 0.06em;
   }
 
   html[data-skin="broadsheet"] .site-nav-item {

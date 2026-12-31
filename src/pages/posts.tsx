@@ -1,121 +1,62 @@
-import { NextPage } from 'next';
-import {
-  Anchor,
-  Box,
-  Card,
-  CardBody,
-  CardHeader,
-  CardFooter,
-  Grid,
-  ResponsiveContext,
-  Text,
-} from 'grommet';
-
-import { formatDate } from '../utils';
 import { appTitle } from '../constants';
+import { EditorPortal } from '../components/EditorRoot';
 import { PostsPageEditModal } from '../components/editModals/posts';
-import { LoadingErrorOrRender } from '../components/LoadingErrorOrRender';
 import { SeoHead } from '../components/SeoHead';
-import { VisuallyHiddenH1 } from '../components/VisuallyHidden';
+import { DateMeta, ItemList, ItemTitle } from '../components/site/ItemList';
+import { Page } from '../components/site/Page';
+import { SitePage } from '../components/site/types';
 import { useState as useEditModeState } from '../contexts/EditModeState';
 import getStaticPropsFactory from '../graphql/getStaticPropsFactory';
 import {
   useFetchPostsQuery,
-  FetchPostsQuery,
   FetchPostsDocument,
 } from '../graphql/generated/ops';
 
-const Posts: NextPage = () => {
-  const { data, loading, error } = useFetchPostsQuery();
+const Posts: SitePage = () => {
+  const { data, error } = useFetchPostsQuery();
   const [editModeState] = useEditModeState();
+  const page = data?.postsPage;
 
   return (
     <>
       <SeoHead
         title={`${appTitle} - posts`}
-        description={data?.postsPage.summary || ''}
+        description={page?.summary || ''}
         path="/posts"
       />
-      <LoadingErrorOrRender<FetchPostsQuery>
+      <Page
+        name="posts"
+        title="posts"
+        summary={page?.summary}
         error={error}
-        isLoading={loading}
-        queryResult={data}
-        render={({ queryResult }) => {
-          const postsPageData = queryResult.postsPage;
-          const { posts, summary } = postsPageData;
-
-          return (
-            <ResponsiveContext.Consumer>
-              {responsive => {
-                const isMobile = responsive === 'small';
-
-                return (
-                  <>
-                    <VisuallyHiddenH1>posts</VisuallyHiddenH1>
-                    <Grid
-                      columns={[isMobile ? 'auto' : 'auto']}
-                      margin={{ horizontal: 'large' }}>
-                      <Box
-                        direction="column"
-                        align="center"
-                        height="small"
-                        pad="xlarge">
-                        <Text textAlign="center" size="large">
-                          {summary || ''}
-                        </Text>
-                      </Box>
-                      <Grid
-                        fill="horizontal"
-                        gap="large"
-                        rows="auto"
-                        columns={['flex']}
-                        justify="center">
-                        {posts &&
-                          posts.map(post => (
-                            <Card
-                              key={post.id}
-                              height="full"
-                              width={isMobile ? 'auto' : 'full'}
-                              background="light-1">
-                              <CardHeader alignSelf="center" pad="large">
-                                <Anchor
-                                  href={post.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  label={post.title}
-                                  size="xlarge"
-                                  style={{ textAlign: 'center' }}
-                                />
-                              </CardHeader>
-                              <CardBody pad="medium">
-                                <Text textAlign="justify" size="medium">
-                                  {post.snippet || ''}
-                                </Text>
-                              </CardBody>
-                              <CardFooter
-                                pad={{ horizontal: 'small' }}
-                                background="light-2">
-                                <div>
-                                  {formatDate(post.originalPublishDate)}
-                                </div>
-                              </CardFooter>
-                            </Card>
-                          ))}
-                      </Grid>
-                    </Grid>
-                    {editModeState.showModal && (
-                      <PostsPageEditModal initialValues={postsPageData} />
-                    )}
-                  </>
-                );
-              }}
-            </ResponsiveContext.Consumer>
-          );
-        }}
-      />
+        isLoading={!page}>
+        {page && (
+          <ItemList
+            items={page.posts.map(post => ({
+              id: post.id,
+              date: post.originalPublishDate,
+              text: post.snippet,
+              body: (
+                <>
+                  <ItemTitle title={post.title} url={post.url} kind="post" />
+                  {post.snippet && <p className="item-text">{post.snippet}</p>}
+                  <DateMeta date={post.originalPublishDate} />
+                </>
+              ),
+            }))}
+          />
+        )}
+      </Page>
+      {page && !error && editModeState.showModal && (
+        <EditorPortal>
+          <PostsPageEditModal initialValues={page} />
+        </EditorPortal>
+      )}
     </>
   );
 };
+
+Posts.pageName = 'posts';
 
 export const getStaticProps = getStaticPropsFactory(FetchPostsDocument);
 

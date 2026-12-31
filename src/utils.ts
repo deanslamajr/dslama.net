@@ -2,6 +2,7 @@ import { HTTP_PROTOCOLS, isAllowedUrl } from './contentPolicy';
 
 export {
   formatDate,
+  isoDate,
   transformGqlDateForDateInput,
   transformDateInputValueToGqlDate,
 } from './dates';

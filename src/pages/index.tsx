@@ -1,125 +1,109 @@
-import { NextPage } from 'next';
-import Markdown from 'markdown-to-jsx';
-
-import {
-  BackgroundImage,
-  BioCard,
-  Container,
-  LinkAnchor,
-  LinkItem,
-  LinksContainer,
-  LogoContainer,
-} from '../components/About.styles';
-
 import { appTitle } from '../constants';
+import { LINK_PROTOCOLS, safeUrl } from '../contentPolicy';
 import { toPlainText } from '../text';
-import { HTTP_PROTOCOLS, LINK_PROTOCOLS, isAllowedUrl } from '../contentPolicy';
-
-import { LoadingErrorOrRender } from '../components/LoadingErrorOrRender';
-import { SeoHead } from '../components/SeoHead';
-import { Header } from '../components/header';
 import { AboutPageEditModal } from '../components/editModals/about';
-
+import { EditorPortal } from '../components/EditorRoot';
+import { SeoHead } from '../components/SeoHead';
+import { Bio } from '../components/site/Bio';
+import { cssVars } from '../components/site/cssVars';
+import { ExternalLink } from '../components/site/ExternalLink';
+import { Page } from '../components/site/Page';
+import { SitePage } from '../components/site/types';
 import { useState as useEditModeState } from '../contexts/EditModeState';
-
 import getStaticPropsFactory from '../graphql/getStaticPropsFactory';
 import {
   useFetchAboutQuery,
-  FetchAboutQuery,
   FetchAboutDocument,
+  FetchAboutQuery,
 } from '../graphql/generated/ops';
 
-// Relative paths and URLs with an allowed protocol pass. Anything else is dropped.
-const isSafe = (value: string | undefined, protocols: string[]): boolean =>
-  Boolean(value) &&
-  (((value as string).startsWith('/') && !(value as string).startsWith('//')) ||
-    isAllowedUrl(value as string, protocols));
+type AboutLink = FetchAboutQuery['aboutPage']['links'][number];
 
-const SafeLink: React.FC<{
-  href?: string;
-  title?: string;
-  children?: React.ReactNode;
-}> = ({ href, title, children }) => (
-  <a
-    href={isSafe(href, LINK_PROTOCOLS) ? href : undefined}
-    title={title}
-    target="_blank"
-    rel="noopener noreferrer">
-    {children}
-  </a>
-);
+// Percent-encode characters that could end the url('...') token.
+const toCssUrl = (value: string) =>
+  `url('${value.replace(
+    /["'()\\\s]/g,
+    c => `%${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0')}`
+  )}')`;
 
-const SafeImage: React.FC<{ src?: string; alt?: string; title?: string }> = ({
-  src,
-  alt,
-  title,
-}) =>
-  isSafe(src, HTTP_PROTOCOLS) ? (
-    <img src={src} alt={alt || ''} title={title} />
+const Picture: React.FC<{ url: string }> = ({ url }) => {
+  const src = safeUrl(url);
+  return src ? (
+    <div
+      className="about-picture"
+      style={cssVars({ '--picture': toCssUrl(src) })}>
+      <img
+        className="about-picture-img"
+        src={src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
   ) : null;
-
-const markdownOptions = {
-  disableParsingRawHTML: true,
-  forceBlock: true,
-  overrides: { a: { component: SafeLink }, img: { component: SafeImage } },
 };
 
-const Home: NextPage = () => {
-  const { data, loading, error } = useFetchAboutQuery();
+const ProfileLink: React.FC<{ link: AboutLink }> = ({ link }) => {
+  const href = safeUrl(link.url, LINK_PROTOCOLS);
+  return href ? (
+    <ExternalLink className="link" href={href} kind="profile">
+      {link.name}
+    </ExternalLink>
+  ) : (
+    <>{link.name}</>
+  );
+};
+
+const Home: SitePage = () => {
+  const { data, error } = useFetchAboutQuery();
   const [editModeState] = useEditModeState();
+  const page = data?.aboutPage;
 
   return (
     <>
       <SeoHead
         title={appTitle}
-        description={toPlainText(data?.aboutPage.bio || '')}
+        description={toPlainText(page?.bio || '')}
         path="/"
       />
-      <LoadingErrorOrRender<FetchAboutQuery>
+      <Page
+        name="about"
+        title="about"
+        summary={page?.title}
         error={error}
-        isLoading={loading}
-        queryResult={data}
-        render={({ queryResult }) => {
-          return (
-            <div>
-              <Container>
-                <Header summary={queryResult.aboutPage.title || ''} />
-                <LogoContainer>
-                  <BackgroundImage
-                    $imageUrl={queryResult.aboutPage.pictureURL || ''}
-                  />
-                </LogoContainer>
-                {queryResult.aboutPage.links.length > 0 && (
-                  <LinksContainer>
-                    {queryResult.aboutPage.links.map(({ id, name, url }) => (
-                      <LinkItem key={id}>
-                        <LinkAnchor
-                          href={url || ''}
-                          target="_blank"
-                          rel="noopener noreferrer">
-                          {name}
-                        </LinkAnchor>
-                      </LinkItem>
-                    ))}
-                  </LinksContainer>
-                )}
-                <BioCard>
-                  <Markdown options={markdownOptions}>
-                    {queryResult.aboutPage.bio || ''}
-                  </Markdown>
-                </BioCard>
-              </Container>
-
-              {editModeState.showModal && (
-                <AboutPageEditModal initialValues={queryResult} />
-              )}
-            </div>
-          );
-        }}
-      />
+        isLoading={!page}>
+        {page && (
+          <>
+            <Picture url={page.pictureURL} />
+            {page.links.length > 0 && (
+              <ul
+                className="about-links"
+                data-count={page.links.length}
+                style={cssVars({ '--n': page.links.length })}>
+                {page.links.map((link, index) => (
+                  <li
+                    key={link.id}
+                    className="about-link"
+                    style={cssVars({ '--i': index })}>
+                    <ProfileLink link={link} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Bio markdown={page.bio} />
+          </>
+        )}
+      </Page>
+      {data && !error && editModeState.showModal && (
+        <EditorPortal>
+          <AboutPageEditModal initialValues={data} />
+        </EditorPortal>
+      )}
     </>
   );
 };
+
+Home.pageName = 'about';
 
 export const getStaticProps = getStaticPropsFactory(FetchAboutDocument);
 

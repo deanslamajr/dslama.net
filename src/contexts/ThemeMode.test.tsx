@@ -5,7 +5,6 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { ThemeModeProvider, useThemeMode } from './ThemeMode';
-import defaultTheme from '../defaultTheme';
 
 const Probe = () => {
   const { mode, toggle } = useThemeMode();
@@ -18,7 +17,7 @@ const Probe = () => {
 
 const renderProbe = () =>
   render(
-    <ThemeModeProvider theme={defaultTheme}>
+    <ThemeModeProvider>
       <Probe />
     </ThemeModeProvider>
   );
@@ -49,6 +48,7 @@ it('stores the toggled mode and prefers it over the system setting', () => {
 
   expect(screen.getByRole('button').textContent).toBe('light');
   expect(window.localStorage.getItem('themeMode')).toBe('light');
+  expect(document.documentElement.dataset.mode).toBe('light');
 });
 
 it('uses a stored choice on the next visit', () => {

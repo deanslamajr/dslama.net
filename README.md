@@ -68,6 +68,16 @@ To add a skin:
 
 `skin-boot.js` runs before the first paint. It takes the skin from `?skin=`, then from the stored choice, and then uses the `house` skin. Without JavaScript, the page shows the `house` skin.
 
+### Skin picker
+
+The footer can list the skins by name. It is off by default. To turn it on, set `NEXT_PUBLIC_SKIN_PICKER=1` before `npm run build` or `npm run dev`. The value is fixed at build time.
+
+### Skin lab
+
+`npm run dev`, then open `/skin-lab?skin=<id>`. The lab shows the four pages and the 404 page of one skin in frames that are 1280 px wide (scaled to fit) and 390 px wide. A production build answers 404 for `/skin-lab`.
+
+The frames load the real routes with `?skin=<id>`, and the boot script stores that choice. So the skin that you view in the lab becomes your own choice on that dev server, until you choose another. The light and dark switch, which shows only for a skin with both modes, stores the mode in the same way as the toggle on the site.
+
 ## Edit mode
 
 1. Open a page, for example `/` or `/posts`.

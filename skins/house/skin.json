@@ -2,10 +2,10 @@
   "contract": 1,
   "id": "house",
   "name": "House",
-  "era": "Today",
+  "era": "House",
   "year": 2026,
   "modes": ["light", "dark"],
   "status": "draft",
   "fonts": [],
-  "notes": "The everyday look of the site, in light and dark."
+  "notes": "The everyday look of the site, in light and dark: a flat bar, one column of cards and the system Helvetica."
 }

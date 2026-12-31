@@ -51,6 +51,8 @@ html[data-skin="homestead"] {
 html[data-skin="homestead"] body {
   background-color: var(--s-tile);
   background-image:
+    radial-gradient(ellipse 1.5px 8px at 70px 100px, #ffffff, transparent),
+    radial-gradient(ellipse 8px 1.5px at 70px 100px, #ffffff, transparent),
     radial-gradient(circle at 22px 31px, #ffffff 1px, transparent 1.6px),
     radial-gradient(circle at 88px 74px, #ffffff 0.6px, transparent 1.2px),
     radial-gradient(circle at 61px 17px, #ffff99 1px, transparent 1.6px),
@@ -58,6 +60,8 @@ html[data-skin="homestead"] body {
     radial-gradient(circle at 118px 96px, #99ccff 1.2px, transparent 2px),
     radial-gradient(circle at 45px 128px, #99ccff 0.6px, transparent 1.2px);
   background-size:
+    150px 150px,
+    150px 150px,
     120px 120px,
     120px 120px,
     90px 90px,
@@ -65,6 +69,8 @@ html[data-skin="homestead"] body {
     150px 150px,
     150px 150px;
   background-position:
+    10px 60px,
+    10px 60px,
     0 0,
     0 0,
     40px 15px,
@@ -287,7 +293,6 @@ html[data-skin="homestead"] .page-summary {
 
 html[data-skin="homestead"] .ornament--page-bottom {
   display: flex;
-  align-items: center;
   justify-content: center;
   min-height: 1.75rem;
   margin-top: 1.5rem;
@@ -301,12 +306,12 @@ html[data-skin="homestead"] .ornament--page-bottom {
 html[data-skin="homestead"] .ornament--page-bottom::before {
   content: "UNDER CONSTRUCTION";
   content: "UNDER CONSTRUCTION" / "";
-  padding: 0.125rem 0.75rem;
+  padding: 0.25rem 0.5rem;
   color: #ffcc00;
   background: #000000;
   font-size: 0.9375rem;
   font-weight: bold;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
 }
 
 /* ---------- About ---------- */
@@ -513,7 +518,7 @@ html[data-skin="homestead"] .item-quote {
 
 html[data-skin="homestead"] .item-quote p {
   margin: 0;
-  white-space: pre-line;
+  white-space: pre-wrap;
 }
 
 html[data-skin="homestead"] .item-quote h2,
@@ -593,6 +598,10 @@ html[data-skin="homestead"] .site-busy {
   border: 2px outset var(--s-face);
 }
 
+html[data-skin="homestead"] .ornament--status {
+  margin-left: 0.375rem;
+}
+
 html[data-skin="homestead"] .ornament--busy {
   width: 1.5rem;
   height: 1.5rem;
@@ -613,9 +622,9 @@ html[data-skin="homestead"] .skin-picker-list {
   gap: 0 0.5rem;
 }
 
-html[data-skin="homestead"] .skin-picker-item + .skin-picker-item::before {
-  content: "| ";
-  content: "| " / "";
+html[data-skin="homestead"] .skin-picker-item:not(:last-child)::after {
+  content: " |";
+  content: " |" / "";
 }
 
 html[data-skin="homestead"] .skin-picker-link {

@@ -235,6 +235,7 @@ html[data-skin="weblog"] .ornament--foot::after {
   outline: 1px solid #ffffff;
   outline-offset: -2px;
   color: #ffffff;
+  font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
   font-size: 0.5625rem;
   font-weight: bold;
   line-height: 0.8125rem;
@@ -245,7 +246,7 @@ html[data-skin="weblog"] .ornament--foot::after {
 html[data-skin="weblog"] .ornament--foot::before {
   content: "CSS  hand made" / "";
   padding-left: 0.25rem;
-  background: linear-gradient(90deg, #ff6600 1.75rem, #898e79 1.75rem);
+  background: linear-gradient(90deg, #ff6600 1.625rem, #898e79 1.625rem);
 }
 
 html[data-skin="weblog"] .ornament--foot::after {

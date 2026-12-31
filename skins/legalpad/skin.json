@@ -1,0 +1,11 @@
+{
+  "contract": 1,
+  "id": "legalpad",
+  "name": "Yellow legal pad",
+  "era": "Skeuomorphic",
+  "year": 2011,
+  "modes": ["light"],
+  "status": "draft",
+  "fonts": [],
+  "notes": "The skeuomorphic years around 2011, when an app looked like the object that it replaced. This one is a yellow legal pad: ruled lines, a red margin, a binding strip and notes in marker. The writing sits on the lines, as on paper."
+}

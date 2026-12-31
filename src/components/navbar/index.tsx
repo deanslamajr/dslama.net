@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { siteTitle } from '../../constants';
 import { useState as useEditModeState } from '../../contexts/EditModeState';
+import { hasModeToggle, useSkin } from '../../contexts/Skin';
 import { useThemeMode } from '../../contexts/ThemeMode';
 import {
   useFetchViewerQuery,
@@ -63,7 +64,9 @@ const LogoutButton: React.FC = () => {
 };
 
 const ModeToggle: React.FC = () => {
+  const { skin } = useSkin();
   const { mode, toggle } = useThemeMode();
+  if (!hasModeToggle(skin)) return null;
   const target = mode === 'dark' ? 'light' : 'dark';
 
   return (

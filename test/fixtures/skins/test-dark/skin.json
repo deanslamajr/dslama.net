@@ -1,0 +1,19 @@
+{
+  "contract": 1,
+  "id": "test-dark",
+  "name": "Test dark",
+  "era": "Test era",
+  "year": 1984,
+  "modes": ["dark"],
+  "status": "draft",
+  "fonts": [
+    {
+      "family": "test-dark-mono",
+      "file": "assets/mono.woff2",
+      "weight": "400",
+      "style": "normal",
+      "license": "OFL-1.1"
+    }
+  ],
+  "notes": "A skin with one mode, for the loader tests only."
+}

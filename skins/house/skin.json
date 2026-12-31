@@ -1,0 +1,11 @@
+{
+  "contract": 1,
+  "id": "house",
+  "name": "House",
+  "era": "Today",
+  "year": 2026,
+  "modes": ["light", "dark"],
+  "status": "draft",
+  "fonts": [],
+  "notes": "The everyday look of the site, in light and dark."
+}

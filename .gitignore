@@ -8,6 +8,11 @@ npm-debug.log
 # gql codegen
 src/graphql/generated
 
+# skins build output (scripts/build-skins.js)
+public/skins
+public/skin-boot.js
+src/generated
+
 # secrets
 .env
 # typescript incremental build info

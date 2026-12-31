@@ -7,12 +7,11 @@ import { createGlobalStyle } from 'styled-components';
 
 import { useApollo } from '../graphql/useApollo';
 import { Provider as EditModeProvider } from '../contexts/EditModeState';
+import { SkinProvider } from '../contexts/Skin';
 import { ThemeModeProvider } from '../contexts/ThemeMode';
 import { EditorRoot } from '../components/EditorRoot';
 import { SiteShell } from '../components/site/SiteShell';
 import { SitePage } from '../components/site/types';
-
-import '../../skins/base.css';
 
 const ReducedMotion = createGlobalStyle`
   @media (prefers-reduced-motion: reduce) {
@@ -42,7 +41,7 @@ const MyApp: React.FC<AppProps<PageProps>> = ({ Component, pageProps }) => {
   }, []);
 
   return (
-    <>
+    <SkinProvider>
       <Head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -77,7 +76,7 @@ const MyApp: React.FC<AppProps<PageProps>> = ({ Component, pageProps }) => {
           </EditModeProvider>
         </ApolloProvider>
       </ThemeModeProvider>
-    </>
+    </SkinProvider>
   );
 };
 

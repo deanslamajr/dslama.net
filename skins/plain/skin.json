@@ -1,0 +1,11 @@
+{
+  "contract": 1,
+  "id": "plain",
+  "name": "Plain HTML 1.0",
+  "era": "First web",
+  "year": 1993,
+  "modes": ["light"],
+  "status": "draft",
+  "fonts": [],
+  "notes": "A page of the first web, about 1993. The browser chose everything: a gray ground, a serif face, blue underlined links and a rule between parts. The author wrote headings, lists and links, and nothing else existed."
+}

@@ -6,7 +6,7 @@
 
 /* Tokens */
 
-html[data-skin='weblog'] {
+html[data-skin="weblog"] {
   --s-desk: #d8d8cc;
   --s-paper: #ffffff;
   --s-side: #f3f3ec;
@@ -16,20 +16,20 @@ html[data-skin='weblog'] {
   --s-meta: #666666;
   --s-hover: #b84a00;
   --s-rule: 1px dotted #999999;
-  --s-serif: Georgia, 'Times New Roman', 'DejaVu Serif', serif;
-  --s-sans: Verdana, Geneva, 'DejaVu Sans', 'Bitstream Vera Sans', sans-serif;
-  --s-mono: 'Courier New', Courier, 'Liberation Mono', monospace;
+  --s-serif: Georgia, "Times New Roman", "DejaVu Serif", serif;
+  --s-sans: Verdana, Geneva, "DejaVu Sans", "Bitstream Vera Sans", sans-serif;
+  --s-mono: "Courier New", Courier, "Liberation Mono", monospace;
   color-scheme: light;
   background: var(--s-desk);
 }
 
-html[data-skin='weblog'] body {
+html[data-skin="weblog"] body {
   background: var(--s-desk);
 }
 
 /* Wrapper: one column on a phone, three columns from 48em. */
 
-html[data-skin='weblog'] .site {
+html[data-skin="weblog"] .site {
   max-width: 60rem;
   margin: 0 auto;
   border: 1px solid #999999;
@@ -44,41 +44,41 @@ html[data-skin='weblog'] .site {
 
 /* Links, buttons and focus */
 
-html[data-skin='weblog'] .site a {
+html[data-skin="weblog"] .site a {
   color: var(--s-link);
   text-decoration: underline;
 }
 
-html[data-skin='weblog'] .site a:visited {
+html[data-skin="weblog"] .site a:visited {
   color: var(--s-visited);
 }
 
-html[data-skin='weblog'] .site a:hover {
+html[data-skin="weblog"] .site a:hover {
   color: var(--s-hover);
 }
 
-html[data-skin='weblog'] .site a:focus-visible,
-html[data-skin='weblog'] .site button:focus-visible,
-html[data-skin='weblog'] .site .page:focus-visible {
+html[data-skin="weblog"] .site a:focus-visible,
+html[data-skin="weblog"] .site button:focus-visible,
+html[data-skin="weblog"] .site .page:focus-visible {
   outline: 2px solid var(--s-hover);
   outline-offset: 2px;
 }
 
-html[data-skin='weblog'] .site .skip-link:focus {
+html[data-skin="weblog"] .site .skip-link:focus {
   z-index: 20;
   background: var(--s-paper);
 }
 
 /* Banner */
 
-html[data-skin='weblog'] .site-head {
+html[data-skin="weblog"] .site-head {
   position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-html[data-skin='weblog'] .site-title {
+html[data-skin="weblog"] .site-title {
   display: block;
   width: 100%;
   min-height: 1.75rem;
@@ -95,8 +95,8 @@ html[data-skin='weblog'] .site-title {
   cursor: pointer;
 }
 
-html[data-skin='weblog'] .site-title::after {
-  content: 'a weblog' / '';
+html[data-skin="weblog"] .site-title::after {
+  content: "a weblog" / "";
   display: block;
   margin-top: 0.25rem;
   font-family: var(--s-sans);
@@ -105,7 +105,7 @@ html[data-skin='weblog'] .site-title::after {
   text-transform: uppercase;
 }
 
-html[data-skin='weblog'] .site-logout {
+html[data-skin="weblog"] .site-logout {
   position: absolute;
   top: 0;
   right: 0;
@@ -121,16 +121,16 @@ html[data-skin='weblog'] .site-logout {
 }
 
 /* The orange outline does not show on the blue banner, so it is white there. */
-html[data-skin='weblog'] .site .site-title:focus-visible {
+html[data-skin="weblog"] .site .site-title:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: -6px;
 }
 
-html[data-skin='weblog'] .site .site-logout:focus-visible {
+html[data-skin="weblog"] .site .site-logout:focus-visible {
   outline: 2px solid #ffffff;
 }
 
-html[data-skin='weblog'] .ornament--head {
+html[data-skin="weblog"] .ornament--head {
   display: block;
   order: 1;
   height: 0.375rem;
@@ -139,7 +139,7 @@ html[data-skin='weblog'] .ornament--head {
 
 /* Page links: a strip on a phone, a sidebar box from 48em. */
 
-html[data-skin='weblog'] .site-nav {
+html[data-skin="weblog"] .site-nav {
   order: 2;
   padding: 0.25rem 0.625rem;
   border-bottom: var(--s-rule);
@@ -147,7 +147,7 @@ html[data-skin='weblog'] .site-nav {
   font-size: 0.75rem;
 }
 
-html[data-skin='weblog'] .site-nav-list {
+html[data-skin="weblog"] .site-nav-list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -156,42 +156,42 @@ html[data-skin='weblog'] .site-nav-list {
   list-style: none;
 }
 
-html[data-skin='weblog'] .site-nav-item + .site-nav-item::before {
-  content: '|' / '';
+html[data-skin="weblog"] .site-nav-item + .site-nav-item::before {
+  content: "|" / "";
   padding: 0 0.125rem;
   color: var(--s-meta);
 }
 
-html[data-skin='weblog'] .site-nav-link {
+html[data-skin="weblog"] .site-nav-link {
   display: inline-block;
   min-height: 1.75rem;
   padding: 0.375rem 0.25rem;
 }
 
-html[data-skin='weblog'] .site .site-nav-link:visited,
-html[data-skin='weblog'] .site .skin-picker-link:visited {
+html[data-skin="weblog"] .site .site-nav-link:visited,
+html[data-skin="weblog"] .site .skin-picker-link:visited {
   color: var(--s-link);
 }
 
-html[data-skin='weblog'] .site .site-nav-link:hover,
-html[data-skin='weblog'] .site .skin-picker-link:hover {
+html[data-skin="weblog"] .site .site-nav-link:hover,
+html[data-skin="weblog"] .site .skin-picker-link:hover {
   color: var(--s-hover);
 }
 
-html[data-skin='weblog'] .site-nav-link::before,
-html[data-skin='weblog'] .skin-picker-link::before {
-  content: '» ' / '';
+html[data-skin="weblog"] .site-nav-link::before,
+html[data-skin="weblog"] .skin-picker-link::before {
+  content: "» " / "";
 }
 
-html[data-skin='weblog'] .site-nav-link[aria-current='page'],
-html[data-skin='weblog'] .skin-picker-link[aria-current='true'] {
+html[data-skin="weblog"] .site-nav-link[aria-current="page"],
+html[data-skin="weblog"] .skin-picker-link[aria-current="true"] {
   font-weight: bold;
 }
 
 /* Footer column: the skin list and two badges */
 
 /* The badges come below the skin list, though they are first in the markup. */
-html[data-skin='weblog'] .site-foot {
+html[data-skin="weblog"] .site-foot {
   display: flex;
   flex-direction: column;
   padding: 0.625rem;
@@ -200,7 +200,7 @@ html[data-skin='weblog'] .site-foot {
   font-size: 0.75rem;
 }
 
-html[data-skin='weblog'] .skin-picker-list {
+html[data-skin="weblog"] .skin-picker-list {
   display: flex;
   flex-wrap: wrap;
   column-gap: 0.75rem;
@@ -209,26 +209,26 @@ html[data-skin='weblog'] .skin-picker-list {
   list-style: none;
 }
 
-html[data-skin='weblog'] .skin-picker-list::before {
-  content: 'skins' / '';
+html[data-skin="weblog"] .skin-picker-list::before {
+  content: "skins" / "";
   flex-basis: 100%;
 }
 
-html[data-skin='weblog'] .skin-picker-link {
+html[data-skin="weblog"] .skin-picker-link {
   display: inline-block;
   min-height: 1.75rem;
   padding: 0.3125rem 0.125rem;
 }
 
-html[data-skin='weblog'] .ornament--foot {
+html[data-skin="weblog"] .ornament--foot {
   display: flex;
   order: 1;
   flex-wrap: wrap;
   gap: 0.375rem;
 }
 
-html[data-skin='weblog'] .ornament--foot::before,
-html[data-skin='weblog'] .ornament--foot::after {
+html[data-skin="weblog"] .ornament--foot::before,
+html[data-skin="weblog"] .ornament--foot::after {
   width: 5rem;
   height: 0.9375rem;
   border: 1px solid #666666;
@@ -242,21 +242,21 @@ html[data-skin='weblog'] .ornament--foot::after {
   overflow: hidden;
 }
 
-html[data-skin='weblog'] .ornament--foot::before {
-  content: 'CSS  hand made' / '';
+html[data-skin="weblog"] .ornament--foot::before {
+  content: "CSS  hand made" / "";
   padding-left: 0.25rem;
   background: linear-gradient(90deg, #ff6600 1.75rem, #898e79 1.75rem);
 }
 
-html[data-skin='weblog'] .ornament--foot::after {
-  content: 'HTML  no tables' / '';
+html[data-skin="weblog"] .ornament--foot::after {
+  content: "HTML  no tables" / "";
   padding-left: 0.1875rem;
   background: linear-gradient(90deg, #ff6600 1.9375rem, #898e79 1.9375rem);
 }
 
 /* Bottom strip */
 
-html[data-skin='weblog'] .ornament--site-bottom {
+html[data-skin="weblog"] .ornament--site-bottom {
   display: block;
   min-height: 1.5rem;
   border-top: var(--s-rule);
@@ -267,22 +267,22 @@ html[data-skin='weblog'] .ornament--site-bottom {
   text-align: center;
 }
 
-html[data-skin='weblog'] .ornament--site-bottom::before {
-  content: attr(data-title) / '';
+html[data-skin="weblog"] .ornament--site-bottom::before {
+  content: attr(data-title) / "";
 }
 
 /* Page frame */
 
-html[data-skin='weblog'] .page {
+html[data-skin="weblog"] .page {
   min-width: 0;
   padding: 1rem 0.875rem;
 }
 
-html[data-skin='weblog'] .page-head {
+html[data-skin="weblog"] .page-head {
   margin: 0 0 1.25rem;
 }
 
-html[data-skin='weblog'] .page-title {
+html[data-skin="weblog"] .page-title {
   margin: 0;
   padding-bottom: 0.25rem;
   border-bottom: var(--s-rule);
@@ -291,38 +291,38 @@ html[data-skin='weblog'] .page-title {
   font-weight: normal;
 }
 
-html[data-skin='weblog'] .page--not-found .page-title,
-html[data-skin='weblog'] .page--error .page-title {
+html[data-skin="weblog"] .page--not-found .page-title,
+html[data-skin="weblog"] .page--error .page-title {
   font-size: 1.5rem;
 }
 
-html[data-skin='weblog'] .page-summary {
+html[data-skin="weblog"] .page-summary {
   margin: 0.375rem 0 0;
   color: var(--s-meta);
   font-size: 0.75rem;
   font-style: italic;
 }
 
-html[data-skin='weblog'] .page-action {
+html[data-skin="weblog"] .page-action {
   margin: 0;
 }
 
-html[data-skin='weblog'] .page-action::before {
-  content: '« ' / '';
+html[data-skin="weblog"] .page-action::before {
+  content: "« " / "";
 }
 
-html[data-skin='weblog'] .page-action .link {
+html[data-skin="weblog"] .page-action .link {
   display: inline-block;
   min-height: 1.75rem;
 }
 
 /* About */
 
-html[data-skin='weblog'] .page--about {
+html[data-skin="weblog"] .page--about {
   display: flow-root;
 }
 
-html[data-skin='weblog'] .about-picture {
+html[data-skin="weblog"] .about-picture {
   float: right;
   width: 9rem;
   max-width: 40%;
@@ -332,99 +332,99 @@ html[data-skin='weblog'] .about-picture {
   background: #ffffff;
 }
 
-html[data-skin='weblog'] .about-picture-img {
+html[data-skin="weblog"] .about-picture-img {
   display: block;
   width: 100%;
 }
 
-html[data-skin='weblog'] .about-links {
+html[data-skin="weblog"] .about-links {
   margin: 0 0 1rem;
   padding: 0;
   list-style: none;
   font-size: 0.75rem;
 }
 
-html[data-skin='weblog'] .about-links::before {
-  content: 'elsewhere: ' / '';
+html[data-skin="weblog"] .about-links::before {
+  content: "elsewhere: " / "";
   color: var(--s-meta);
 }
 
-html[data-skin='weblog'] .about-link {
+html[data-skin="weblog"] .about-link {
   display: inline;
 }
 
-html[data-skin='weblog'] .about-link + .about-link::before {
-  content: ' | ' / '';
+html[data-skin="weblog"] .about-link + .about-link::before {
+  content: " | " / "";
   color: var(--s-meta);
 }
 
-html[data-skin='weblog'] .about-link .link {
+html[data-skin="weblog"] .about-link .link {
   display: inline-block;
   min-height: 1.5rem;
   padding: 0 0.125rem;
 }
 
-html[data-skin='weblog'] .about-bio p,
-html[data-skin='weblog'] .about-bio ul,
-html[data-skin='weblog'] .about-bio ol,
-html[data-skin='weblog'] .about-bio blockquote,
-html[data-skin='weblog'] .about-bio pre {
+html[data-skin="weblog"] .about-bio p,
+html[data-skin="weblog"] .about-bio ul,
+html[data-skin="weblog"] .about-bio ol,
+html[data-skin="weblog"] .about-bio blockquote,
+html[data-skin="weblog"] .about-bio pre {
   margin: 0 0 0.875rem;
 }
 
-html[data-skin='weblog'] .about-bio h2,
-html[data-skin='weblog'] .about-bio h3,
-html[data-skin='weblog'] .about-bio h4,
-html[data-skin='weblog'] .about-bio h5,
-html[data-skin='weblog'] .about-bio h6 {
+html[data-skin="weblog"] .about-bio h2,
+html[data-skin="weblog"] .about-bio h3,
+html[data-skin="weblog"] .about-bio h4,
+html[data-skin="weblog"] .about-bio h5,
+html[data-skin="weblog"] .about-bio h6 {
   margin: 1.25rem 0 0.5rem;
   border-bottom: var(--s-rule);
   font-family: var(--s-serif);
   font-size: 1rem;
 }
 
-html[data-skin='weblog'] .about-bio ul,
-html[data-skin='weblog'] .about-bio ol {
+html[data-skin="weblog"] .about-bio ul,
+html[data-skin="weblog"] .about-bio ol {
   padding-left: 1.25rem;
 }
 
-html[data-skin='weblog'] .about-bio blockquote {
+html[data-skin="weblog"] .about-bio blockquote {
   padding-left: 0.75rem;
   border-left: 3px solid var(--s-desk);
 }
 
-html[data-skin='weblog'] .about-bio pre {
+html[data-skin="weblog"] .about-bio pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-html[data-skin='weblog'] .about-bio code {
+html[data-skin="weblog"] .about-bio code {
   font-family: var(--s-mono);
   overflow-wrap: anywhere;
 }
 
-html[data-skin='weblog'] .about-bio table {
+html[data-skin="weblog"] .about-bio table {
   display: block;
   max-width: 100%;
   overflow-wrap: anywhere;
   border-collapse: collapse;
 }
 
-html[data-skin='weblog'] .about-bio th,
-html[data-skin='weblog'] .about-bio td {
+html[data-skin="weblog"] .about-bio th,
+html[data-skin="weblog"] .about-bio td {
   padding: 0.125rem 0.375rem;
   border: var(--s-rule);
 }
 
 /* Entries */
 
-html[data-skin='weblog'] .items {
+html[data-skin="weblog"] .items {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-html[data-skin='weblog'] .item {
+html[data-skin="weblog"] .item {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -432,7 +432,7 @@ html[data-skin='weblog'] .item {
 }
 
 /* The date bar */
-html[data-skin='weblog'] .item-meta {
+html[data-skin="weblog"] .item-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -447,18 +447,18 @@ html[data-skin='weblog'] .item-meta {
   font-weight: bold;
 }
 
-html[data-skin='weblog'] .item-author,
-html[data-skin='weblog'] .item-publication {
+html[data-skin="weblog"] .item-author,
+html[data-skin="weblog"] .item-publication {
   min-width: 0;
 }
 
-html[data-skin='weblog'] .item-date::after {
-  content: ' #' / '';
+html[data-skin="weblog"] .item-date::after {
+  content: " #" / "";
   color: var(--s-link);
 }
 
-html[data-skin='weblog'] .page--readings .item[data-first-of-year]::before {
-  content: attr(data-year) / '';
+html[data-skin="weblog"] .page--readings .item[data-first-of-year]::before {
+  content: attr(data-year) / "";
   order: -2;
   align-self: stretch;
   margin-bottom: 0.625rem;
@@ -470,7 +470,7 @@ html[data-skin='weblog'] .page--readings .item[data-first-of-year]::before {
   text-align: right;
 }
 
-html[data-skin='weblog'] .item-title {
+html[data-skin="weblog"] .item-title {
   margin: 0 0 0.25rem;
   font-family: var(--s-serif);
   font-size: 1.125rem;
@@ -479,19 +479,19 @@ html[data-skin='weblog'] .item-title {
   overflow-wrap: anywhere;
 }
 
-html[data-skin='weblog'] .site .item-link {
+html[data-skin="weblog"] .site .item-link {
   text-decoration: none;
 }
 
-html[data-skin='weblog'] .site .item-link:hover,
-html[data-skin='weblog'] .site .item-link:focus-visible {
+html[data-skin="weblog"] .site .item-link:hover,
+html[data-skin="weblog"] .site .item-link:focus-visible {
   text-decoration: underline;
 }
 
 /* An inline block does not take the underline of the title link. */
-html[data-skin='weblog'] .page--posts .item-link::after,
-html[data-skin='weblog'] .page--projects .item-link::after {
-  content: 'at ' attr(data-host) / '';
+html[data-skin="weblog"] .page--posts .item-link::after,
+html[data-skin="weblog"] .page--projects .item-link::after {
+  content: "at " attr(data-host) / "";
   display: inline-block;
   width: 100%;
   color: var(--s-meta);
@@ -499,77 +499,77 @@ html[data-skin='weblog'] .page--projects .item-link::after {
   font-size: 0.6875rem;
 }
 
-html[data-skin='weblog'] .item-lede {
+html[data-skin="weblog"] .item-lede {
   margin: 0.25rem 0 0.5rem;
   font-style: italic;
 }
 
-html[data-skin='weblog'] .item-text {
+html[data-skin="weblog"] .item-text {
   margin: 0.25rem 0 0;
   overflow-wrap: anywhere;
 }
 
-html[data-skin='weblog'] .item-quote {
+html[data-skin="weblog"] .item-quote {
   padding-left: 0.75rem;
   border-left: 3px solid var(--s-desk);
 }
 
-html[data-skin='weblog'] .item-quote p,
-html[data-skin='weblog'] .item-quote ul,
-html[data-skin='weblog'] .item-quote ol,
-html[data-skin='weblog'] .item-quote pre,
-html[data-skin='weblog'] .item-quote h2,
-html[data-skin='weblog'] .item-quote h3,
-html[data-skin='weblog'] .item-quote h4 {
+html[data-skin="weblog"] .item-quote p,
+html[data-skin="weblog"] .item-quote ul,
+html[data-skin="weblog"] .item-quote ol,
+html[data-skin="weblog"] .item-quote pre,
+html[data-skin="weblog"] .item-quote h2,
+html[data-skin="weblog"] .item-quote h3,
+html[data-skin="weblog"] .item-quote h4 {
   margin: 0 0 0.5rem;
 }
 
-html[data-skin='weblog'] .item-quote h2,
-html[data-skin='weblog'] .item-quote h3,
-html[data-skin='weblog'] .item-quote h4 {
+html[data-skin="weblog"] .item-quote h2,
+html[data-skin="weblog"] .item-quote h3,
+html[data-skin="weblog"] .item-quote h4 {
   font-size: 1em;
   font-weight: bold;
 }
 
-html[data-skin='weblog'] .item-quote ul,
-html[data-skin='weblog'] .item-quote ol {
+html[data-skin="weblog"] .item-quote ul,
+html[data-skin="weblog"] .item-quote ol {
   padding-left: 1.25rem;
 }
 
 /* A quote arrives as text. Keep its line breaks. */
-html[data-skin='weblog'] .item-quote p {
+html[data-skin="weblog"] .item-quote p {
   white-space: pre-line;
 }
 
-html[data-skin='weblog'] .item-quote pre {
+html[data-skin="weblog"] .item-quote pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-html[data-skin='weblog'] .item-quote code {
+html[data-skin="weblog"] .item-quote code {
   font-family: var(--s-mono);
 }
 
-html[data-skin='weblog'] .item-found {
+html[data-skin="weblog"] .item-found {
   margin: 0.5rem 0 0;
   color: var(--s-meta);
   font-size: 0.6875rem;
 }
 
-html[data-skin='weblog'] .item-links {
+html[data-skin="weblog"] .item-links {
   margin: 0.5rem 0 0;
   font-size: 0.6875rem;
 }
 
-html[data-skin='weblog'] .item-links::before {
-  content: '[ ' / '';
+html[data-skin="weblog"] .item-links::before {
+  content: "[ " / "";
 }
 
-html[data-skin='weblog'] .item-links::after {
-  content: ' ]' / '';
+html[data-skin="weblog"] .item-links::after {
+  content: " ]" / "";
 }
 
-html[data-skin='weblog'] .item-links .link {
+html[data-skin="weblog"] .item-links .link {
   display: inline-block;
   min-height: 1.5rem;
   padding: 0.125rem;
@@ -577,13 +577,13 @@ html[data-skin='weblog'] .item-links .link {
 
 /* Loading and error states */
 
-html[data-skin='weblog'] .page-status {
+html[data-skin="weblog"] .page-status {
   margin: 0;
   color: var(--s-meta);
   font-style: italic;
 }
 
-html[data-skin='weblog'] .page-status--error {
+html[data-skin="weblog"] .page-status--error {
   padding: 0.625rem;
   border: 1px dotted var(--s-hover);
   background: #fff7ee;
@@ -591,32 +591,32 @@ html[data-skin='weblog'] .page-status--error {
   font-style: normal;
 }
 
-html[data-skin='weblog'] .page-status-detail {
+html[data-skin="weblog"] .page-status-detail {
   display: block;
   font-family: var(--s-mono);
   overflow-wrap: anywhere;
 }
 
-html[data-skin='weblog'] .page-status .ornament--status {
+html[data-skin="weblog"] .page-status .ornament--status {
   display: inline;
 }
 
-html[data-skin='weblog'] .ornament--status::before {
-  content: '...' / '';
+html[data-skin="weblog"] .ornament--status::before {
+  content: "..." / "";
 }
 
-html[data-skin='weblog'] .page-status--error .ornament--status {
+html[data-skin="weblog"] .page-status--error .ornament--status {
   display: none;
 }
 
-html[data-skin='weblog'] .site-busy {
+html[data-skin="weblog"] .site-busy {
   position: fixed;
   top: 0;
   right: 0;
   z-index: 10;
 }
 
-html[data-skin='weblog'] .ornament--busy {
+html[data-skin="weblog"] .ornament--busy {
   display: block;
   padding: 0.125rem 0.5rem;
   background: var(--s-hover);
@@ -625,14 +625,14 @@ html[data-skin='weblog'] .ornament--busy {
   font-weight: bold;
 }
 
-html[data-skin='weblog'] .ornament--busy::before {
-  content: 'loading' / '';
+html[data-skin="weblog"] .ornament--busy::before {
+  content: "loading" / "";
 }
 
 /* Sidebar headings */
 
-html[data-skin='weblog'] .site-nav::before,
-html[data-skin='weblog'] .skin-picker-list::before {
+html[data-skin="weblog"] .site-nav::before,
+html[data-skin="weblog"] .skin-picker-list::before {
   border-bottom: var(--s-rule);
   color: var(--s-meta);
   font-size: 0.6875rem;
@@ -644,7 +644,7 @@ html[data-skin='weblog'] .skin-picker-list::before {
 /* Three columns */
 
 @media (min-width: 48em) {
-  html[data-skin='weblog'] .site {
+  html[data-skin="weblog"] .site {
     display: grid;
     grid-template-columns: 11rem minmax(0, 1fr) 11rem;
     grid-template-rows: auto auto 1fr auto;
@@ -652,7 +652,7 @@ html[data-skin='weblog'] .skin-picker-list::before {
     font-size: 0.8125rem;
   }
 
-  html[data-skin='weblog'] .site-head {
+  html[data-skin="weblog"] .site-head {
     display: grid;
     grid-column: 1 / -1;
     grid-row: 1 / 4;
@@ -660,12 +660,12 @@ html[data-skin='weblog'] .skin-picker-list::before {
     grid-template-rows: subgrid;
   }
 
-  html[data-skin='weblog'] .site-title {
+  html[data-skin="weblog"] .site-title {
     grid-column: 1 / -1;
     grid-row: 1;
   }
 
-  html[data-skin='weblog'] .site-logout {
+  html[data-skin="weblog"] .site-logout {
     position: static;
     z-index: 1;
     grid-column: 3;
@@ -674,12 +674,12 @@ html[data-skin='weblog'] .skin-picker-list::before {
     justify-self: end;
   }
 
-  html[data-skin='weblog'] .ornament--head {
+  html[data-skin="weblog"] .ornament--head {
     grid-column: 1 / -1;
     grid-row: 2;
   }
 
-  html[data-skin='weblog'] .site-nav {
+  html[data-skin="weblog"] .site-nav {
     grid-column: 1;
     grid-row: 3;
     align-self: start;
@@ -688,30 +688,30 @@ html[data-skin='weblog'] .skin-picker-list::before {
     font-size: 0.6875rem;
   }
 
-  html[data-skin='weblog'] .site-nav::before {
-    content: 'pages' / '';
+  html[data-skin="weblog"] .site-nav::before {
+    content: "pages" / "";
     display: block;
   }
 
-  html[data-skin='weblog'] .site-nav-list {
+  html[data-skin="weblog"] .site-nav-list {
     display: block;
   }
 
-  html[data-skin='weblog'] .site-nav-item + .site-nav-item::before {
+  html[data-skin="weblog"] .site-nav-item + .site-nav-item::before {
     content: none;
   }
 
-  html[data-skin='weblog'] .site-nav-link {
+  html[data-skin="weblog"] .site-nav-link {
     padding: 0.3125rem 0.125rem;
   }
 
-  html[data-skin='weblog'] .page {
+  html[data-skin="weblog"] .page {
     grid-column: 2;
     grid-row: 3;
     padding: 1.25rem 1.5rem;
   }
 
-  html[data-skin='weblog'] .site-foot {
+  html[data-skin="weblog"] .site-foot {
     grid-column: 3;
     grid-row: 3;
     align-self: start;
@@ -721,23 +721,23 @@ html[data-skin='weblog'] .skin-picker-list::before {
     font-size: 0.6875rem;
   }
 
-  html[data-skin='weblog'] .skin-picker-list {
+  html[data-skin="weblog"] .skin-picker-list {
     display: block;
   }
 
-  html[data-skin='weblog'] .skin-picker-list::before {
+  html[data-skin="weblog"] .skin-picker-list::before {
     display: block;
   }
 
-  html[data-skin='weblog'] .skin-picker-link {
+  html[data-skin="weblog"] .skin-picker-link {
     display: block;
   }
 
-  html[data-skin='weblog'] .ornament--foot {
+  html[data-skin="weblog"] .ornament--foot {
     flex-direction: column;
   }
 
-  html[data-skin='weblog'] .ornament--site-bottom {
+  html[data-skin="weblog"] .ornament--site-bottom {
     grid-column: 1 / -1;
     grid-row: 4;
   }
@@ -746,36 +746,36 @@ html[data-skin='weblog'] .skin-picker-list::before {
 /* Without subgrid, the page links are a strip under the banner. */
 @supports not (grid-template-rows: subgrid) {
   @media (min-width: 48em) {
-    html[data-skin='weblog'] .site {
+    html[data-skin="weblog"] .site {
       grid-template-columns: minmax(0, 1fr) 11rem;
       grid-template-rows: auto 1fr auto;
     }
 
-    html[data-skin='weblog'] .site-head {
+    html[data-skin="weblog"] .site-head {
       display: flex;
       grid-row: 1;
     }
 
-    html[data-skin='weblog'] .site-logout {
+    html[data-skin="weblog"] .site-logout {
       position: absolute;
     }
 
-    html[data-skin='weblog'] .site-nav-list {
+    html[data-skin="weblog"] .site-nav-list {
       display: flex;
       column-gap: 0.75rem;
     }
 
-    html[data-skin='weblog'] .page {
+    html[data-skin="weblog"] .page {
       grid-column: 1;
       grid-row: 2;
     }
 
-    html[data-skin='weblog'] .site-foot {
+    html[data-skin="weblog"] .site-foot {
       grid-column: 2;
       grid-row: 2;
     }
 
-    html[data-skin='weblog'] .ornament--site-bottom {
+    html[data-skin="weblog"] .ornament--site-bottom {
       grid-row: 3;
     }
   }
@@ -784,15 +784,15 @@ html[data-skin='weblog'] .skin-picker-list::before {
 /* Motion */
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-skin='weblog'] .ornament--status::before,
-  html[data-skin='weblog'] .ornament--busy {
+  html[data-skin="weblog"] .ornament--status::before,
+  html[data-skin="weblog"] .ornament--busy {
     animation: weblog-pulse 1s ease-in-out infinite;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-skin='weblog'] .ornament--status::before,
-  html[data-skin='weblog'] .ornament--busy {
+  html[data-skin="weblog"] .ornament--status::before,
+  html[data-skin="weblog"] .ornament--busy {
     animation: none !important;
     transition: none !important;
   }

@@ -22,16 +22,16 @@ You need Node 22.23.4 (see `.nvmrc`), nvm, and Docker.
 | Dev server with codegen and typecheck in watch mode | `npm run dev` |
 | Dev server with the Node inspector on port 9229 | `npm run dev:debug` |
 | Generate GraphQL types and hooks | `npm run codegen` |
-| Check the skins and copy them to `public/` | `npm run skins:build` |
+| Check the skins and copy them to `public/`, drafts included | `npm run skins:build` |
 | Lint | `npm run lint` |
 | Lint and fix | `npm run lint:fix` |
 | Typecheck (run `npm run codegen` first) | `npm run typecheck` |
 | Unit and component tests | `npm test` |
 | Integration tests against the local Postgres | `npm run test:integration` |
-| Production build | `npm run build` |
+| Production build, without draft skins | `npm run build` |
 | Check the built pages against the Content Security Policy | `npm run check:csp` |
 | Start the built server against the test database and check that pages hold data | `npm run smoke:server` |
-| Screenshot and accessibility tests of the skins, in Docker (after a build) | `npm run test:skins` |
+| Screenshot and accessibility tests of the skins, in Docker (makes its own build) | `npm run test:skins` |
 | Serve the production build on port 8080 | `npm start` |
 | Prisma Studio on port 5555 | `npm run studio` |
 | Drop the local database and replay all migrations | `npm run migrate` |
@@ -42,9 +42,9 @@ You need Node 22.23.4 (see `.nvmrc`), nvm, and Docker.
 
 ## Skin tests
 
-`npm run test:skins` (`scripts/test-skins.js`) takes screenshots of the four pages and the 404 page, at 1280 and 390 pixels wide and at most 3000 pixels high, in each mode that a skin declares. It compares them with the references in `test/skins/screenshots/<skin>/<mode>/`, and it runs axe on each page at 1280. `npm run test:skins -- <skin-id>` tests one skin. Run `npm run build` first. The script empties `dslama_test`, seeds it with `test/fixtures/live-content.json`, starts a copy of the standalone build on port 8082, and runs Playwright in the official Docker image of the pinned `@playwright/test` version, so fonts render the same on every machine. The command takes no lock. If several agents share the machine, wrap it in the machine's browser lock and the database lock.
+`npm run test:skins` (`scripts/test-skins.js`) takes screenshots of the four pages and the 404 page, at 1280 and 390 pixels wide and at most 3000 pixels high, in each mode that a skin declares. It compares them with the references in `test/skins/screenshots/<skin>/<mode>/`, and it runs axe on each page at 1280. `npm run test:skins -- <skin-id>` tests one skin. The command first makes a production build with the draft skins and without the picker, and that build replaces the one in `.next`. It then empties `dslama_test`, seeds it with `test/fixtures/live-content.json`, starts a copy of the build on port 8082, and runs Playwright in the official Docker image of the pinned `@playwright/test` version, so fonts render the same on every machine. The command takes no lock. If several agents share the machine, wrap it in the machine's browser lock and the database lock.
 
-The suite reads `id`, `modes`, and `status` from each `skins/*/skin.json`. A `frozen` skin fails on a screenshot difference, on a page that shows another skin or mode, and on a serious or critical axe violation. A `draft` skin never fails, and the run only lists its findings. While `skins/` holds no skin, the suite tests the plain site as `reference-today`, whose axe violations are only listed. The HTML report, the difference images, and the axe results are in `test/skins/results/` (gitignored).
+The suite reads `id`, `modes`, and `status` from each `skins/*/skin.json`. A `frozen` skin fails on a screenshot difference, on a page that shows another skin or mode, and on a serious or critical axe violation. A `draft` skin never fails, and the run only lists its findings. The `house` skin is frozen, because it is the default look of the site. While `skins/` holds no skin, the suite tests the plain site as `reference-today`, whose axe violations are only listed. The HTML report, the difference images, and the axe results are in `test/skins/results/` (gitignored).
 
 To update the references after an intended change, run `npm run test:skins -- --update [skin-id]`, look at the changed images, and commit them. `node scripts/compare-skin-screenshots.js <skinA> <skinB>` compares the references of two skins and writes difference images to `test/skins/results/diff/`.
 
@@ -64,13 +64,34 @@ To add a skin:
 2. Run `npm run skins:build`. It checks each `skin.json` and stops with a message if a file is wrong.
 3. Run `npm run dev` and open `/?skin=<id>`.
 
-`npm run skins:build` copies the skins to `public/skins/`. It also writes `public/skin-boot.js` and `src/generated/skins.json`. Git ignores all three. The `dev`, `dev:debug`, `build`, `typecheck`, `test` and `test:skins` scripts run it first. If you change a skin while the dev server runs, run `npm run skins:build` again and reload the page. If you add a skin or change a `skin.json`, run `npm run build` before `npm run test:skins`, because the app holds the skin list.
+`npm run skins:build` copies the skins to `public/skins/`. It also writes `public/skin-boot.js` and `src/generated/skins.json`. Git ignores all three. The `dev`, `dev:debug`, `build`, `typecheck`, `test` and `test:skins` scripts run it first. If you change a skin while the dev server runs, run `npm run skins:build` again and reload the page.
 
-`skin-boot.js` runs before the first paint. It takes the skin from `?skin=`, then from the stored choice, and then uses the `house` skin. Without JavaScript, the page shows the `house` skin.
+`skin-boot.js` runs before the first paint. It takes the skin from `?skin=`, then from the stored choice, and then uses the `house` skin. If the site does not have the stored skin, the script removes that choice. Without JavaScript, the page shows the `house` skin.
+
+### Draft skins and production
+
+A skin has the status `draft` or `frozen` in its `skin.json`. A production build holds only the frozen skins and the default skin (`house`). The files of a draft are not in the build, and `?skin=<draft>` shows the `house` skin.
+
+| Command | Draft skins |
+|---|---|
+| `npm run dev`, `npm run dev:debug`, `npm run skins:build` | Yes |
+| `npm run build` | No |
+| `SKIN_DRAFTS=1 npm run build` | Yes |
+| `npm run test:skins` | Yes |
+
+`npm run typecheck` and `npm test` also write the drafts to `public/`. To serve a production build with `npm start`, run `npm run build` last.
 
 ### Skin picker
 
-The footer can list the skins by name. It is off by default. To turn it on, set `NEXT_PUBLIC_SKIN_PICKER=1` before `npm run build` or `npm run dev`. The value is fixed at build time.
+The footer can list the skins by name. It lists only the skins that the build holds. It is off by default. To turn it on, set `NEXT_PUBLIC_SKIN_PICKER=1` in `.env` or in the command, for `npm run build` or `npm run dev`.
+
+### Skin flags in the production image
+
+The build reads `SKIN_DRAFTS` and `NEXT_PUBLIC_SKIN_PICKER`. The running server does not, so a variable on the server changes nothing.
+
+The production image runs its own `npm run build` and does not get `.env`. It uses a flag only if the image build passes it to that command, as a build argument. The Dockerfile is outside this repository, and today it passes neither flag. A flag in the shell that runs `npm run publish:*` changes only the local build.
+
+With neither flag, a production build has no picker. While every other skin is a draft, it serves only the `house` skin.
 
 ### Skin lab
 

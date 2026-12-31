@@ -28,7 +28,7 @@ Rules for the HTML blocks in this file:
 ## 2. The site shell
 
 ```html
-<html lang="en" data-skin="house" data-mode="light">
+<html lang="en" data-skin="house" data-mode="light" data-modes="2">
   <head>…</head>
   <body>
     <!-- the Next.js root element is here. It is not part of the contract. -->
@@ -87,7 +87,7 @@ Rules for the HTML blocks in this file:
 
 Notes on the shell:
 
-- `data-skin` holds the id of the active skin. `data-mode` holds `light` or `dark`. Both are present before the first paint. When the active skin declares one mode, `data-mode` holds that mode.
+- `data-skin` holds the id of the active skin. `data-mode` holds `light` or `dark`. `data-modes` holds the number of modes that the active skin declares. All three are present before the first paint. When the active skin declares one mode, `data-mode` holds that mode.
 - Next.js puts its root element between `body` and `.site`. A skin never selects it and never uses a child combinator (`>`) between `body` and `.site`.
 - `data-page` on `.site` repeats `data-page` of `main`, so that a skin can style the head and the footer per page.
 - The nav is always the same list of four links, at every width. There is no menu button, because a menu needs behavior. A skin lays the four links out so that they fit a 390 px screen.
@@ -341,7 +341,7 @@ On the 404 page and the error page, no nav link has `aria-current`.
 
 - `button.mode-toggle` switches `data-mode` between `light` and `dark`. `data-target` holds the mode that a click switches to. `.mode-toggle-label` holds the same word as visible text.
 - `.mode-toggle-icon` is empty. A skin can draw an icon on it. A skin that draws an icon can hide `.mode-toggle-label` from view with the method in section 11.
-- If the active skin declares one mode, the app does not render the toggle. A skin does not handle that case.
+- If the active skin declares one mode, the app does not render the toggle. A skin does not handle that case. The HTML from the server holds the toggle until the app starts, so `base.css` hides it while `data-modes` is `1`.
 - A skin with both modes never hides the toggle.
 
 ### 5.3 The logout button
@@ -414,6 +414,7 @@ The names are flat. A modifier uses two hyphens. No name depends on a skin.
 | --- | --- | --- |
 | `data-skin` | `html` | The id of the active skin |
 | `data-mode` | `html` | `light` or `dark` |
+| `data-modes` | `html` | `1` or `2`: the number of modes that the active skin declares |
 | `data-page` | `.site`, `main`, each `.site-nav-link` | `about`, `posts`, `projects`, `readings`, `not-found`, `error`. On a nav link, the page that the link opens |
 | `data-state` | `main` | `loading`, `error`, `ready` |
 | `data-status` | `main` of the error page | The HTTP status code |
@@ -486,7 +487,7 @@ The set is fixed. There are ten slots.
 
 ## 9. The base stylesheet
 
-`skins/base.css` loads on every page, before the skin stylesheet, for every skin. It is small and it has no look. Every rule in it is wrapped in `:where()`, so its specificity is zero and any skin rule wins.
+`skins/base.css` loads on every page, before the skin stylesheet, for every skin. It is small and it has no look. Every rule in it except the last is wrapped in `:where()`, so its specificity is zero and any skin rule wins.
 
 It contains only this:
 
@@ -499,6 +500,7 @@ It contains only this:
 2. `.visually-hidden`: `position: absolute`, `width: 1px`, `height: 1px`, `padding: 0`, `margin: -1px`, `overflow: hidden`, `clip-path: inset(50%)`, `white-space: nowrap`, `border: 0`.
 3. `.skip-link`: the same declarations as `.visually-hidden`. `.skip-link:focus` undoes them and puts the link at the top left of the screen. It sets `position: fixed`, `width: auto`, `height: auto`, `clip-path: none`, a padding and a high `z-index`.
 4. `.ornament { display: none }`.
+5. `html[data-modes="1"] .mode-toggle { display: none !important }`. This rule wins over a skin, because a skin with one mode has no working toggle.
 
 It does not set fonts, colors, list styles, link styles, heading sizes or layout. With `base.css` and no skin, the pages look like plain browser HTML. That is correct.
 
@@ -513,7 +515,9 @@ A skin is the folder `skins/<id>/` with three things: `skin.json`, `skin.css` an
 - Every selector starts with `html[data-skin="<id>"]`. In a selector list, every part starts with it.
 - A mode rule adds the mode to the same compound: `html[data-skin="<id>"][data-mode="dark"] .site-head { … }`. A skin with one mode does not need `data-mode` at all.
 - After the prefix, a selector names `.site` or a descendant of `.site`. Two exceptions exist: the bare prefix (`html[data-skin="<id>"]`) and the prefix with `body`.
-- On `html` and `body`, a skin sets only non-inherited page properties: `background` and its longhands, `color-scheme`, `scrollbar-color`, `scrollbar-width`, `overflow`, `min-height`, and its own `--s-` custom properties. Everything that inherits (font, color, text alignment, cursor, line height) goes on `.site`. The reason is the next rule.
+- On `html` and `body`, a skin sets only non-inherited page properties: `background` and its longhands, `color-scheme`, `scrollbar-color`, `scrollbar-width`, `overflow`, `min-height`, and its own `--s-` custom properties. Everything that inherits (font, color, text alignment, cursor, line height) goes on `.site`. The reason is the edit modal rule below.
+- A skin generates no box on the page: no `::before` and no `::after` on `html` or `body`. Use the ornaments, or the pseudo-elements of `.site` and of the elements in it.
+- A `z-index` is `auto`, a global keyword such as `inherit`, or a plain integer of 19 or less. `var()` and `calc()` are not allowed in it. The limit also applies in `@keyframes`. A rule is exempt when every selector in it names `.skip-link`. The layer of the edit modal and the login modal has `z-index` 20, so a skin cannot cover them.
 - The edit modal, the login modal and the history panel render outside `.site`, in a portal that is a sibling of the site root. The `/login` page has no `.site`. They keep the look of the editor in every skin. A skin never selects them.
 - A skin never uses these selectors: `*`, `body *`, `body > …`, `div`, `[role="dialog"]`, `[class*=…]`. It uses no `id` other than `#main`. It uses no Grommet or styled-components class name.
 - Allowed at-rules: `@media`, `@supports`, `@container`, `@font-face`, `@keyframes`, `@layer`, `@property`. Not allowed: `@import`, `@namespace`.
@@ -658,3 +662,7 @@ If a design session meets one of them, it goes to the ceiling log.
 | Version | Date | Change | Reason | Frozen skins checked |
 | --- | --- | --- | --- | --- |
 | 1 | 2026-12-31 | First version | Phase 0, step P0-1 | None exist |
+| 1 | 2026-12-31 | Added `data-modes` on `html`, and a rule in `base.css` that hides the mode toggle while it is `1` | A skin with one mode showed a toggle that did nothing until the app started | `house`: no change |
+| 1 | 2026-12-31 | Section 10.1 now states two rules that `scripts/check-skin-scope.js` enforces: no `::before` or `::after` on `html` or `body`, and a `z-index` of at most 19 outside the skip link | A skin could cover the edit modal and the login modal | `house`: no change |
+
+These entries keep version 1, because version 1 was not yet on the live site.

@@ -9,16 +9,22 @@ import { createSkinsDir } from '../test/skins';
 
 const root = document.documentElement;
 let boot: () => void;
+let bootWithoutDrafts: () => void;
 
-beforeAll(() => {
+const buildBoot = (drafts: boolean) => {
   const dir = createSkinsDir();
-  buildSkins(dir.options);
+  buildSkins({ ...dir.options, drafts });
   const source = fs.readFileSync(
     path.join(dir.options.publicDir, 'skin-boot.js'),
     'utf8'
   );
   dir.remove();
-  boot = new Function(source) as () => void;
+  return new Function(source) as () => void;
+};
+
+beforeAll(() => {
+  boot = buildBoot(true);
+  bootWithoutDrafts = buildBoot(false);
 });
 
 const mockSystem = (setting: 'light' | 'dark' | null) => {
@@ -32,19 +38,21 @@ beforeEach(() => {
   document.head.innerHTML = '';
   root.removeAttribute('data-skin');
   root.removeAttribute('data-mode');
+  root.removeAttribute('data-modes');
   mockSystem('light');
 });
 
 afterEach(() => jest.restoreAllMocks());
 
-const run = (url = '/') => {
+const run = (url = '/', script = boot) => {
   window.history.replaceState(null, '', url);
-  boot();
+  script();
   const links = document.querySelectorAll('link[rel="stylesheet"]');
   expect(links).toHaveLength(1);
   return {
     skin: root.dataset.skin,
     mode: root.dataset.mode,
+    modes: root.dataset.modes,
     href: links[0].getAttribute('href'),
   };
 };
@@ -54,6 +62,7 @@ it('uses the house skin and the system setting by default', () => {
   expect(run()).toEqual({
     skin: 'house',
     mode: 'dark',
+    modes: '2',
     href: expect.stringMatching(/^\/skins\/house\/skin\.css\?v=/),
   });
   expect(window.localStorage.getItem('skin')).toBeNull();
@@ -74,13 +83,26 @@ it('uses the stored skin', () => {
 });
 
 it.each(['nope', '', 'constructor', '%E0%A4%A', '../x', '"><script>'])(
-  'ignores the unknown id %p in the URL and in storage',
+  'ignores the unknown id %p in the URL and removes it from storage',
   id => {
     window.localStorage.setItem('skin', id);
     expect(run(`/?skin=${id}`).skin).toBe('house');
-    expect(window.localStorage.getItem('skin')).toBe(id);
+    expect(window.localStorage.getItem('skin')).toBeNull();
   }
 );
+
+it('falls back to the house skin for a draft that the build leaves out', () => {
+  expect(run('/?skin=test-dark', bootWithoutDrafts).skin).toBe('house');
+  expect(window.localStorage.getItem('skin')).toBeNull();
+
+  document.head.innerHTML = '';
+  window.localStorage.setItem('skin', 'test-dark');
+  expect(run('/', bootWithoutDrafts)).toMatchObject({
+    skin: 'house',
+    href: expect.stringMatching(/^\/skins\/house\//),
+  });
+  expect(window.localStorage.getItem('skin')).toBeNull();
+});
 
 it('prefers the stored mode over the system setting', () => {
   window.localStorage.setItem('themeMode', 'dark');
@@ -89,7 +111,7 @@ it('prefers the stored mode over the system setting', () => {
 
 it('forces the mode of a one-mode skin and keeps the stored choice', () => {
   window.localStorage.setItem('themeMode', 'light');
-  expect(run('/?skin=test-dark').mode).toBe('dark');
+  expect(run('/?skin=test-dark')).toMatchObject({ mode: 'dark', modes: '1' });
   expect(window.localStorage.getItem('themeMode')).toBe('light');
 });
 
@@ -104,6 +126,7 @@ it('still works when storage throws', () => {
   };
   jest.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
   jest.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
+  jest.spyOn(Storage.prototype, 'removeItem').mockImplementation(blocked);
 
   expect(run('/?skin=test-dark')).toMatchObject({
     skin: 'test-dark',

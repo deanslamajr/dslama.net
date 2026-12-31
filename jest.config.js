@@ -9,7 +9,7 @@ module.exports = {
         // isolatedModules makes ts-jest transpile only.
         // `npm run typecheck` checks the types.
         tsconfig: {
-          jsx: 'react',
+          jsx: 'react-jsx',
           module: 'commonjs',
           allowJs: true,
           isolatedModules: true,

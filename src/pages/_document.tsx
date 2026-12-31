@@ -10,9 +10,9 @@ import { ServerStyleSheet } from 'styled-components';
 import manifest from '../generated/skins.json';
 
 const { baseStylesheet, defaultSkin, skins } = manifest;
-const defaultStylesheet = skins.find(
+const { modes, stylesheet: defaultStylesheet } = skins.find(
   skin => skin.id === defaultSkin
-)?.stylesheet;
+) as (typeof skins)[number];
 
 export default class MyDocument extends Document {
   static async getInitialProps(ctx: DocumentContext) {
@@ -42,7 +42,11 @@ export default class MyDocument extends Document {
 
   render(): React.JSX.Element {
     return (
-      <Html lang="en" data-skin={defaultSkin} data-mode="light">
+      <Html
+        lang="en"
+        data-skin={defaultSkin}
+        data-mode="light"
+        data-modes={modes.length}>
         <Head>
           {baseStylesheet && <link rel="stylesheet" href={baseStylesheet} />}
           {/* It blocks on purpose: it sets the skin before the first paint. */}

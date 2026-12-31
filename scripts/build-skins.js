@@ -4,7 +4,9 @@
 //   public/skins/           each skin's files, base.css and index.json
 //   public/skin-boot.js     the boot script with the skin list filled in
 //   src/generated/skins.json  the same data as index.json, for the app
-// All of them are gitignored. Usage: node scripts/build-skins.js
+// All of them are gitignored. A production build leaves out the draft skins,
+// except the default skin. SKIN_DRAFTS=1 keeps them.
+// Usage: [NODE_ENV=production] [SKIN_DRAFTS=1] node scripts/build-skins.js
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -17,6 +19,9 @@ const CONTRACT_VERSION = 1;
 const ID_PATTERN = /^[a-z][a-z0-9-]{1,31}$/;
 const MODES = ['["light"]', '["dark"]', '["light","dark"]'];
 const STATUSES = ['draft', 'frozen'];
+
+const includesDrafts = env =>
+  env.NODE_ENV !== 'production' || env.SKIN_DRAFTS === '1';
 
 const isText = value => typeof value === 'string' && value.trim() !== '';
 const isObject = value =>
@@ -141,13 +146,14 @@ const buildSkins = ({
   skinsDir = path.join(ROOT, 'skins'),
   publicDir = path.join(ROOT, 'public'),
   generatedFile = path.join(ROOT, 'src', 'generated', 'skins.json'),
+  drafts = includesDrafts(process.env),
 } = {}) => {
   const folders = fs
     .readdirSync(skinsDir, { withFileTypes: true })
     .filter(entry => entry.isDirectory())
     .map(entry => entry.name);
 
-  // Check everything before the first write.
+  // Check everything, also a draft that is left out, before the first write.
   const results = folders.map(folder => ({
     folder,
     ...readSkin(path.join(skinsDir, folder)),
@@ -162,6 +168,10 @@ const buildSkins = ({
 
   const outputs = new Map();
   const skins = results
+    .filter(
+      ({ skin }) =>
+        drafts || skin.status === 'frozen' || skin.id === DEFAULT_SKIN
+    )
     .map(({ folder, skin }) => {
       const source = path.join(skinsDir, folder);
       ['skin.json', 'skin.css']
@@ -204,6 +214,14 @@ const buildSkins = ({
   listFiles(outputDir)
     .filter(file => !outputs.has(file))
     .forEach(file => fs.rmSync(path.join(outputDir, file)));
+  fs.readdirSync(outputDir, { withFileTypes: true })
+    .filter(
+      entry =>
+        entry.isDirectory() && !skins.some(skin => skin.id === entry.name)
+    )
+    .forEach(entry =>
+      fs.rmSync(path.join(outputDir, entry.name), { recursive: true })
+    );
 
   const bootSkins = skins.map(({ id, modes, stylesheet }) => ({
     id,
@@ -221,7 +239,7 @@ const buildSkins = ({
   return manifest;
 };
 
-module.exports = { buildSkins };
+module.exports = { buildSkins, includesDrafts };
 
 if (require.main === module) {
   try {

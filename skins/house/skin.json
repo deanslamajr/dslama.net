@@ -5,7 +5,7 @@
   "era": "House",
   "year": 2026,
   "modes": ["light", "dark"],
-  "status": "draft",
+  "status": "frozen",
   "fonts": [],
   "notes": "The everyday look of the site, in light and dark: a flat bar, one column of cards and the system Helvetica."
 }

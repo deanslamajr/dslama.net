@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
-// Screenshot and accessibility tests for the skins. Run it after
-// `npm run build`. It empties the test database from test/database.js, seeds it
+// Screenshot and accessibility tests for the skins. `npm run test:skins` first
+// makes a production build with the draft skins. The script empties the test database from test/database.js, seeds it
 // with test/fixtures/live-content.json, starts the standalone build, and runs
 // Playwright in its official Docker image, so fonts render the same everywhere.
-// Usage: node scripts/test-skins.js [--update] [skin-id]
+// Usage: npm run test:skins -- [--update] [skin-id]
 const { execFileSync, spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
@@ -59,6 +59,24 @@ const seed = async prisma => {
       },
     },
   });
+};
+
+// Without its skin, a page falls back to the default skin, and a draft would
+// pass with the wrong screenshots.
+const checkBuiltSkins = () => {
+  const index = path.join(ROOT, 'public/skins/index.json');
+  const built = fs.existsSync(index)
+    ? JSON.parse(fs.readFileSync(index, 'utf8')).skins.map(({ id }) => id)
+    : [];
+  const missing = fs
+    .readdirSync(path.join(ROOT, 'skins'), { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && !built.includes(entry.name))
+    .map(entry => entry.name);
+  if (missing.length) {
+    throw new Error(
+      `The build has no skin ${missing.join(', ')}. Run \`npm run test:skins\`, or build with SKIN_DRAFTS=1.`
+    );
+  }
 };
 
 // The same layout as the Docker image. A fresh copy also has no pages that an
@@ -141,6 +159,7 @@ const main = async () => {
   );
 
   try {
+    checkBuiltSkins();
     dir = copyStandaloneBuild();
     pullImage();
     await seedTestDatabase(seed);

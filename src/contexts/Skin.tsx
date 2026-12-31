@@ -89,6 +89,7 @@ const applySkin = (next: Skin) => {
   const shown = previous && hasModeToggle(previous) ? readShownMode() : null;
   showMode(limitMode(next, readStoredMode() || shown || systemMode()));
   dataset.skin = next.id;
+  dataset.modes = String(next.modes.length);
 };
 
 type SkinValue = {

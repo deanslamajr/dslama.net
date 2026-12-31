@@ -43,7 +43,18 @@
       // The choice then lasts only for this page load.
     }
   }
-  var skin = requested || findSkin(read('skin')) || findSkin(DEFAULT_SKIN);
+  var storedId = read('skin');
+  var storedSkin = findSkin(storedId);
+  if (storedId !== null && !storedSkin) {
+    // This build does not have the skin. Without this, the old choice would
+    // come back if a later build has it again.
+    try {
+      window.localStorage.removeItem('skin');
+    } catch (error) {
+      // The next page load tries again.
+    }
+  }
+  var skin = requested || storedSkin || findSkin(DEFAULT_SKIN);
 
   var stored = read('themeMode');
   var mode = stored === 'light' || stored === 'dark' ? stored : systemMode();
@@ -51,6 +62,7 @@
 
   root.setAttribute('data-skin', skin.id);
   root.setAttribute('data-mode', mode);
+  root.setAttribute('data-modes', String(skin.modes.length));
 
   var link = document.createElement('link');
   link.rel = 'stylesheet';

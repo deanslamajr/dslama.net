@@ -22,6 +22,7 @@
     "typecheck:watch": "npm run typecheck -- --watch --preserveWatchOutput",
     "test": "jest",
     "test:integration": "jest --config jest.integration.config.js --runInBand",
+    "test:skins": "node scripts/test-skins.js",
     "image:publish": "docker buildx build --platform linux/amd64 --push -f ../deployment/dslama.net/Dockerfile -t us-central1-docker.pkg.dev/development-262721/dslama-net/full:\"$(git describe)\" .",
     "publish:test": "npm run build && npm version prerelease --preid=g\"$(git rev-parse --short=5 HEAD)\" && npm run image:publish",
     "publish:patch": "npm run build && npm version patch && npm run image:publish",

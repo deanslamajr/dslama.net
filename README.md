@@ -50,7 +50,7 @@ The suite also checks the header bar, the footer bar and the skin picker on `/re
 
 While `skins/` holds no skin, the suite tests the plain site as `reference-today`, whose axe violations are only listed. The HTML report, the difference images, and the axe results are in `test/skins/results/` (gitignored).
 
-To update the references after an intended change, run `npm run test:skins -- --update [skin-id]`, look at the changed images, and commit them. `node scripts/compare-skin-screenshots.js <skinA> <skinB>` compares the references of two skins and writes difference images to `test/skins/results/diff/`.
+To update the references after an intended change, run `npm run test:skins -- --update [skin-id]`, look at the changed images, and commit them. In a screenshot of a long page, the footer bar is at the bottom of the first screen, not at the end of the image. `node scripts/compare-skin-screenshots.js <skinA> <skinB>` compares the references of two skins and writes difference images to `test/skins/results/diff/`.
 
 `test/skins/remote-image.png` replaces every image from another host, and the browser clock is fixed, so a run does not depend on the network or the date.
 
@@ -87,7 +87,7 @@ A skin has the status `draft` or `frozen` in its `skin.json`. A production build
 
 ### Skin picker
 
-The footer can list the skins by name. It lists only the skins that the build holds. It is off by default. To turn it on, set `NEXT_PUBLIC_SKIN_PICKER=1` in `.env` or in the command, for `npm run build` or `npm run dev`.
+The footer bar can show a skin picker: a button with the name of the skin, a panel that lists the skins by era, and buttons for the previous, the next and a random skin. It offers only the skins that the build holds. While the picker is off, the footer is not a bar and stays at the end of the page. It is off by default. To turn it on, set `NEXT_PUBLIC_SKIN_PICKER=1` in `.env` or in the command, for `npm run build` or `npm run dev`.
 
 ### Skin flags in the production image
 

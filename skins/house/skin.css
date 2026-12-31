@@ -89,6 +89,7 @@ html[data-skin="house"] .site-head {
   color: var(--s-bar-text);
   background: var(--s-bar);
   box-shadow: var(--s-bar-shadow);
+  backdrop-filter: none;
 }
 
 html[data-skin="house"] .site-title,
@@ -196,6 +197,7 @@ html[data-skin="house"] .site-foot:has(.skin-picker-button) {
   max-width: 1280px;
   margin-top: 2.5rem;
   background: var(--s-bar);
+  backdrop-filter: none;
 }
 
 html[data-skin="house"] .skin-picker {

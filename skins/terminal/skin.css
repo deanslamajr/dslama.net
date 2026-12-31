@@ -113,6 +113,7 @@ html[data-skin="terminal"] .site-head {
   padding: 0.5rem var(--s-side);
   background: var(--s-bg);
   border-bottom: 1px dashed var(--s-dim);
+  backdrop-filter: none;
 }
 
 html[data-skin="terminal"] .site-title {
@@ -216,6 +217,7 @@ html[data-skin="terminal"] .site-foot {
   margin-top: auto;
   padding: 0 var(--s-side);
   background: var(--s-fg);
+  backdrop-filter: none;
   color: var(--s-bg);
   text-shadow: none;
 }

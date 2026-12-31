@@ -1,0 +1,932 @@
+{
+  "fetchedAt": "2026-12-31T09:29:14.305Z",
+  "aboutPage": {
+    "links": [
+      {
+        "id": "a44400df-0c0a-45f5-9456-598dd5c184fa",
+        "name": "linkedin",
+        "url": "https://www.linkedin.com/in/dean-slama-jr-9819558a/"
+      },
+      {
+        "id": "a52628d6-0c9d-4853-839b-5bf91dc840b3",
+        "name": "github",
+        "url": "https://github.com/deanslamajr"
+      },
+      {
+        "id": "be914baf-389f-4cd0-a3d1-4e39da4165b0",
+        "name": "medium",
+        "url": "https://medium.com/@deanslamajr"
+      }
+    ],
+    "version": 34,
+    "pictureURL": "https://images.unsplash.com/photo-1600683575273-39de9491d8a3?q=80&w=1031&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dby1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "bio": "Hi, my name is Dean Slama Jr and I design, build, and support software on the modern world wide web. Specifically, I am a web app developer.\nToday, my tools of choice include: Typescript, Node.js, React.js, GraphQL, Kubernetes, and countless cloud services.",
+    "title": " Click my name for a surprise."
+  },
+  "postsPage": {
+    "posts": [
+      {
+        "id": "150c95f0-e1f6-46b9-9b91-8da6e96789bc",
+        "url": "https://medium.com/@deanslamajr/develop-that-nodejs-app-inside-a-docker-container-d7b93b8c89db",
+        "originalPublishDate": 1535608800000,
+        "title": "Develop That NodeJs App Inside a Docker Container",
+        "snippet": "Mirroring developer environments across a team is a good practice to minimize “worked on my system” type bugs. A development environment that runs the app from within a Docker container can virtually eliminate this class of bugs"
+      },
+      {
+        "id": "f2665bc4-fc97-480b-bce5-1f9c9f910d12",
+        "url": "https://medium.com/@deanslamajr/deploy-that-node-js-app-to-a-docker-container-5f700791b1b6",
+        "originalPublishDate": 1531225956667,
+        "title": "Deploy That NodeJs App to a Docker Container",
+        "snippet": "This walk-through will demonstrate a basic Node.js Docker configuration that will allow for easy, fast, and deterministic deployments. Web app hosting services e.g. Elastic Beanstalk (EB) that support deployments of Docker containers grant developers…"
+      },
+      {
+        "id": "9daee93c-ebda-4fb8-a40d-f475165e849a",
+        "url": "https://medium.com/@deanslamajr/selector-pattern-painless-redux-store-destructuring-bfc26b72b9ae",
+        "originalPublishDate": 1512388800000,
+        "title": "Selector Pattern: Painless Redux Store Destructuring",
+        "snippet": "Redux is awesome for how it explicitly defines all possible state transformations (actions) and how those transformations mutate the store (reducers) — but it doesn’t prescribe a way for components to query the store."
+      },
+      {
+        "id": "d1f22a06-0d6f-4a80-b283-00d20b1d5357",
+        "url": "https://medium.com/@deanslamajr/a-webpack-built-elastic-beanstalk-deployment-leveraging-aws-s3-as-a-cdn-54d62b851263",
+        "originalPublishDate": 1504591200000,
+        "title": "A Webpack built, Elastic Beanstalk deployment leveraging AWS S3",
+        "snippet": "Web applications typically begin their life serving their own static assets (JavaScript, CSS, etc) to the browser. An alternative to this strategy would have these assets be hosted by an asset hosting service."
+      },
+      {
+        "id": "a94399f8-8c42-4b1c-a872-d6c224a758d4",
+        "url": "https://medium.com/@deanslamajr/jest-fn-all-the-things-d26f3b929986",
+        "originalPublishDate": 1496210400000,
+        "title": "jest.fn() All the Things",
+        "snippet": "Unit test coverage grants confidence that code logic is correct(and serves as great developer documentation!). Test design can benefit from the mocking of both inconsequential, long-running processes and interactions with state external to the code under test."
+      },
+      {
+        "id": "37776f0d-3caa-4066-887b-149a76e03d7d",
+        "url": "https://medium.com/@deanslamajr/npm-script-error-dependency-command-not-found-f8d3de767e71",
+        "originalPublishDate": 1490508000000,
+        "title": "NPM Script Error: <dependency> command not found",
+        "snippet": "Older versions of NPM possibly handle the symbol linking associated with npm install a bit differently than modern versions. A consequence of this can manifest in the loss of some functionality of the package.json scripts property."
+      },
+      {
+        "id": "db8578e9-412a-42dc-aed7-2be49735bb3d",
+        "url": "https://medium.com/@deanslamajr/an-insufficient-memory-deployment-failure-d9f1cb9b5c0",
+        "originalPublishDate": 1485691200000,
+        "title": "An Insufficient Memory Deployment Failure",
+        "snippet": "If one deploys a Node.js application to an Amazon Web Services Elastic Beanstalk instance that does not provide enough RAM for the application’s npm install, the deploy may fail without any clear indication of the problem. One can indirectly determine if"
+      },
+      {
+        "id": "883b45b1-b950-4daa-964e-1f293dab976e",
+        "url": "https://medium.com/@deanslamajr/sequelize-it-part-1-4bb752097861",
+        "originalPublishDate": 1475820000000,
+        "title": "Sequelize It!",
+        "snippet": "This post covers the configuring of a Node.js project to a PostgreSQL database with the popular ORM Sequelize. Also, the ease of initializing a database schema with Sequelize’s CLI, including the use of the associated migration framework is demonstrated."
+      },
+      {
+        "id": "16dd1b31-ebe2-4c40-abee-e33e823a401b",
+        "url": "https://medium.com/@deanslamajr/implementing-the-segment-analytics-platform-in-an-angular-spa-58caf6197619",
+        "originalPublishDate": 1462168800000,
+        "title": "Implementing the Segment Analytics Platform in an Angular SPA",
+        "snippet": "The tools made available by Segment provide powerful web UIs and simple yet sophisticated integration APIs that allow for powerful user analytics via the management of various 3rd-party app analytics platforms. The challenge…"
+      }
+    ],
+    "summary": "A journaling of solutions to interesting problems I've encountered in the modern web stack."
+  },
+  "projectsPage": {
+    "projects": [
+      {
+        "id": "966f1789-a046-41e8-be3a-a3d0042ceb45",
+        "name": "trak taco",
+        "originalPublishDate": 1505541600000,
+        "description": "Contibute some sounds to a collaborative track.",
+        "summary": "Players collaborate with others to generate fresh, remarkable, one-of-a-kind audio compositions. Built out of a fork of <a href=\"https://github.com/ctrlplusb/react-universally\">React Universally</a> to provide a quick, low-over-the-wire client experience, including server rendered react and lazy-loaded components.",
+        "appUrl": "https://traks.dslama.net/",
+        "sourceUrl": "https://github.com/deanslamajr/trakta.co"
+      },
+      {
+        "id": "cea096ef-7c59-4ce9-bb03-fb16012d203d",
+        "name": "dslama.net",
+        "originalPublishDate": 1483254000000,
+        "description": "The web experience you are currently enjoying!",
+        "summary": "A quick and modern about page! All page data is lazy-fetched from an Amazon RDS datastore.<br><br>This identity portal uses React with React Router to present the various views in a quick, AJAX-powered single page application. Redux is used to maintain global state between the views. The CSS modules styling pattern is used to have styles strongly coupled to specific components for safe and easy CSS managment.",
+        "appUrl": "https://www.dslama.net/",
+        "sourceUrl": "https://github.com/deanslamajr/dslama.net"
+      }
+    ],
+    "summary": "A short list of some personal web apps I've built over the past few years."
+  },
+  "readingsPage": {
+    "readings": [
+      {
+        "author": "Tanmay Bansal",
+        "id": "4404224e-e783-4ee6-90a0-f0c1e946b0d9",
+        "foundDate": 1761922359543,
+        "publication": "CodeToDeploy",
+        "publishDate": 1761922359543,
+        "quote": "The worst memory problems in Node.js aren’t usually big, obvious leaks. They’re subtle patterns that stress the GC in ways it wasn’t designed for.\n\n<h3>Mistake 1: “GC Thrashing” in a Hot Path</h3>\nLet’s look at a subtle performance trap. A “hot path” is a piece of code that runs constantly, like a loop processing data from a large request. This code looks harmless, but it’s quietly hammering your GC every second.\n<code>//This is an overly simplified code snippet just for understanding\n// A function to process a large dataset\nfunction processData(data: LargeDataObject[]): ProcessedData[] {\n  // This looks innocent, but it's a hot path\n  return data.map(item => {\n    // This creates a new object on EVERY iteration\n    const processedItem = {\n      id: item.id,\n      name: item.name.toUpperCase(),\n      timestamp: Date.now(),\n      // ... 10 other properties\n    };\n    return processedItem;\n  });\n}</code>",
+        "title": "De-mystifying the V8 Garbage Collector: How Your Code Is Sabotaging Your App’s Memory",
+        "url": "https://medium.com/codetodeploy/de-mystifying-the-v8-garbage-collector-how-your-code-is-sabotaging-your-apps-memory-c290f80eb1d0"
+      },
+      {
+        "author": "David Höck",
+        "id": "cf7887b7-1799-4dc3-9c76-fddbab347d70",
+        "foundDate": 1756325803515,
+        "publication": "dlhck.com",
+        "publishDate": 1756066603515,
+        "quote": "This guide covers six critical areas where Next.js needs special configuration for production self-hosting: Dockerfiles, reverse proxies, caching, image optimization, CDNs, and server actions. Get any of these wrong, and your application may not function as expected in production, often in ways that only appear under load.",
+        "title": "The Complete Guide to Self-Hosting Next.js at Scale",
+        "url": "https://dlhck.com/thoughts/the-complete-guide-to-self-hosting-nextjs-at-scale"
+      },
+      {
+        "author": "Max Alexander, Ben Chatelain",
+        "id": "183d1c98-3688-46ee-a122-3086268c75ba",
+        "foundDate": 1706796962058,
+        "publication": "ditto.live",
+        "publishDate": 1703833200000,
+        "quote": "There are times where you need to run your React web app from a mobile phone locally. That means running it completely without the cloud, 100% offline-first, and absolutely zero remote server calls. This tutorial will show you how you can bundle your Vite and React app into an Android app and load it in a WebView.",
+        "title": "Running a React Web App in an Android App",
+        "url": "https://ditto.live/blog/run-react-locally-in-android"
+      },
+      {
+        "author": "Radosław Miernik",
+        "id": "fd1601b2-feb6-40b8-b383-3826e1dde837",
+        "foundDate": 1676484031844,
+        "publication": "radekmie.dev",
+        "publishDate": 1675188031844,
+        "quote": "As you’ll add more and more tests, they can easily take a couple or even tens of minutes to complete. To get the test results faster, we could run the tests in different projects on different machines in parallel. The entire test run will take as much as one of the projects instead of all of them.\n\nIn GitHub Actions, we can easily do that by specifying a matrix property on our job. It’s a set of fields where every one of them has a list of allowed values. In our case, we’d like to configure the project there, with the three possible values, as defined in Playwright’s config.",
+        "title": "On Playwright in GitHub Actions",
+        "url": "https://radekmie.dev/blog/on-playwright-in-github-actions/"
+      },
+      {
+        "author": "Justin Etheredge",
+        "id": "5c8d57a2-d282-402c-b396-25a1ea0154bf",
+        "foundDate": 1674163079865,
+        "publication": "SimpleThread.com",
+        "publishDate": 1633586400000,
+        "quote": "Every system eventually sucks, get over it\nBjarne Stroustrup has a quote that goes “There are only two kinds of languages: the ones people complain about and the ones nobody uses”. This can be extended to large systems as well. There is no “right” architecture, you’ll never pay down all of your technical debt, you’ll never design the perfect interface, your tests will always be too slow. This isn’t an excuse to never make things better, but instead a way to give you perspective. Worry less about elegance and perfection; instead strive for continuous improvement and creating a livable system that your team enjoys working in and sustainably delivers value.",
+        "title": "20 Things I’ve Learned in my 20 Years as a Software Engineer",
+        "url": "https://www.simplethread.com/20-things-ive-learned-in-my-20-years-as-a-software-engineer/"
+      },
+      {
+        "author": "trogper",
+        "id": "aa5b34a6-d55c-4170-a566-7ed73986ce8a",
+        "foundDate": 1659931433454,
+        "publication": "stackoverflow.com",
+        "publishDate": 1537855200000,
+        "quote": "When you don't have a PC on hand, you could use Eruda, which is devtools for mobile browsers https://github.com/liriliri/eruda\nIt is provided as embeddable javascript and also a bookmarklet (pasting bookmarklet in chrome removes the javascript: prefix, so you have to type it yourself)",
+        "title": "Is it possible to open developer tools console in Chrome on Android phone?",
+        "url": "https://stackoverflow.com/a/52506894"
+      },
+      {
+        "author": "Ryan Florence",
+        "id": "6e3e974f-e92e-4014-afb3-5a244e0c055e",
+        "foundDate": 1648264645713,
+        "publication": "remix.run",
+        "publishDate": 1638937045713,
+        "quote": "In today's landscape, Remix is uniquely positioned to take full advantage of Suspense, RSC, and SSR Streaming: it already knows everything about a page just from the URL, just what React needs for render as you fetch.",
+        "title": "React Server Components and Remix",
+        "url": "https://remix.run/blog/react-server-components"
+      },
+      {
+        "author": "InfinityPaul",
+        "id": "34b80e2b-22ff-40a0-bf13-fcf63ff3f648",
+        "foundDate": 1585634473961,
+        "publication": "medium.com/@infinitypaul",
+        "publishDate": 1566972000000,
+        "quote": "Why is the above code problematic?<br><br>\nThe effect re-runs whenever innerFunction changes. As stated, it is re-created whenever MyComponent re-builds\nBecause functions are objects and objects are reference types, that means that the effect will re-run for every render cycle\nThat might still not be a huge problem, but it is, if innerFunction does something that causes MyComponent to re-build (i.e. if it either does something that changes the props or the state).<br><br>\nNow, you would have an infinite loop!<br>\nuseCallback() helps you prevent this.",
+        "title": "ReactJS — useEffect() & useCallback()",
+        "url": "https://medium.com/@infinitypaul/reactjs-useeffect-usecallback-simplified-91e69fb0e7a3"
+      },
+      {
+        "author": "Robin Wieruch",
+        "id": "a10894a6-381b-444d-b51f-d405348efbae",
+        "foundDate": 1585318689000,
+        "publication": "robinwieruch.de",
+        "publishDate": 1557727200000,
+        "quote": "Where your state is managed is a crucial difference between Redux and useReducer. While Redux creates one global state container -- which hangs somewhere above your whole application --, useReducer creates a independent component co-located state container within your component. Let this fact sink for a moment before we continue extending useReducer's component co-located state management philosophy.",
+        "title": "React's useReducer vs Redux",
+        "url": "https://www.robinwieruch.de/redux-vs-usereducer/"
+      },
+      {
+        "author": "Tobias Deekens",
+        "id": "fb3beb78-9928-4a7e-9a60-d6a22bb7112e",
+        "foundDate": 1584977987841,
+        "publication": "techblog.commercetools.com",
+        "publishDate": 1583733600000,
+        "quote": "We often resorted to React.useState as the default hook to keep the state in our components. However, over time the component state might need to get more complex, depending on the new requirements like having multiple state values. In certain cases, using a React.useReducer hook can help to avoid multiple state values and simplifies the state update logic.",
+        "title": "Five practical tips when using React hooks in production",
+        "url": "https://techblog.commercetools.com/five-practical-tips-when-using-react-hooks-in-production-990a79745229?gi=e6911224809a"
+      },
+      {
+        "author": "LH Fong",
+        "id": "0ba6599f-8004-429f-a1ed-3ac459836c64",
+        "foundDate": 1577920332592,
+        "publication": "estl.tech",
+        "publishDate": 1520492400000,
+        "quote": "The check MUST be for http. Although theoretically equivalent, if the check is written as if($http_x_forwarded != 'https') as suggested in this Serverfault question, Google Cloud Load Balancer’s automated health checks will end up getting a 301 redirect and the backend will be considered unhealthy. Unhealthy backends get no traffic. This is mentioned right at the bottom of the section on redirecting:\n<br>\nNote that the GCLB health checks do not get the 301 because they don't include x-forwarded-proto.",
+        "title": "Configuring HTTPS to a Web Service on Google Kubernetes Engine",
+        "url": "https://estl.tech/configuring-https-to-a-web-service-on-google-kubernetes-engine-2d71849520d"
+      },
+      {
+        "author": "Graham Ashton",
+        "id": "2127e50b-0ff2-46ce-8fb7-398b3f2b715d",
+        "foundDate": 1560999907032,
+        "publication": "Effectif Development",
+        "publishDate": 1208325600000,
+        "quote": "The reflog command will give you a good history of what's been happening on the head of your branches. Run it, then find the line that refers to the state that you want to get back to.\n<br>\n<br>\nIn short, you need to switch to the correct branch (\"effectif\" in my case) and then do a hard reset. The --hard options sets the HEAD of the current branch back to the commit that you specify\n",
+        "title": "Recovering Lost Commits with git reflog and reset",
+        "url": "http://effectif.com/git/recovering-lost-git-commits"
+      },
+      {
+        "author": "Ire Aderinokun",
+        "id": "710f940b-4c15-4d42-a78c-a492938250f1",
+        "foundDate": 1547154804414,
+        "publication": "bitsofcode",
+        "publishDate": 1543474800000,
+        "quote": "As we have covered, a negative tabindex value will remove the element from tab focus, but can add elements to programmatic focus.\n<br><br>\nA great example of when this is useful is modals. Modal containers are typically unfocusable elements like <div> or <section>. When a modal window is open, we may want to move focus to it so that screen readers will read out its content. But, we don’t want the modal container itself to be able to receive tab focus. This can be achieved using a negative tabindex.",
+        "title": "How and when to use the tabindex attribute",
+        "url": "https://bitsofco.de/how-and-when-to-use-the-tabindex-attribute/"
+      },
+      {
+        "author": "Heroku",
+        "id": "ad6b45cf-9068-49ef-af20-4994fd39fbc8",
+        "foundDate": 1546733068383,
+        "publication": "Heroku Dev Center",
+        "publishDate": 1531288800000,
+        "quote": "Web applications often require the ability to allow users to upload files such as images, movies and archives. Amazon S3 is a popular and reliable storage option for these files.\n<br><br>\nThis article demonstrates how to create a Node.js application that uploads files directly to S3 instead of via a web application, utilising S3’s Cross-Origin Resource Sharing (CORS) support. The Express web framework is used to facilitate request-handling in the examples below, but the procedure should be almost identical in any Node.js application.",
+        "title": "Direct to S3 File Uploads in Node.js",
+        "url": "https://devcenter.heroku.com/articles/s3-upload-node"
+      },
+      {
+        "author": "staff",
+        "id": "56a3e1e6-d1de-475b-a4e5-1ef1966dfab7",
+        "foundDate": 1543511041021,
+        "publication": "30-seconds",
+        "publishDate": 1538373600000,
+        "quote": "<h3>Constant width to height ratio</h3>\nGiven an element of variable width, it will ensure its height remains proportionate in a responsive fashion (i.e., its width to height ratio remains constant). <br><br>\n<code>.constant-width-to-height-ratio {<br>\n  background: #333;\n  width: 50%;\n<br>}\n<br><br>.constant-width-to-height-ratio::before {\n<br>  content: '';\n<br>  padding-top: 100%;<br>\n  float: left;<br>}<br><br>\n.constant-width-to-height-ratio::after {\n <br> content: '';\n<br>  display: block;\n<br>  clear: both;<br>}</code><br><br>\npadding-top on the ::before pseudo-element causes the height of the element to equal a percentage of its width. 100% therefore means the element's height will always be 100% of the width, creating a responsive square. This method also allows content to be placed inside the element normally.",
+        "title": "30 Seconds of CSS",
+        "url": "https://30-seconds.github.io/30-seconds-of-css/"
+      },
+      {
+        "author": "Matt Turnbull",
+        "id": "be8423f5-184b-45bd-b7ac-194d9e48e196",
+        "foundDate": 1538424855189,
+        "publication": "medium.com/dailyjs",
+        "publishDate": 1535436000000,
+        "quote": "Wouldn’t it be nice to have one JavaScript compiler? Whether your code has ES2015 features, JSX, TypeScript, or something crazy custom — the compiler knows what to do.\n\nI just described Babel. Cheeky.\n\nBy allowing Babel to act as the single compiler, there’s no need to manage, configure, or merge two compilers with some convoluted Webpack sorcery.\n\nIt also simplifies the entire JavaScript ecosystem. Instead of linters, test runners, build systems, and boilerplates supporting different compilers, they just need to support Babel. You then configure Babel to handle your specific needs. Say goodbye to ts-node, ts-jest, ts-karma, create-react-app-typescript, etc, and use the Babel support instead. Support for Babel is everywhere, checkout the Babel setup page.",
+        "title": "TypeScript with Babel: A Beautiful Marriage",
+        "url": "https://medium.com/dailyjs/typescript-babel-ce24f724398"
+      },
+      {
+        "author": "Anson Wang",
+        "id": "cb13a8e4-8a23-4931-97d2-9064c22893e4",
+        "foundDate": 1538163082636,
+        "publication": "Artsy Engineering Blog",
+        "publishDate": 1535090400000,
+        "quote": "Instead, Orta suggested we used the Chrome Node DevTools. Since the Enzyme test is run via yarn jest, yarn is acting as a frontend for running the Enzyme test with Node. This means that we can use the Chrome Node DevTools as a debugger to run the Enzyme test. This was super useful since the one thing we needed was to be able to peek inside certain objects to see what they looked like and how they were failing. It was a much faster, more methodical way to approach debugging this test. Here are the steps we took:",
+        "title": "How To Debug Jest Tests",
+        "url": "https://artsy.github.io/blog/2018/08/24/How-to-debug-jest-tests/"
+      },
+      {
+        "author": "Prashant Palikhe",
+        "id": "4be1696e-3a94-49e7-be5e-7723c487b161",
+        "foundDate": 1535392165073,
+        "publication": "medium.com/frontmen",
+        "publishDate": 1532412000000,
+        "quote": "If all you want is a reference to a DOM element, use $0 shortcut. $0 gives you the reference to the currently selected element in the Elements panel. If $0 is the currently selected element, $1 is the previously selected element. That goes all the way to $4.\n<br><br>\nUse $_ to get hold of the result of last evaluated expression in the console.\n<br><br>\ngetEventListeners(domElement) gives you an object with all the registered event listeners on that DOM element. E.g. if you want a reference to a click handler on a button, remove it or modify it in the runtime in the production environment, this allows you to do so.",
+        "title": "Art of debugging with Chrome DevTools",
+        "url": "https://medium.com/frontmen/art-of-debugging-with-chrome-devtools-ab7b5fd8e0b4"
+      },
+      {
+        "author": "David Mellul",
+        "id": "e4718885-5250-436c-8a9c-480655a79928",
+        "foundDate": 1533921962465,
+        "publication": "itnext.io",
+        "publishDate": 1528437600000,
+        "quote": "<h4>Position an element relatively to its parent</h4>\nThis one is very useful when dealing with dropdowns, tooltips and popovers.\n<br>\nThis is how it works:\n<br>\nThe parent element MUST NOT be static: <code>position: relative | fixed | absolute</code>\n<br>\nThe child MUST have : <code>position:absolute</code>\n<br>\nAnd just like that, using<code> top | left | bottom | right </code>will position the child relatively to its parent.",
+        "title": "4 CSS tricks I’ve learnt the hard way",
+        "url": "https://itnext.io/4-css-tricks-ive-learnt-the-hard-way-aab1e7e8ff44"
+      },
+      {
+        "author": "Ben Hughes",
+        "id": "dc9c92d0-a923-4bbd-bf70-61eb7d7de9dc",
+        "foundDate": 1533755061005,
+        "publication": "Airbnb Engineering & Data Science",
+        "publishDate": 1531893600000,
+        "quote": "HAProxy tracks how many connections are currently open between it and each worker. It has a limit configured via maxconn. Routing is set to static-rr (static round robin), so ordinarily each worker is given a request in turn. With the limit set, the routing proceeds with round robin, but skips over any workers that are currently at their limit of requests. If no workers are below their connection limit, the request is queued and will be dispatched to whichever worker becomes available first. This is the behavior we want.",
+        "title": "Operationalizing Node.js for Server Side Rendering",
+        "url": "https://medium.com/airbnb-engineering/operationalizing-node-js-for-server-side-rendering-c5ba718acfc9"
+      },
+      {
+        "author": "David Gilbertson",
+        "id": "098b13ed-99d5-4488-a8d9-dd3808fdab69",
+        "foundDate": 1533742677113,
+        "publication": "HackerNoon",
+        "publishDate": 1530770400000,
+        "quote": "If you want to play along, and have some browser DevTools at your disposal, you can select an element in the element tree, then type $0 in the console. This gives you a reference to the element you had selected. To see the element as an object, type dir($0).",
+        "title": "15 HTML element methods you’ve potentially never heard of",
+        "url": "https://hackernoon.com/15-html-element-methods-youve-potentially-never-heard-of-fc6863e41b2a"
+      },
+      {
+        "author": "Yuan Chuan",
+        "id": "1980caa2-5e00-4f74-bb76-7ebea2851d56",
+        "foundDate": 1530890770258,
+        "publication": "css-tricks",
+        "publishDate": 1528956000000,
+        "quote": "I recently wrote a post — that was shared here on CSS-Tricks — where I looked at ways to use Unicode characters to create interesting (and random) patterns. Since then, I’ve continued to seek new characters to build new patterns. I even borrowed a book about Unicode from a local library.<br/><br/>\n\nIt's all up to your imagination to see the possible patterns a Unicode character can make. Although not all characters are good as patterns, the process is a good exercise for me.<br/><br/>\n\nAnd, aside from Unicode itself, the methods to build the patterns may not be so obvious. It usually takes a lot of inspiration and trial and error to come up with new ones.",
+        "title": "More Unicode Patterns",
+        "url": "https://css-tricks.com/more-unicode-patterns/"
+      },
+      {
+        "author": "anthony",
+        "id": "1e1550d7-859c-4d6a-8668-5b9ddb70e166",
+        "foundDate": 1529620947638,
+        "publication": "uxmovement.com",
+        "publishDate": 1526968800000,
+        "quote": "A bright, saturated background color will draw user attention, but it won’t hold it. Using them is like screaming at users when they’re in front of you. You’ll get their attention, but they’ll soon look away because you’re jarring them.<br><br>\n\nYou should only use them on interface elements that demand user action such as buttons. The color will draw attention to those elements and make them easy to find when users are ready to act.",
+        "title": "Why You Shouldn’t Use Bright, Saturated Colors for Backgrounds",
+        "url": "http://uxmovement.com/content/why-you-shouldnt-use-bright-saturated-colors-for-backgrounds/"
+      },
+      {
+        "author": "Valeri Karpov",
+        "id": "d4eeaacb-2095-4a72-b056-37f2242272fc",
+        "foundDate": 1527707450895,
+        "publication": "thecodebarbarian.com",
+        "publishDate": 1525759200000,
+        "quote": "Using service workers, you can send push notifications to Chrome straight from your Node.js app. The excellent web-push npm module lets you send push notifications without going through an intermediary service like PubNub. This article will walk you through setting up a \"Hello, World\" example of web push notifications using a vanilla JavaScript frontend and Express on the backend. ",
+        "title": "Sending Web Push Notifications from Node.js",
+        "url": "https://thecodebarbarian.com/sending-web-push-notifications-from-node-js.html"
+      },
+      {
+        "author": "Dhaivat Pandya",
+        "id": "66da5193-ab83-4e84-a4b4-6f4c106503ce",
+        "foundDate": 1523897569901,
+        "publication": "dev-blog.apollodata.com",
+        "publishDate": 1523512800000,
+        "quote": "As your GraphQL application grows from demo, to proof of concept, to production, the complexity of your schema and resolvers will grow in tandem. To organize your code, you’ll want to split up your schema types and the associated resolvers into multiple files.<br><br>\n\nWe get this question frequently since there are a lot of different approaches to splitting up your schema code, and it might seem that you need a complex setup to get a good result. But it turns out that we can arrange our schema and resolver code in separate files with just a few simple JavaScript concepts.<br><br>\n\nIn this post, we present a straightforward method for modularizing schemas built with graphql-tools that you can tweak to match your tastes and your codebase.",
+        "title": "Modularizing your GraphQL schema code",
+        "url": "https://dev-blog.apollodata.com/modularizing-your-graphql-schema-code-d7f71d5ed5f2"
+      },
+      {
+        "author": "David Tang",
+        "id": "5e10fddb-7f68-4b22-aad5-57ede096e16f",
+        "foundDate": 1523037168873,
+        "publication": "thejsguy.com",
+        "publishDate": 1521352800000,
+        "quote": "Contextual Components are one of my favorite features in Ember. They allow you to expose components pre-wired with state and actions as part of a component’s public API, without having to directly expose that state or those actions. This same pattern can be applied to React components using the Render Props pattern. Let’s look at an example to make this more concrete.",
+        "title": "Contextual Components in React",
+        "url": "https://thejsguy.com/2018/03/18/contextual-components-in-react.html"
+      },
+      {
+        "author": "Cory House",
+        "id": "2441cdb2-24c0-4753-8e5d-8322c0ca1566",
+        "foundDate": 1517760579574,
+        "publication": "medium.freecodecamp.org",
+        "publishDate": 1514613600000,
+        "quote": "Imagine your team just deployed a ToDo app, built in React. A month later, another team in your company wants to run your ToDo app within their invoice app, also built in React.<br>\nTo run your React app in multiple spots, you have three options:\n<ol>\n  <li>iframe — Embed the todo app in the invoice app via an iframe tag.</li>\n  <li>Reusable App Component — Share the entire todo app via npm.</li>\n  <li>Reusable UI Component — Share the todo app’s markup via npm.</li>\n</ol>",
+        "title": "Designing Reusable React Components",
+        "url": "https://medium.freecodecamp.org/designing-reusable-react-components-1cbeb897b048"
+      },
+      {
+        "author": "Das Surma",
+        "id": "ef106e33-c522-40f4-9a93-9907f2db45a6",
+        "foundDate": 1517247628076,
+        "publication": "dassur.ma",
+        "publishDate": 1516860000000,
+        "quote": "One way to copy an object is to use Object.assign(target, sources...). <br>\nThis, however, is merely a shallow copy. If our object contains objects, they will remain shared references, which is not what we want<br>\nOne of the oldest way to create copies of an object is to turn the object into its JSON string representation and then parse it back to an object. It feels a bit heavy-handed, but it does work",
+        "title": "Deep-copying in JavaScript",
+        "url": "https://dassur.ma/things/deep-copy/"
+      },
+      {
+        "author": "Matt Gaunt",
+        "id": "1f9ce063-198a-4012-ab84-7830e8f4067a",
+        "foundDate": 1516051219069,
+        "publication": "developers.google.com",
+        "publishDate": 1514959200000,
+        "quote": "First show a fake permission prompt that your website controls, consisting of buttons to allow or ignore the permission request. If the user clicks allows, request permission, triggering the real browser permission prompt.\n<br><br>\nWith this approach you display a custom permission prompt in your web app which asks the user to enable notifications. By doing this the user can chose enable or disable without your website running the risk of being permanently blocked. If the user selects enable on the custom UI, display the actual permission prompt, otherwise hide your custom pop-up and ask some other time.",
+        "title": "Permission UX",
+        "url": "https://developers.google.com/web/fundamentals/push-notifications/permission-ux"
+      },
+      {
+        "author": "Rachel Andrew",
+        "id": "00291ce6-253a-47e7-8d7c-b90923c5f468",
+        "foundDate": 1513688845594,
+        "publication": "smashingmagazine.com",
+        "publishDate": 1512972000000,
+        "quote": "You can think of a BFC as like a mini layout inside your page. Once an element creates a BFC, everything is contained inside it. As we have seen, this includes floated elements which no longer poke out of the bottom of the box. The BFC also causes some other useful behavior.\n<br><br>\nIn addition to using overflow to create a BFC, some other CSS properties create a BFC. As we have seen, floating an element creates a BFC. So your floated item will contain anything inside it:",
+        "title": "Understanding CSS Layout And The Block Formatting Context",
+        "url": "https://www.smashingmagazine.com/2017/12/understanding-css-layout-block-formatting-context"
+      },
+      {
+        "author": "Eric Bidelman",
+        "id": "abe43f7d-b914-4474-8886-a1190b1f9240",
+        "foundDate": 1513613588574,
+        "publication": "developers.google.com",
+        "publishDate": 1509512400000,
+        "quote": "Turning off the pull-to-refresh action is a single line of CSS. Just prevent scroll chaining on the entire viewport-defining element. In most cases, that's <html> or <body>:\n<code>\nbody {\n  /* Disables pull-to-refresh but allows overscroll glow effects. */\n  overscroll-behavior-y: contain;\n}\n</code>",
+        "title": "Take control of your scroll: customizing pull-to-refresh and overflow effects",
+        "url": "https://developers.google.com/web/updates/2017/11/overscroll-behavior"
+      },
+      {
+        "author": "DAVID CORBACHO ",
+        "id": "de6c1199-0bc7-49c0-854a-e07a45ec1dd5",
+        "foundDate": 1513169836807,
+        "publication": "CSS Tricks",
+        "publishDate": 1459918800000,
+        "quote": "requestAnimationFrame is another way of rate-limiting the execution of a function.<br><br>\n\nIt can be thought as a _.throttle(dosomething, 16). But with a much higher fidelity, since it's a browser native API that aims for better accuracy.<br><br>\n\nWe can use the rAF API, as an alternative to the throttle function, considering this pros/cons:",
+        "title": "Debouncing and Throttling Explained Through Examples",
+        "url": "https://css-tricks.com/debouncing-throttling-explained-examples/"
+      },
+      {
+        "author": "Dominik Kundel",
+        "id": "0adb5d8b-d405-42d0-93f5-55032c0ee0a9",
+        "foundDate": 1512237981772,
+        "publication": "twilio.com/blog",
+        "publishDate": 1511244000000,
+        "quote": "In this example you can see that for fonts we only allow them if they are from our own domain or from fonts.gstatic.com aka Google Fonts. Images we’ll only allow from our own domain and not any external domain. For scripts and styles, however, we only allow them if they have a certain nonce. This means we don’t even care about the origin but we care about a very specific value. This nonce has to be specified in a way like below:<br/><br/>\nWhen the browser receives the HTML it will make sure to clear out the nonce for security purposes, so other scripts won’t be able to access them to add additional unwanted scripts.",
+        "title": "Putting the helmet on – Securing your Express app",
+        "url": "https://www.twilio.com/blog/2017/11/securing-your-express-app.html"
+      },
+      {
+        "author": "Joshua Comeau",
+        "id": "06132f6c-3f89-435d-81cf-61a8eaa6e22b",
+        "foundDate": 1512236371047,
+        "publication": "codeburst.io",
+        "publishDate": 1510293600000,
+        "quote": "I started thinking about server-rendering, but that wouldn’t actually fix the problem; the server would still have to make a call to the DB, and then a call to the TV Maze API. Worse, the user would be staring at a white screen while the server did its work.<br/><br/>\nWhy not use local-storage? We can persist all state changes to the browser, and rehydrate from that state when the user returns. The data will be stale, but that’s OK! The real data won’t be far behind, and this will make the initial load feel so much faster.",
+        "title": "Performance-tuning a React application",
+        "url": "https://codeburst.io/performance-tuning-a-react-application-f480f46dc1a2"
+      },
+      {
+        "author": "Joshua Comeau",
+        "id": "75c1046d-ac45-41b7-bfcc-7eba1569d6c0",
+        "foundDate": 1512236107873,
+        "publication": "codeburst.io",
+        "publishDate": 1510293600000,
+        "quote": "I started thinking about server-rendering, but that wouldn’t actually fix the problem; the server would still have to make a call to the DB, and then a call to the TV Maze API. Worse, the user would be staring at a white screen while the server did its work.<br/><br/>\nWhy not use local-storage? We can persist all state changes to the browser, and rehydrate from that state when the user returns. The data will be stale, but that’s OK! The real data won’t be far behind, and this will make the initial load feel so much faster.<br/><br/>\nBecause this app uses Redux, persisting/hydrating state is pretty straightforward.",
+        "title": "Performance-tuning a React application.",
+        "url": "https://codeburst.io/performance-tuning-a-react-application-f480f46dc1a2"
+      },
+      {
+        "author": "Robert Arkwrite",
+        "id": "7b3d65e7-0cf4-4a6d-a04d-6c4dc5d1cdb5",
+        "foundDate": 1508887825772,
+        "publication": "arkwright.github.io",
+        "publishDate": 1506920400000,
+        "quote": "So the way to throttle load was profound in its simplicity: when the server is under high load, skip the server-side render, and force the browser to perform the initial render. In times of great need, our rendering capacity would automatically expand to include every single user’s computer. We would trade a bit of page load speed for the ability to elastically scale on a fixed amount of hardware. Redux is the gift that just keeps on giving!",
+        "title": "Scaling React Server-Side Rendering",
+        "url": "http://arkwright.github.io/scaling-react-server-side-rendering.html"
+      },
+      {
+        "author": "Unknown author",
+        "id": "b2a4169b-dd4c-4345-960b-5238c15a6820",
+        "foundDate": 1507915738814,
+        "publication": "alligator.io",
+        "publishDate": 1507878000000,
+        "quote": "First we set the checkbox element to display: none. The checkbox will be invisible and its label will be used instead to check or uncheck it. Later, you’ll see that we’ll use the CSS :checked pseudo-selector to style things differently when the hidden checkbox is checked. <br><br>\nBy default, the collapsible-content div will have a max-height value of 0px, making it completely hiddenűbr><br>\nWhen a collapsible’s checkbox gets checked behind the scenes by clicking its label, we’ll set the content div to a high-enough max-height value so that it can grow to display all its internal content. We make use of the adjacent sibling selector (+) to select our content div when the checkbox is checked",
+        "title": "Implementing A Pure CSS Collapsible",
+        "url": "https://alligator.io/css/collapsible/"
+      },
+      {
+        "author": "Nick Sweeting",
+        "id": "58e18d8a-1cee-4866-b2cc-940ff24b604c",
+        "foundDate": 1506342423845,
+        "publication": "hackernoon.com",
+        "publishDate": 1501131600000,
+        "quote": "<pre>\ncategories: {\n  '32o8wafe': {id: '32o8wafe', name: 'abs',  exercises: [...]},\n  'oaiwefjo': {id: 'oaiwefjo', name: 'arms', exercises: [...]},\n  '3oij2e3c': {id: '3oij2e3c', name: 'legs', exercises: [...]},\n}\n</pre>\n<br><br>\nNotice how the id is both the key for the row, and a property in the row itself. This little bit of duplication affords us great flexibility at access time. It’s also compatible with the normalized (aka flat) shape that the redux docs recommend.\n<br><br>\nNow you can loop over the data, and have access to the id while iterating!\n<pre>\nObject.values(categories).map(cat => ({id: cat.id, name: cat.name}))\n</pre>\nOr access any individual item instantly by id!\n<pre>\ncategories[‘32o8wafe’].name // 'abs'\n</pre>",
+        "title": "Shape your redux store like your database",
+        "url": "https://hackernoon.com/shape-your-redux-store-like-your-database-98faa4754fd5"
+      },
+      {
+        "author": "Alex Young",
+        "id": "a5d51dfa-aa7d-497a-b462-b1678e9ff496",
+        "foundDate": 1505600562556,
+        "publication": "developingthoughts",
+        "publishDate": 1504501200000,
+        "quote": "We're using another React.Children method here - map. This works just like Array#map, but has built in logic to handle the cases where children is either a single element or null. We map each child to a TabMenuItem element, and use child.props to generate the props our TabMenuItem needs.",
+        "title": "Using the React Children API",
+        "url": "http://developingthoughts.co.uk/using-the-react-children-api/"
+      },
+      {
+        "author": "Dave Gash",
+        "id": "cf419b7f-74ea-403e-9b8e-6684940fae52",
+        "foundDate": 1503720271335,
+        "publication": "medium.com/dev-channel",
+        "publishDate": 1502341200000,
+        "quote": "And actually, that last question leads us to one more, slightly less huge massive and ginormous but still quite important, epiphany.\n<br><br>\nWhenever all three component values are the same, no matter what the value is, the color is some shade of gray.",
+        "title": "CSS Hex Colors Demystified",
+        "url": "https://medium.com/dev-channel/css-hex-colors-demystified-51c712179982"
+      },
+      {
+        "author": "Emily Hayman",
+        "id": "f31893b8-56ea-4537-9fef-ae3bfa8cc7b2",
+        "foundDate": 1503548660917,
+        "publication": "Milliseconds Matter",
+        "publishDate": 1502254800000,
+        "quote": "As composite-level changes are the most performant, the only properties that should ever be changed are those that only trigger compositing. These properties are opacity and transform. Seriously, that’s it. However, this isn’t as limiting as it might first seem — you will just have to get a bit creative.",
+        "title": "Performant Web Animations and Interactions: Achieving 60 FPS",
+        "url": "https://blog.algolia.com/performant-web-animations/"
+      },
+      {
+        "author": "trevor miller",
+        "id": "4e7542d0-c5fb-4301-b6fd-f753c6aa0ff4",
+        "foundDate": 1503240276359,
+        "publication": "trevordmiller.com",
+        "publishDate": 1503205200000,
+        "quote": "A few examples of abstracting shared logic across multiple components using the Render Callback pattern (aka Function as Child components).<br><br>\n<h2>What about Higher Order Components?</h2>\nA common way to share stateful logic across React components is using the \"Higher Order Components\" (HOC) pattern. This post will show an alternative that I feel is simpler and more flexible called \"Render Callback components\" (AKA Function as Child components).<h2>What is a Render Callback?</h2>\nA \"Render Callback\" is a component where the children prop is a function; then shared logic is accessed through the function's arguments. Render Callbacks are just functions - just JavaScript!",
+        "title": "Sharing stateful UI logic in React apps using Render Callback components",
+        "url": "https://trevordmiller.com/blog/react-render-callback-components"
+      },
+      {
+        "author": "Ben Edelstein",
+        "id": "febc5493-09fb-45c9-820e-4074ab65cc2c",
+        "foundDate": 1502245526243,
+        "publication": "freecodecamp.org",
+        "publishDate": 1499835600000,
+        "quote": "Generally, if render runs, and there were no changes to the virtual DOM, it is a wasted render cycle since the render method should be pure and not have any side effects. In a large-scale React app, it can be tricky to detect places where this happens, but luckily, there’s a tool that can help!\n<br><br>\n<code>why-did-you-update</code> is a library that hooks into React and detects potentially unnecessary component renders. It detects when a component’s render method is called despite its props not having changed.",
+        "title": "High Performance React: 3 New Tools to Speed Up Your Apps",
+        "url": "https://medium.freecodecamp.org/make-react-fast-again-tools-and-techniques-for-speeding-up-your-react-app-7ad39d3c1b82"
+      },
+      {
+        "author": "VALENTINO GAGLIARDI",
+        "id": "e9aaea55-a929-4fa2-806b-99ebf599ab2d",
+        "foundDate": 1501785557029,
+        "publication": "valentinog.com",
+        "publishDate": 1499576400000,
+        "quote": "We know what the Resident Set is and we also know that the Heap is what we’re looking for: now we need to find out how much heap is used by a given Node.js process. But how do we access the heap?<br><br>\nWith process! <code>process</code> is a global Node.js object which contains information about the current Node.js process, and it provides exactly what we were searching for: the <code>memoryUsage()</code> method.<br><br>\nmemoryUsage returns an object with various information: <code>rss</code>, <code>heapTotal</code>, <code>heapUsed </code>(and <code>external</code>)",
+        "title": "How to inspect the memory usage of a process in Node.Js",
+        "url": "https://www.valentinog.com/blog/memory-usage-node-js/"
+      },
+      {
+        "author": "Julian Krispel",
+        "id": "6a880508-e744-4fab-966e-29a02b0d00dc",
+        "foundDate": 1501732642579,
+        "publication": "reactrocket.com",
+        "publishDate": 1499230800000,
+        "quote": "When we click on a List Item, an action gets fired with updates a store value - selectedItem. Each list item connects to Redux and gets the selectedItem. <br><br>\nWe’re doing the right thing, we’re connecting the component only to the state that it needs. However when selectedItem gets updated, all the ListItem components re-render, because the object we’re returning from selectedItem has changed. <br><br>\nNow bear in mind that we’re using the selectedItem value to check whether the current item is selected. So the only thing our component really needs to know is whether it is selected or not - in essence - a Boolean. Booleans are great since there are only two possible states, true or false. So if we return a boolean instead of selectedItem, only the two items for which the boolean changes will re-render, which is all we need. mapStateToProps actually takes in the components props as its second argument, we can use that to check whether this is in fact the selected item. <br><br>\n<code>\nconst ListItem = connect(\n  ({ selectedItem }, { itemId }) => ({ isSelected: selectedItem === itemId })\n)(SimpleListItem);</code>",
+        "title": "Redux isn't slow, you're just doing it wrong - An optimization guide",
+        "url": "http://reactrocket.com/post/react-redux-optimization"
+      },
+      {
+        "author": "Fran Guijarro",
+        "id": "0c5b873f-10c7-4af4-ae21-a107cdbede44",
+        "foundDate": 1501731259070,
+        "publication": "medium.com/@franleplant",
+        "publishDate": 1452664800000,
+        "quote": "Inheritance Inversion (II) is implemented trivially like this:<br><br>\n<code>function iiHOC(WrappedComponent) {<br>\n  return class Enhancer extends WrappedComponent {<br>\n    render() {<br>\n      return super.render()<br>\n    }<br>\n  }<br>\n}<br>\n</code><br><br>\nAs you can see, the returned HOC class (Enhancer) extends the WrappedComponent. It is called Inheritance Inversion because instead of the WrappedComponent extending some Enhancer class, it is passively extended by the Enhancer. In this way the relationship between them seems inverse.<br><br>\nInheritance Inversion allows the HOC to have access to the WrappedComponent instance via this, which means it has access to the state, props, component lifecycle hooks and the render method.",
+        "title": "React Higher Order Components in depth",
+        "url": "https://medium.com/@franleplant/react-higher-order-components-in-depth-cf9032ee6c3e"
+      },
+      {
+        "author": "stefan judis",
+        "id": "4c79f86e-5058-4f50-84fe-3c579d35413b",
+        "foundDate": 1501111651491,
+        "publication": "stefanjudis.de",
+        "publishDate": 1491541200000,
+        "quote": "The first thing I noticed is that progress indicators are gone. In a standard browser UI, there is always something telling you that you hit a link and that you are waiting for the responses to come back. In standalone mode, there is no visual indicator anymore. Well developed single page applications have progress indicators implemented, but \"normal\" websites like my personal one usually haven't.\n<br><br>\nA missing progress indicator becomes very noticeable when you're on a slow connection. When I was over in the UK last week, I found myself hitting links on the phone several times because I was not sure if something was going on.",
+        "title": "Three things to consider before your progressive web app goes standalone",
+        "url": "https://www.stefanjudis.de/three-things-to-consider-before-your-progressive-web-app-goes-standalone.html"
+      },
+      {
+        "author": "Chris Ferdinandi",
+        "id": "b7dcc694-b8bd-4011-a006-4fd4ff8325aa",
+        "foundDate": 1500309972150,
+        "publication": "css-tricks",
+        "publishDate": 1498453200000,
+        "quote": "Most JavaScript form validation libraries are large, and often require other libraries like jQuery. For example, MailChimp's embeddable form includes a 140kb validation file (minified). It includes the entire jQuery library, a third-party form validation plugin, and some custom MailChimp code. In fact, that setup is what inspired this new series about modern form validation. What new tools do we have these days for form validation? What is possible? What is still needed?<br><br>\n\nIn this series, I'm going to show you two lightweight ways to validate forms on the front end. Both take advantage of newer web APIs. I'm also going to teach you how to push browser support for these APIs back to IE9 (which provides you with coverage for 99.6% of all web traffic worldwide).",
+        "title": "Form Validation Part 1: Constraint Validation in HTML",
+        "url": "https://css-tricks.com/form-validation-part-1-constraint-validation-html/"
+      },
+      {
+        "author": "Paul Bakaus",
+        "id": "332c0eb3-c84b-42a8-be4c-c06c87935e08",
+        "foundDate": 1500134525130,
+        "publication": "paulbakaus.com",
+        "publishDate": 1460869200000,
+        "quote": "Good examples of things that seem to complete earlier than they actually do are both lazy loading and video buffering. Showing a skeleton UI before filling in content feels faster than showing it all at once, and progressive images profit from the same phenomenon. When you click on an online video, it starts playing back before the entire video is ready, creating the illusion that it loaded faster.",
+        "title": "The Illusion of Speed",
+        "url": "https://paulbakaus.com/tutorials/performance/the-illusion-of-speed"
+      },
+      {
+        "author": "Tom Coleman",
+        "id": "f8bd09d8-99d5-422f-9fa3-1327f3a3a5b7",
+        "foundDate": 1499728161024,
+        "publication": "freecodecamp.org",
+        "publishDate": 1496206800000,
+        "quote": "It’s “higher order” in the same way as a “higher order function” — a function that builds a function. In fact you can think of React Components as functions that produce UI. This works especially well for functional stateless components, but if you squint, it works for pure stateful presentational components as well. A HOC is exactly a higher order function.<br><br>\n<strong>Examples of HOCs</strong><br>\nThere are many, but some notable ones:\n<ul>\n  <li>The most common is probably Redux’s connect function, which our buildReduxContainer function above is just a shabby version of.</li>\n  <li>React Router’s withRouter function which simply grabs the router off the context and makes it a prop for the child.</li>\n  <li>react-apollo's main interface is the graphql HOC, which, given a component and a GraphQL query, provides the results of that query to the child.</li>\n<li>Recompose is a library that’s full of HOCs that do a variety of small tasks you may want to abstract away from your components.</li>\n</ul>",
+        "title": "Understanding Higher Order Components:\nMaking sense of the rapidly changing React best practice",
+        "url": "https://medium.freecodecamp.org/understanding-higher-order-components-6ce359d761b"
+      },
+      {
+        "author": "David Tang",
+        "id": "9f777ea1-d32d-4d92-8444-d36868f1891a",
+        "foundDate": 1498453067445,
+        "publication": "JS Daily",
+        "publishDate": 1497762000000,
+        "quote": "If a component is becoming too complex due to multiple variations or configurations, consider turning the component into a simple “template” component with one or more open “slots”. This allows a dedicated parent component to focus on configuration only.<br><br>\nFor example, a <code>Comment</code> component may have different actions and metadata displayed depending on whether you are the author, whether it was successfully saved, or what permissions you have. Rather than mix the structure of the <code>Comment</code> component — where and how its content is rendered — with logic to handle all the possible variations, these two concerns can be considered independently. Utilise the ability of React to pass elements, not just data, as props, to create a flexible template component.",
+        "title": "Techniques for decomposing React components",
+        "url": "https://medium.com/dailyjs/techniques-for-decomposing-react-components-e8a1081ef5da"
+      },
+      {
+        "author": "James Kyle",
+        "id": "9447436f-a693-44b8-94a0-c6b28e35a49c",
+        "foundDate": 1497274317512,
+        "publication": "thejameskyle.com",
+        "publishDate": 1496811600000,
+        "quote": "<code>// @flow<br/>function square(n) {<br/>  return n * n;<br/>}<br/>square(\"oops\");<br/></code><br/>Then we'll run Flow and see the results:<br/><code><br/>function square(n) {<br/>  return n * n;<br/>         ^   ^<br/>         Error (x2)<br/>}\nsquare(\"oops\");<br/>Error (x2)<br/>string. The operand of an arithmetic operation must be a number.<br/></code><br/>Immediately we have type errors that tell us something has gone wrong. Flow only requires us to type the exports of a file and the external modules. Everything else can be inferred. This makes type coverage go up much faster. With just a few types you can quickly get files with really high type coverage. In my experience, I can get files covered to about 70–90% in just a few minutes.",
+        "title": "Adopting Flow & TypeScript",
+        "url": "http://thejameskyle.com/adopting-flow-and-typescript.html"
+      },
+      {
+        "author": "Giulio Mainardi",
+        "id": "8d7dfb88-dab9-4f7e-a083-f0a142f0dc89",
+        "foundDate": 1496003996243,
+        "publication": "sitepoint.com",
+        "publishDate": 1495602000000,
+        "quote": "It should also be noted that the branch determination is static, that is, it is established at the initial dispatch of the event. Tree modifications occurring during event processing will be ignored.<br><br>\nThe propagation is bidirectional, from the window to the event target and back. This propagation can be divided into three phases:<br>\n<ol>\n  <li>From the window to the event target parent: this is the <i>capture phase</i></li>\n  <li>The event target itself: this is the <i>target phase</i></li>\n  <li>From the event target parent back to the window: the <i>bubble phase</i></li>\n</ol>\n<br>\nWhat differentiates these phases is the type of listeners that are called.",
+        "title": "What Is Event Bubbling in JavaScript? Event Propagation Explained",
+        "url": "https://www.sitepoint.com/event-bubbling-javascript/"
+      },
+      {
+        "author": "Samer Buna",
+        "id": "76d143a9-78ba-4863-a2d2-3d98af045554",
+        "foundDate": 1495920051475,
+        "publication": "medium.freecodecamp.com",
+        "publishDate": 1495515600000,
+        "quote": "When a client asks for that big file, we stream it one chunk at a time, which means we don’t buffer it in memory at all. The memory usage grew by about 25 MB and that’s it.<br><br>\nYou can push this example to its limits. Regenerate the <code>big.file</code> with five million lines instead of just one million, which would take the file to well over 2 GB, and that’s actually bigger than the default buffer limit in Node.<br><br>\nIf you try to serve that file using <code>fs.readFile</code>, you simply can’t, by default (you can change the limits). But with <code>fs.createReadStream</code>, there is no problem at all streaming 2 GB of data to the requester, and best of all, the process memory usage will roughly be the same.",
+        "title": "Node.js Streams: Everything you need to know",
+        "url": "https://medium.freecodecamp.com/node-js-streams-everything-you-need-to-know-c9141306be93"
+      },
+      {
+        "author": "Paul Irish",
+        "id": "891d126c-647d-4216-bc17-2a1fd3856e9e",
+        "foundDate": 1494988426833,
+        "publication": "medium.com/@paul_irish",
+        "publishDate": 1466744400000,
+        "quote": "Open <code>about:inspect</code> in Chrome<br><br>\nYou’ll want to click the <b>Open dedicated DevTools</b> for Node link. You’ll get a popup window for debugging your node session.<br><br>\nBut better than that, when you kill and restart node, the window will automatically reconnect to it.",
+        "title": "Debugging Node.js with Chrome DevTools",
+        "url": "https://medium.com/@paul_irish/debugging-node-js-nightlies-with-chrome-devtools-7c4a1b95ae27"
+      },
+      {
+        "author": "Jake Wilson",
+        "id": "4e93a340-5a2d-48db-8a80-9cfcd507df08",
+        "foundDate": 1494936985555,
+        "publication": "medium.com/@jakobud",
+        "publishDate": 1493010000000,
+        "quote": "When working with creative designers on web page designs, it’s fairly common to receive multiple Sketch or Photoshop artboards/layouts, one for each breakpoint.<br><br>\nThis is good, but it’s a little bit jolting when you resize your browser window. At each breakpoint, the text size instantly jumps up/down in size. It would be great if the resizing of fonts between layouts was completely fluid. Your layout is fluid. Why not your <code>font-sizes</code> too?<br><br>\nThe answer is CSS <code>calc()</code>! Once again, a fairly new CSS technology that is very well supported.",
+        "title": "CSS Poly Fluid Sizing using calc(), vw, breakpoints and linear equations",
+        "url": "https://medium.com/@jakobud/css-polyfluidsizing-using-calc-vw-breakpoints-and-linear-equations-8e15505d21ab"
+      },
+      {
+        "author": "Ire Aderinokun",
+        "id": "15303588-e6ad-4b7a-bd13-6ea3891c1040",
+        "foundDate": 1494935670230,
+        "publication": "bitsofcode",
+        "publishDate": 1493787600000,
+        "quote": "As with everything, whether to use CSS or JavaScript animations, depends very much on the particulars of the animation. As a general rule, CSS animations should be used for small, UI-related animations such as showing a tooltip. The Web Animation API should be reserved for more advanced effects that need fine-tuned control. That said, here was my comparison between the two methods for this animation.",
+        "title": "CSS Animations vs the Web Animations API: A Case Study",
+        "url": "https://bitsofco.de/css-animations-vs-the-web-animations-api"
+      },
+      {
+        "author": "Philippe Lehoux",
+        "id": "e926dadd-00fa-49be-8b6a-22acbb26bbf6",
+        "foundDate": 1494330904687,
+        "publication": "medium.com/missive-app",
+        "publishDate": 1493787600000,
+        "quote": "Directly calling functional components as functions instead of mounting them using <code>React.createElement</code> is much faster.\n<br><br>\nTo measure the change, I created this benchmark, the results are quite staggering! From just converting a class-based component to a functional one, we get a little 6% speedup. But by calling it as a simple function instead of mounting, we get a <b>~45﹪ total speed improvement</b>.",
+        "title": "45% Faster React Functional Components, Now",
+        "url": "https://medium.com/missive-app/45-faster-react-functional-components-now-3509a668e69f"
+      },
+      {
+        "author": "Guy Podjarny",
+        "id": "da0b5559-6d89-4245-b100-fd3ebcc1c8f7",
+        "foundDate": 1493597950441,
+        "publication": "snyk.io/blog",
+        "publishDate": 1459832400000,
+        "quote": "When using the <code>number</code> constructor of <code>Buffer</code>, it will allocate the memory, but will not fill it with zeros. Instead, the allocated buffer holds… whatever was in memory at the time.<br><br>\nYou can see this behaviour yourself by running Node in a terminal and repeatedly creating a Buffer of a given size, and seeing each one holds different values, as it points to some other portion of previously used memory.",
+        "title": "Exploiting Buffer",
+        "url": "https://snyk.io/blog/exploiting-buffer/"
+      },
+      {
+        "author": "Paul Armstrong",
+        "id": "5037c2a7-775c-46df-ab31-f0a2e9ff9d09",
+        "foundDate": 1492222336699,
+        "publication": "medium.com/@paularmstrong",
+        "publishDate": 1491886800000,
+        "quote": "On slower devices, we noticed that it could take a long time for our main navigation bar to appear to respond to taps, often leading us to tap multiple times, thinking that perhaps the first tap didn’t register.\n<br><br>\nNotice in the image below how the Home icon takes nearly 2 seconds to update and show that it was tapped:<br><br>\nNo, that wasn’t just the GIF running a slow frame rate. It actually was that slow. But, all of the data for the Home screen was already loaded, so why is it taking so long to show anything?<br><br>\nIt turns out that mounting and unmounting large trees of components (like timelines of Tweets) is very expensive in React.\n",
+        "title": "Twitter Lite and High Performance React Progressive Web Apps at Scale",
+        "url": "https://medium.com/@paularmstrong/twitter-lite-and-high-performance-react-progressive-web-apps-at-scale-d28a00e780a3"
+      },
+      {
+        "author": "Loren Sands-Ramshaw",
+        "id": "0bb060aa-7ecb-4275-ac59-7338b5e6d7a3",
+        "foundDate": 1491691480213,
+        "publication": "compose.com",
+        "publishDate": 1488434400000,
+        "quote": "Ever wanted to use a few different databases to build your app? Different types of databases are meant for different purposes, so it often makes sense to combine them. You might be hesitant due to the complexity of maintenance and coding, but it can be easy if you combine Compose and GraphQL: instead of writing a number of complex REST endpoints, each querying multiple databases, you set up a single GraphQL endpoint that provides whatever data the client wants using your simple data fetching functions.<br/><br/>\nThis tutorial is meant for anyone who provides or fetches data, whether it’s a backend dev writing an API (in any language) or a frontend web or mobile dev fetching data from the server. We’ll learn about the GraphQL specification, set up a GraphQL server, and fetch data from five different data sources. The code is in Javascript, but you’ll still get a good idea of GraphQL without knowing the language.",
+        "title": "Use all the Databases",
+        "url": "https://www.compose.com/articles/use-all-the-databases-part-1"
+      },
+      {
+        "author": "Dave Ceddia",
+        "id": "39c3fa5d-3de4-4cb9-ba89-9c76401c5597",
+        "foundDate": 1491192480570,
+        "publication": "daveceddia.com",
+        "publishDate": 1490677200000,
+        "quote": "Higher-order components are a great way to do some next-level refactoring to your React code. If you have repeated state or lifecycle methods that you’d like to deduplicate, HOCs can help you extract that code into reusable functions. But they can be a little gnarly to wrap your head around at first. Functions returning functions returning components?!<br/><br/>\n\nBut first: what exactly is a “higher-order component” (or HOC)?<br/><br/>\nThe name comes from “higher-order function,” which is a fancy name for a function that accepts another function as an argument, and/or returns a function. You probably already use them without thinking about it. <code>Array.forEach</code> is a higher-order function, as is <code>Array.map</code>, <code>setTimeout</code>, and many more.",
+        "title": "Reusable State with Higher Order Components",
+        "url": "https://daveceddia.com/extract-state-with-higher-order-components/"
+      },
+      {
+        "author": "Sean T. Larkin",
+        "id": "8d04818b-6967-41dd-9f23-59b94f795b5b",
+        "foundDate": 1490973974554,
+        "publication": "medium.com/webpack",
+        "publishDate": 1490418000000,
+        "quote": "So what if you want to have more control? There are scenarios where you don’t want to have a single shared bundle because not every lazy/entry chunk may use it. The minChunks property also takes a function!! This can be your “filtering predicate” for what modules are added to your newly created bundle.<br/><br/>\n<code>\nnew webpack.optimize.CommonsChunkPlugin({<br/>\n  filename: \"lodash-moment-shared-bundle.js\",<br/> \n  minChunks: function(module, count) {<br/> \n    return module.resource && /lodash|moment/.test(module.resource) && count >= 3<br/>\n  }<br/>\n})\n</code><br/><br/>\nThe example above says:<br/><br/>\nYo webpack, when you come across a module whos absolute path matches lodash or momentjs, and occurs across 3 separate entries/chunks, then extract those modules into a separate bundle.",
+        "title": "webpack bits: Getting the most out of the CommonsChunkPlugin()",
+        "url": "https://medium.com/webpack/webpack-bits-getting-the-most-out-of-the-commonschunkplugin-ab389e5f318"
+      },
+      {
+        "author": "Martin Splitt",
+        "id": "b687675b-5e95-4932-8209-d311964aaa4f",
+        "foundDate": 1490470124229,
+        "publication": "medium.com/statuscode",
+        "publishDate": 1488261600000,
+        "quote": "Say, our API lives at <b>good.com/public</b> and our client is hosted on <b>thirdparty.com</b>, the client might run the following code:<br/><br/>\n<code>fetch('http://good.com:3000/public')<br/>  .then(response => response.text())<br/>  .then((result) => {<br/>    document.body.textContent = result<br/>  })</code><br/><br/>\nBut that doesn’t work!<br/><br/>\nThe reason why we won’t get the response in JavaScript is the Same-Origin Policy. This policy was aimed at making sure that a website can’t read the result from a request made to another website.",
+        "title": "CORS — a guided tour",
+        "url": "https://medium.com/statuscode/cors-a-guided-tour-4e72230a8739"
+      },
+      {
+        "author": "François Zaninotto",
+        "id": "fc31b367-5ef4-4407-b4ad-7d1a8ed58b03",
+        "foundDate": 1490322346836,
+        "publication": "dailyjs",
+        "publishDate": 1486274400000,
+        "quote": "What makes a React app slow is usually not a single slow component (that would translate in the flamegraph as one large pit). What makes a React app slow is, most of the time, useless rerenders of many components.<br/><br/>\nYou may have read that the React VirtualDom is super fast. That’s true, but in a medium size app, a full redraw can easily render hundreds of components. Even the fastest VirtualDom templating engine can’t make that in less than 16ms.",
+        "title": "React is Slow, React is Fast: Optimizing React Apps in Practice",
+        "url": "https://medium.com/dailyjs/react-is-slow-react-is-fast-optimizing-react-apps-in-practice-394176a11fba"
+      },
+      {
+        "author": "james kyle",
+        "id": "1c5ba76f-a8f7-4f5a-b33b-65a58490da36",
+        "foundDate": 1489455575690,
+        "publication": "medium.com/@thejameskyle",
+        "publishDate": 1489298400000,
+        "quote": "A common piece of advice you will see is to break your app into separate routes and load each one asynchronously. This seems to work well enough for most apps, clicking on a link and loading a new page is not a terrible experience.<br/>But we can do better than that.<br/><br/>\nUsing most routing tools for React, a route is simply a component. There’s nothing particularly special about them. So what if we optimized around components instead of delegating that responsibility to routes? What would that buy us?<br/><br/>It turns out quite a lot. There are many more places than just routes where you can pretty easily split apart your app. Modals, tabs, and many more UI components hide content until the user has done something to reveal it.",
+        "title": "Introducing React Loadable\nComponent-centric code splitting and loading in React",
+        "url": "https://medium.com/@thejameskyle/react-loadable-2674c59de178"
+      },
+      {
+        "author": "Maciek Pekala",
+        "id": "88749410-d897-4ae5-aa64-8ad459321006",
+        "foundDate": 1488643474120,
+        "publication": "Hacker Noon",
+        "publishDate": 1488088800000,
+        "quote": "The kind of integration tests that will give the most confidence in the correct functioning of the app are those that take the perspective of the user. The goal is to verify that once the user interacts with the application by clicking buttons, filling form elements etc., the app responds by modifying itself or performing side effects as expected.",
+        "title": "Low effort, high value. Integration tests in Redux apps",
+        "url": "https://hackernoon.com/low-effort-high-value-integration-tests-in-redux-apps-d3a590bd9fd5"
+      },
+      {
+        "author": "Ryan Johnson",
+        "id": "00b1bc03-7dcf-47bf-8146-8551407d57ad",
+        "foundDate": 1487555068748,
+        "publication": "medium.com/@ryandrewjohnson",
+        "publishDate": 1486879200000,
+        "quote": "There are plenty of examples out there demoing separate webpack.config files for each of your environments e.g. dev, production etc. Personally I prefer to avoid creating multiple files and handle everything in one config file, which I feel really helps simplify things.\nSome PROS for single config file\nMuch easier to decipher what’s happening in a build when you can look in a single file instead of piecing together many files.\nAvoiding duplication becomes much more straight forward\nSame config is used in all environments — no need to serve different files based on environment",
+        "title": "One webpack config to rule them all — environments that is",
+        "url": "https://medium.com/@ryandrewjohnson/one-webpack-config-to-rule-them-all-environments-that-is-277457769779"
+      },
+      {
+        "author": "Will Becker",
+        "id": "32872f6c-a27a-446e-a593-3afe9659b922",
+        "foundDate": 1486857786862,
+        "publication": "lexical-labs-engineering",
+        "publishDate": 1443416400000,
+        "quote": "How to organise your files is a complicated thing as it is more art and style than anything set in stone.\nI have found that there are two separate concerns in a Redux app, and I organise my files around them.\nOne concern is data. Your actions (which generate requests for changes in data) can be called from anywhere (normally SmartComponents). Your reducers (which perform the change in data) however, are tied to your actions. On the other hand, you have the view centric layout of your app — the Routes to different views, the SmartComponents that gather the data and handle interactions and the DumbComponents that render these.",
+        "title": "Redux best practices",
+        "url": "https://medium.com/lexical-labs-engineering/redux-best-practices-64d59775802e"
+      },
+      {
+        "author": "Stephen Scott",
+        "id": "d35c3603-4b05-4099-85da-75ea7571a487",
+        "foundDate": 1486792995228,
+        "publication": "freecodecamp",
+        "publishDate": 1486188000000,
+        "quote": "Here are three rules of thumb I use to determine that something is not worth testing:<br />1. Will the test have to duplicate exactly the application code? This will make it brittle.<br />2. Will making assertions in the test duplicate any behavior that is already covered by (and the responsibility of) library code?<br />3. From an outsider’s perspective, is this detail important, or is it only an internal concern? Can the effect of this internal detail be described using only the component’s public API?",
+        "title": "The Right Way to Test React Components",
+        "url": "https://medium.freecodecamp.com/the-right-way-to-test-react-components-548a4736ab22"
+      },
+      {
+        "author": "Harry Roberts",
+        "id": "ba61e6e3-b2d6-4d7d-b181-fc74db289867",
+        "foundDate": 1486643999702,
+        "publication": "Css Wizardry",
+        "publishDate": 1486533600000,
+        "quote": "Where should <code>.modal .btn {}</code> live?\n\nIt should live in the <code>.btn</code> file.<br />We should do our best to group our styles based on the subject (i.e. the key selector). In this example, the subject is <code>.btn</code>: that’s the thing we actually care about. <code>.modal</code> is purely a context for <code>.btn</code>, so we aren’t styling it at all. To this end, we shouldn’t move <code>.btn</code> styling out into another file.",
+        "title": "Code Smells in CSS Revisited",
+        "url": "https://csswizardry.com/2017/02/code-smells-in-css-revisited/"
+      },
+      {
+        "author": "David Walsh",
+        "id": "8c9c6874-1bbe-4e79-8916-ecf76a5934dc",
+        "foundDate": 1486180214904,
+        "publication": "David Walsh Blog",
+        "publishDate": 1485756000000,
+        "quote": "Thanks to ES6 and the likes of Babel, writing JavaScript has become incredibly dynamic, from new language syntax to custom parsing like JSX.  I've become a big fan of the spread operator, three dots that may change the way you complete tasks within JavaScript.  The following is a listing of my favorite uses of the spread operator within JavaScript!",
+        "title": "6 Great Uses of the Spread Operator",
+        "url": "https://davidwalsh.name/spread-operator"
+      },
+      {
+        "author": "Erik Aybar",
+        "id": "8b194661-4557-44df-ae32-40bd8a3c1e60",
+        "foundDate": 1485704767386,
+        "publication": "erikaybar.name",
+        "publishDate": 1485151200000,
+        "quote": "Warning: Mixing and Matching webpack CLI flags and webpack configs will result in fire.\nMake sure you either\n\nProvide one of the CLI shortcut flags -p or -d for production and development respectively OR\nSet a valid devtool option on your config.devtool.\nIf you attempt to do both, then you'll end up like me:\n\nFool me once, shame on you",
+        "title": "Source Maps with webpack in Chrome",
+        "url": "http://erikaybar.name/webpack-source-maps-in-chrome/"
+      },
+      {
+        "author": "Antoine Grondin",
+        "id": "7a2ff858-5f23-4683-bf27-f3d1158583a3",
+        "foundDate": 1485475405518,
+        "publication": "honeycomb.io/blog",
+        "publishDate": 1483941600000,
+        "quote": "The idea is to be able to quickly identify which components are affected and/or responsible for All The Things Being Broken. The purpose isn’t to shift blame, it’s just to have all the information you need to see who’s involved and what’s probably happening in the outage.",
+        "title": "Instrumentation: The First Four Things You Measure",
+        "url": "https://honeycomb.io/blog/2017/01/instrumentation-the-first-four-things-you-measure/"
+      },
+      {
+        "author": "Andrew Buntine",
+        "id": "cf066e28-83ec-4792-954d-832a56ea62c7",
+        "foundDate": 1485112008460,
+        "publication": "dev.to/buntine",
+        "publishDate": 1484200800000,
+        "quote": "As it turns out, the HTML specification actually documents this functionality. Although it seems major browsers are not implementing it uniformly at all. If you define more than one element with the same ID (you evil person), then Chrome will actually return an array of Element objects whilst Firefox returns the first element it saw.",
+        "title": "DOM elements with ID's are global variables",
+        "url": "https://dev.to/buntine/dom-elements-with-ids-are-global-variables"
+      },
+      {
+        "author": "Julie Zhuo",
+        "id": "c8b58982-3e5e-4b29-8c93-e66d25cf761a",
+        "foundDate": 1485110379748,
+        "publication": "medium.com/the-year-of-the-looking-glass",
+        "publishDate": 1481004000000,
+        "quote": "At a minimum, we meet her expectations. There are no frowns, no flickers of irritation. She sails through those doors and continues with her life. At best, we catch her attention. She pauses and allows herself a moment of wonder for our work. It’s more than she expects, and so she will remember it with fondness.To design is to be intentional about the outcome we want.",
+        "title": "Why Design",
+        "url": "https://medium.com/the-year-of-the-looking-glass/why-design-f3c8546c9672"
+      },
+      {
+        "author": "Hector Zarco",
+        "id": "1ccf4c67-31ed-4bd6-be2b-ed0e007d1f59",
+        "foundDate": 1484489537000,
+        "publication": "medium.com/@devlucky",
+        "publishDate": 1484200800000,
+        "quote": "I want to demonstrate you today how to create and use WebAssembly modules and later on consume them from the browser like they were js modules. In order to do so I will take the Fibonacci algorithm, which we already discussed here and we will compare its performance running it as a normal javascript function vs a WebAssembly module.",
+        "title": "How to get a performance boost using WebAssembly",
+        "url": "https://hackernoon.com/how-to-get-a-performance-boost-using-webassembly-8844ec6dd665"
+      },
+      {
+        "author": "Nelson Elhage",
+        "id": "13b5b238-cbfb-4498-be6f-79dbc7addf7e",
+        "foundDate": 1483331542466,
+        "publication": "Made of Bugs",
+        "publishDate": 1482991200000,
+        "quote": "Encode every single bug you find as a test, to ensure that you’ll notice if you ever encounter it again. \n\nThis doesn’t have to just mean “bugs reported by a user” or anything similar; Any bug you find in the course of development is worth writing a test for. Even if you find yourself half way into typing a line of code, realize you’ve made a mistake, and backspace half the line: Pause, and ask yourself “If I had made that mistake, is there a test I could have written to demonstrate it?”",
+        "title": "How I Write Tests",
+        "url": "https://blog.nelhage.com/2016/12/how-i-test/"
+      },
+      {
+        "author": "Tierney Coren",
+        "id": "121edb8d-e3c3-4e6c-aea2-421c6c85a2ef",
+        "foundDate": 1483055775409,
+        "publication": "nodesource.com",
+        "publishDate": 1473397200000,
+        "quote": "While there is no defined standard for handling multiple parameters with the same name the defacto standard across frameworks is to treat the values as an array. \n\nThis can be tricky since Express behavior for a single name is to return it as a String, when multiple are pass the type is changed to an Array. If this isn't accounted for in query handling, an application will emit an uncaughtException event that can bring the whole thing down, making this problem a potential DoS vector if not appropriately addressed.",
+        "title": "9 Security Tips to Keep Express from Getting Pwned",
+        "url": "https://nodesource.com/blog/nine-security-tips-to-keep-express-from-getting-pwned/"
+      },
+      {
+        "author": "Lukas White",
+        "id": "c2a129c4-fe9b-4dde-a680-42fe6d9a02af",
+        "foundDate": 1482623321266,
+        "publication": "sitepoint.com",
+        "publishDate": 1478584800000,
+        "quote": "There are a number of SaaS solutions for logging. These include Loggly, track.js, ErrorCeption, Airbrake and New Relic. Loggly is one of a number of these SaaS solutions. I’m going to use it as an example because it’s easy and free to get started. With the free plan you can log up to 200MB per day, and the data is stored for 7 days.",
+        "title": "Logging Errors in Client-Side Applications",
+        "url": "https://www.sitepoint.com/logging-errors-client-side-apps/"
+      },
+      {
+        "author": "Arunoda Susiripala",
+        "id": "7a60f714-dd02-49fa-84b9-4bbc28d25b44",
+        "foundDate": 1482622710181,
+        "publication": "medium.com/javascript-mantra",
+        "publishDate": 1479103200000,
+        "quote": "Doing the right thing: Building around a router. A lot of modern JavaScript app frameworks didn’t get this correct. A framework should have a router, and it should do more than just client side routing. Next.js has its own router, and it builds on top of it. Most importantly, you don’t really need to know about the router at all.",
+        "title": "Next.Js Is it the next big thing in JavaScript?",
+        "url": "https://medium.com/javascript-mantra/next-js-53e9cf4da5af#.68d18b2qz"
+      }
+    ],
+    "summary": "Links to some interesting web development blog posts that have helped solve tricky problems."
+  }
+}

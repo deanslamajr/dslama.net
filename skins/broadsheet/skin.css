@@ -390,7 +390,6 @@ html[data-skin="broadsheet"] .item-text {
   margin: 0;
   font-size: 0.9375rem;
   hyphens: auto;
-  text-wrap: pretty;
 }
 
 html[data-skin="broadsheet"] .item-quote p {
@@ -481,7 +480,6 @@ html[data-skin="broadsheet"] .about-picture-img {
 html[data-skin="broadsheet"] .about-bio {
   font-size: 1.125rem;
   hyphens: auto;
-  text-wrap: pretty;
 }
 
 html[data-skin="broadsheet"] .about-bio p {

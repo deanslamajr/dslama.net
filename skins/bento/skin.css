@@ -19,6 +19,9 @@ html[data-skin="bento"] {
   --s-tint-green: #e2f3e4;
   --s-tint-peach: #fde8d7;
   --s-tint-lilac: #efe4fb;
+  /* The heights of the two bars, for the scroll padding in base.css. */
+  --s-head-height: 5.5rem;
+  --s-foot-height: 3.5rem;
 }
 
 html[data-skin="bento"][data-mode="dark"] {
@@ -47,12 +50,14 @@ html[data-skin="bento"] .site {
   --s-r: 1.25rem;
   --s-pad: 1rem;
   --s-mono: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  /* Flex, not grid: a sticky bar in a grid can be held in its own row. */
+  display: flex;
+  flex-direction: column;
   gap: var(--s-gap);
   max-width: 75rem;
+  min-height: 100vh;
   margin: 0 auto;
-  padding: var(--s-gap);
+  padding: var(--s-gap) var(--s-gap) 0;
   color: var(--s-text);
   /* system-ui is late: on some Linux systems it is a font without a bold. */
   font-family:
@@ -99,7 +104,6 @@ html[data-skin="bento"] .site-title,
 html[data-skin="bento"] .site-logout,
 html[data-skin="bento"] .mode-toggle,
 html[data-skin="bento"] .site-nav-link,
-html[data-skin="bento"] .site-foot,
 html[data-skin="bento"] .page-head,
 html[data-skin="bento"] .page-status,
 html[data-skin="bento"] .page-action,
@@ -115,16 +119,23 @@ html[data-skin="bento"] .item {
   overflow-wrap: anywhere;
 }
 
-/* Head: 4 columns on a phone and a tablet, 12 on a desktop */
+/*
+ * Head. On a desktop it is one row of 12 columns. Below that, the title row
+ * scrolls away, and the row with the mode toggle and the four links stays.
+ */
 
 html[data-skin="bento"] .site-head {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--s-gap);
+  margin: calc(-1 * var(--s-gap)) calc(-1 * var(--s-gap)) 0;
+  padding: 0.5rem var(--s-gap);
+  background: var(--s-ground);
+  backdrop-filter: none;
 }
 
 html[data-skin="bento"] .site-title {
-  grid-column: span 3;
+  grid-column: span 4;
   border-color: var(--s-text);
   background-color: var(--s-text);
   color: var(--s-cell);
@@ -134,10 +145,6 @@ html[data-skin="bento"] .site-title {
   line-height: 1.3;
   text-align: left;
   cursor: pointer;
-}
-
-html[data-skin="bento"] .site-title:has(~ .site-logout) {
-  grid-column: span 2;
 }
 
 html[data-skin="bento"] .site-logout,
@@ -176,12 +183,20 @@ html[data-skin="bento"] .mode-toggle[data-target="light"] .mode-toggle-icon {
 }
 
 html[data-skin="bento"] .site-nav {
-  grid-column: 1 / -1;
+  grid-column: auto / -1;
+}
+
+html[data-skin="bento"] .site-title + .mode-toggle ~ .site-nav {
+  grid-column: span 7;
+}
+
+html[data-skin="bento"] .site-logout ~ .site-nav {
+  grid-column: span 6;
 }
 
 html[data-skin="bento"] .site-nav-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--s-gap);
   height: 100%;
   padding: 0;
@@ -211,30 +226,123 @@ html[data-skin="bento"] .site-nav-link[aria-current="page"] {
   color: var(--s-cell);
 }
 
-/* Footer */
+/*
+ * Footer: a bar of round cells, only while the picker is in it. The panel is a
+ * tray, and each era is one cell of it.
+ */
 
-html[data-skin="bento"] .site-foot:not(:has(.skin-picker-list)) {
+html[data-skin="bento"] .site-foot {
+  min-width: 0;
+}
+
+html[data-skin="bento"] .site-foot:has(.skin-picker-button) {
+  margin: auto calc(-1 * var(--s-gap)) 0;
+  padding: 0.5rem var(--s-gap);
+  background: var(--s-ground);
+  backdrop-filter: none;
+}
+
+html[data-skin="bento"] .skin-picker {
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+html[data-skin="bento"] .skin-picker-button,
+html[data-skin="bento"] .skin-picker-step {
+  min-height: 2.5rem;
+  border: 1px solid var(--s-muted);
+  border-radius: 999px;
+  background: var(--s-cell);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-skin="bento"] .skin-picker-button {
+  padding: 0 1rem;
+}
+
+html[data-skin="bento"] .skin-picker-step {
+  min-width: min(2.5rem, 11vw);
   padding: 0;
-  border: 0;
-  background-color: transparent;
+  font-size: 1rem;
+}
+
+html[data-skin="bento"] .skin-picker-label {
+  color: var(--s-muted);
+  font-weight: 400;
+}
+
+html[data-skin="bento"] .skin-picker-button::after {
+  content: "\25B4" / "";
+  flex: none;
+  color: var(--s-muted);
+}
+
+html[data-skin="bento"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-button {
+  border-color: var(--s-accent);
+  background: var(--s-accent);
+  color: var(--s-cell);
+}
+
+html[data-skin="bento"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-label,
+html[data-skin="bento"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-button::after {
+  color: inherit;
+}
+
+html[data-skin="bento"]
+  .skin-picker:has(.skin-picker-panel:popover-open)
+  .skin-picker-button::after {
+  content: "\25BE" / "";
+}
+
+html[data-skin="bento"] .skin-picker-panel {
+  width: min(calc(100% - 1rem), 42rem);
+  padding: 0.5rem;
+  border: 1px solid var(--s-muted);
+  border-radius: var(--s-r);
+  background: var(--s-ground);
+  color: var(--s-text);
+}
+
+html[data-skin="bento"] .skin-picker-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.5rem;
+}
+
+html[data-skin="bento"] .skin-picker-group {
+  padding: 0.375rem;
+  border: 1px solid var(--s-line);
+  border-radius: 1rem;
+  background: var(--s-cell);
+}
+
+html[data-skin="bento"] .skin-picker-group:not([data-era]) {
+  grid-column: 1 / -1;
+}
+
+html[data-skin="bento"] .skin-picker-era {
+  padding: 0.25rem 0.625rem;
+  color: var(--s-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 html[data-skin="bento"] .skin-picker-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
   padding: 0;
   list-style: none;
 }
 
 html[data-skin="bento"] .skin-picker-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  min-height: 1.75rem;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--s-muted);
-  border-radius: 999px;
-  font-size: 0.8125rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
   text-decoration: none;
 }
 
@@ -242,15 +350,30 @@ html[data-skin="bento"] .skin-picker-link:hover {
   text-decoration: underline;
 }
 
+html[data-skin="bento"] .site .skin-picker-link:focus-visible {
+  outline-offset: -2px;
+}
+
+html[data-skin="bento"] .skin-picker-year {
+  flex: none;
+  color: var(--s-muted);
+  font-size: 0.75rem;
+}
+
 html[data-skin="bento"] .skin-picker-link[aria-current="true"] {
-  border-color: var(--s-text);
   background: var(--s-text);
   color: var(--s-cell);
+  font-weight: 600;
+}
+
+html[data-skin="bento"] .skin-picker-link[aria-current="true"] .skin-picker-year {
+  color: inherit;
 }
 
 /* Pages */
 
 html[data-skin="bento"] .page {
+  flex: 1 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s-gap);
@@ -637,10 +760,6 @@ html[data-skin="bento"] .ornament--busy {
 /* Tablet: two columns of content */
 
 @media (min-width: 48em) {
-  html[data-skin="bento"] .site-nav-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   html[data-skin="bento"] .page--about {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -688,28 +807,10 @@ html[data-skin="bento"] .ornament--busy {
     --s-pad: 1.25rem;
   }
 
-  html[data-skin="bento"] .site-head,
   html[data-skin="bento"] .page--about,
   html[data-skin="bento"] .page--not-found,
   html[data-skin="bento"] .page--error {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  html[data-skin="bento"] .site-title,
-  html[data-skin="bento"] .site-title:has(~ .site-logout) {
-    grid-column: span 4;
-  }
-
-  html[data-skin="bento"] .site-nav {
-    grid-column: auto / -1;
-  }
-
-  html[data-skin="bento"] .site-title + .mode-toggle ~ .site-nav {
-    grid-column: span 7;
-  }
-
-  html[data-skin="bento"] .site-logout ~ .site-nav {
-    grid-column: span 6;
   }
 
   html[data-skin="bento"] .page--about {
@@ -761,6 +862,99 @@ html[data-skin="bento"] .ornament--busy {
 
   html[data-skin="bento"] .page-action {
     grid-column: span 4;
+  }
+}
+
+/* Phone and tablet: the compact head */
+
+@media (max-width: 63.99em) {
+  html[data-skin="bento"] {
+    --s-head-height: 3.75rem;
+  }
+
+  html[data-skin="bento"] .site-head {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    top: -3.75rem;
+  }
+
+  /* Back in view for the keyboard. */
+  html[data-skin="bento"]
+    .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+    top: 0;
+  }
+
+  /* A fixed height: the top of the sticky head counts on it. */
+  html[data-skin="bento"] .site-title {
+    grid-area: 1 / 1 / 2 / -1;
+    height: 3rem;
+    padding-top: 0;
+    padding-bottom: 0;
+    white-space: nowrap;
+  }
+
+  html[data-skin="bento"] .site-title:has(~ .site-logout) {
+    grid-column-end: 3;
+  }
+
+  html[data-skin="bento"] .site-logout {
+    grid-area: 1 / 3;
+    height: 3rem;
+    padding: 0 0.75rem;
+    border-radius: 0.875rem;
+  }
+
+  html[data-skin="bento"] .mode-toggle {
+    grid-area: 2 / 1;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    border-radius: 0.875rem;
+  }
+
+  /* The icon is the sign. A screen reader still reads the word. */
+  html[data-skin="bento"] .mode-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  html[data-skin="bento"] .site-head .site-nav {
+    grid-area: 2 / 2 / 3 / -1;
+  }
+
+  html[data-skin="bento"] .site-nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  html[data-skin="bento"] .site-nav-item {
+    flex: 1 1 auto;
+  }
+
+  html[data-skin="bento"] .site-nav-link {
+    min-height: 2.5rem;
+    padding: 0.25rem;
+    border-radius: 0.875rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 22.49em) {
+  html[data-skin="bento"] .site-nav-link {
+    padding: 0.25rem 0.125rem;
+    font-size: 0.75rem;
+  }
+
+  html[data-skin="bento"] .skin-picker {
+    gap: 0.375rem;
+  }
+
+  html[data-skin="bento"] .skin-picker-button {
+    padding: 0 0.75rem;
   }
 }
 

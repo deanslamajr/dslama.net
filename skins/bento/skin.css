@@ -147,7 +147,8 @@ html[data-skin="bento"] .mode-toggle {
   align-items: center;
   justify-content: center;
   gap: 0.125rem 0.375rem;
-  padding: 0.5rem;
+  padding: 0.5rem 0.25rem;
+  overflow-wrap: normal;
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
@@ -193,7 +194,8 @@ html[data-skin="bento"] .site-nav-link {
   justify-content: center;
   height: 100%;
   min-height: 3rem;
-  padding: 0.5rem;
+  padding: 0.5rem 0.25rem;
+  overflow-wrap: normal;
   font-weight: 600;
   text-align: center;
   text-decoration: none;
@@ -462,6 +464,11 @@ html[data-skin="bento"] .item-meta {
   font-size: 0.8125rem;
 }
 
+/* The date is always at the start of the last line of the cell. */
+html[data-skin="bento"] .page--readings .item-date {
+  display: block;
+}
+
 html[data-skin="bento"] .item-found {
   display: none;
 }
@@ -614,6 +621,7 @@ html[data-skin="bento"] .ornament--busy {
   height: 0.75rem;
   border-radius: 50%;
   background-color: var(--s-accent);
+  outline: 3px solid var(--s-ground);
 }
 
 /* Tablet: two columns of content */

@@ -168,6 +168,7 @@ html[data-skin="brutal"] .site-nav-item {
 }
 
 html[data-skin="brutal"] .site .site-nav-link {
+  flex: 1;
   padding: 0.5rem 1rem;
   font-size: 1.0625rem;
   text-transform: uppercase;
@@ -222,7 +223,7 @@ html[data-skin="brutal"] .page-title {
 
 html[data-skin="brutal"] .page-summary {
   max-width: 34rem;
-  margin: 1rem 0 0;
+  margin: 1.25rem 0 0;
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.35;
@@ -458,6 +459,12 @@ html[data-skin="brutal"] .item-meta {
   font-weight: 700;
 }
 
+html[data-skin="brutal"] .item-author,
+html[data-skin="brutal"] .item-publication {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 html[data-skin="brutal"] .item-author {
   color: var(--s-ink);
 }
@@ -671,6 +678,11 @@ html[data-skin="brutal"] .site .skin-picker-link[aria-current="true"] {
     --s-press: 2px;
     --s-push: 3px;
     padding: 1.75rem 0.75rem 3rem;
+  }
+
+  html[data-skin="brutal"] .site .site-nav-link {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
   }
 
   html[data-skin="brutal"] .site-nav-list {

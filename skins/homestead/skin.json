@@ -1,0 +1,11 @@
+{
+  "contract": 1,
+  "id": "homestead",
+  "name": "Free-host homepage",
+  "era": "Homepage era",
+  "year": 1997,
+  "modes": ["dark"],
+  "status": "draft",
+  "fonts": [],
+  "notes": "A personal homepage on a free host in the late 1990s. A tiled night sky, centered text in a beveled table, a scrolling welcome line and a page that is never finished. Every part was made by hand, and it shows."
+}

@@ -190,7 +190,10 @@ html[data-skin='weblog'] .skin-picker-link[aria-current='true'] {
 
 /* Footer column: the skin list and two badges */
 
+/* The badges come below the skin list, though they are first in the markup. */
 html[data-skin='weblog'] .site-foot {
+  display: flex;
+  flex-direction: column;
   padding: 0.625rem;
   border-top: var(--s-rule);
   background: var(--s-side);
@@ -219,6 +222,7 @@ html[data-skin='weblog'] .skin-picker-link {
 
 html[data-skin='weblog'] .ornament--foot {
   display: flex;
+  order: 1;
   flex-wrap: wrap;
   gap: 0.375rem;
 }
@@ -245,9 +249,9 @@ html[data-skin='weblog'] .ornament--foot::before {
 }
 
 html[data-skin='weblog'] .ornament--foot::after {
-  content: 'HTML no tables' / '';
+  content: 'HTML  no tables' / '';
   padding-left: 0.1875rem;
-  background: linear-gradient(90deg, #ff6600 2.125rem, #898e79 2.125rem);
+  background: linear-gradient(90deg, #ff6600 1.9375rem, #898e79 1.9375rem);
 }
 
 /* Bottom strip */
@@ -415,23 +419,16 @@ html[data-skin='weblog'] .about-bio td {
 /* Entries */
 
 html[data-skin='weblog'] .items {
-  margin: 0 -0.25rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* The side padding keeps focus outlines inside the paint containment. */
 html[data-skin='weblog'] .item {
   display: flex;
   flex-direction: column;
   min-width: 0;
   margin: 0 0 1.75rem;
-  padding: 0 0.25rem;
-}
-
-html[data-skin='weblog'] .page--readings .items > .item {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 16rem;
 }
 
 /* The date bar */
@@ -537,6 +534,11 @@ html[data-skin='weblog'] .item-quote h4 {
 html[data-skin='weblog'] .item-quote ul,
 html[data-skin='weblog'] .item-quote ol {
   padding-left: 1.25rem;
+}
+
+/* A quote arrives as text. Keep its line breaks. */
+html[data-skin='weblog'] .item-quote p {
+  white-space: pre-line;
 }
 
 html[data-skin='weblog'] .item-quote pre {

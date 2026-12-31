@@ -297,7 +297,7 @@ html[data-skin="terminal"] .ornament--site-bottom::before {
 /* 6. Page head */
 
 html[data-skin="terminal"] .page-head {
-  margin-bottom: calc(2 * var(--s-line));
+  margin-bottom: var(--s-line);
 }
 
 html[data-skin="terminal"] .page-title {
@@ -337,7 +337,7 @@ html[data-skin="terminal"] .item {
 }
 
 html[data-skin="terminal"] .item + .item {
-  margin-top: calc(2 * var(--s-line));
+  margin-top: var(--s-line);
 }
 
 /* The number comes from --i, so that content-visibility cannot reset it. */
@@ -430,7 +430,7 @@ html[data-skin="terminal"] .page--readings .item {
 }
 
 html[data-skin="terminal"] .page--readings .item + .item {
-  margin-top: 2.5rem;
+  margin-top: var(--s-line);
 }
 
 html[data-skin="terminal"] .page--readings .item[data-first-of-year] {
@@ -708,6 +708,15 @@ html[data-skin="terminal"] .ornament--busy::before {
 
   html[data-skin="terminal"] .ornament--site-bottom {
     padding: 0 0.75rem;
+  }
+
+  /* The date gets its own line, so that it does not break in the middle. */
+  html[data-skin="terminal"] .page--readings .item-date {
+    display: block;
+  }
+
+  html[data-skin="terminal"] .page--readings .item-meta .item-date::before {
+    content: none;
   }
 }
 

@@ -341,7 +341,6 @@ html[data-skin="terminal"] .item + .item {
   margin-top: var(--s-line);
 }
 
-/* The number comes from --i, so that content-visibility cannot reset it. */
 html[data-skin="terminal"] .item::before {
   counter-reset: terminal-item calc(var(--i) + 1);
   content: counter(terminal-item, decimal-leading-zero);
@@ -424,10 +423,7 @@ html[data-skin="terminal"] .item-links .link::after {
 /* 9. Readings: 81 items */
 
 html[data-skin="terminal"] .page--readings .item {
-  /* Room for the focus outline, which content-visibility would clip. */
   padding: 0.25rem 0;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 16rem;
 }
 
 html[data-skin="terminal"] .page--readings .item + .item {

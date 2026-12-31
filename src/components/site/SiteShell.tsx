@@ -3,6 +3,7 @@ import React from 'react';
 import { siteTitle } from '../../constants';
 import { Navbar } from '../navbar';
 import { Ornament } from './Ornament';
+import { SkinPicker } from './SkinPicker';
 import { PageName } from './types';
 
 type SiteShellProps = {
@@ -26,8 +27,7 @@ export const SiteShell: React.FC<SiteShellProps> = ({
     {children}
     <footer className="site-foot">
       <Ornament slot="foot" title={siteTitle} />
-      {/* The picker slot. It is empty while the picker is off. */}
-      <nav className="skin-picker" aria-label="skins" />
+      <SkinPicker />
     </footer>
     {isChangingRoute && (
       <div className="site-busy" role="status">

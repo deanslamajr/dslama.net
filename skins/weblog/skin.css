@@ -20,6 +20,9 @@ html[data-skin="weblog"] {
   --s-sans: Verdana, Geneva, "DejaVu Sans", "Bitstream Vera Sans", sans-serif;
   --s-mono: "Courier New", Courier, "Liberation Mono", monospace;
   color-scheme: light;
+  /* The strip of page links, and the footer bar. */
+  --s-head-height: 2.75rem;
+  --s-foot-height: 2.875rem;
   background: var(--s-desk);
 }
 
@@ -71,17 +74,26 @@ html[data-skin="weblog"] .site .skip-link:focus {
 
 /* Banner */
 
+/* The banner scrolls away. The strip of page links stays. */
 html[data-skin="weblog"] .site-head {
-  position: relative;
+  top: calc(-6.625rem);
   display: flex;
   flex-direction: column;
   min-width: 0;
+  background: var(--s-side);
+  backdrop-filter: none;
+}
+
+/* Back in view for the keyboard. */
+html[data-skin="weblog"]
+  .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+  top: 0;
 }
 
 html[data-skin="weblog"] .site-title {
   display: block;
   width: 100%;
-  min-height: 1.75rem;
+  min-height: 6.25rem;
   margin: 0;
   padding: 1.5rem 1.25rem 1rem;
   border: 0;
@@ -188,36 +200,150 @@ html[data-skin="weblog"] .skin-picker-link[aria-current="true"] {
   font-weight: bold;
 }
 
-/* Footer column: the skin list and two badges */
+/* Footer: two badges and, with the picker, a thin bar. */
 
-/* The badges come below the skin list, though they are first in the markup. */
+/* The badges come below the picker, though they are first in the markup. */
 html[data-skin="weblog"] .site-foot {
   display: flex;
   flex-direction: column;
+  gap: 0.5rem;
   padding: 0.625rem;
   border-top: var(--s-rule);
   background: var(--s-side);
   font-size: 0.75rem;
 }
 
+html[data-skin="weblog"] .site-foot:has(.skin-picker-button) {
+  padding: 0.375rem;
+  border-top: 1px solid #999999;
+  backdrop-filter: none;
+}
+
+html[data-skin="weblog"] .skin-picker {
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+html[data-skin="weblog"] .skin-picker-button,
+html[data-skin="weblog"] .skin-picker-step {
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  color: var(--s-link);
+  background: var(--s-paper);
+  border: 1px solid #999999;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+html[data-skin="weblog"] .skin-picker-step {
+  min-width: min(2.25rem, 10vw);
+  padding: 0;
+}
+
+html[data-skin="weblog"] .skin-picker-button:hover,
+html[data-skin="weblog"] .skin-picker-step:hover {
+  color: var(--s-hover);
+  border-color: var(--s-hover);
+}
+
+html[data-skin="weblog"] .site .skin-picker-button:focus-visible,
+html[data-skin="weblog"] .site .skin-picker-step:focus-visible {
+  outline-offset: -3px;
+}
+
+html[data-skin="weblog"] .skin-picker-label {
+  color: var(--s-meta);
+}
+
+html[data-skin="weblog"] .skin-picker-label::after {
+  content: ":" / "";
+}
+
+html[data-skin="weblog"] .skin-picker-current {
+  font-weight: bold;
+}
+
+html[data-skin="weblog"] .skin-picker-button::after {
+  flex: none;
+  content: "\25B4" / "";
+}
+
+html[data-skin="weblog"]
+  .skin-picker:has(.skin-picker-panel:popover-open)
+  .skin-picker-button::after {
+  content: "\25BE" / "";
+}
+
+/* The open panel: a sidebar box with a title bar. */
+html[data-skin="weblog"] .skin-picker-panel {
+  width: min(100%, 36rem);
+  padding: 0;
+  color: var(--s-text);
+  background: var(--s-paper);
+  border: 1px solid #999999;
+  font-family: var(--s-sans);
+  font-size: 0.75rem;
+}
+
+html[data-skin="weblog"] .skin-picker-panel::before {
+  display: block;
+  padding: 0.375rem 0.625rem;
+  content: "skins" / "";
+  color: #ffffff;
+  background: var(--s-link);
+  font-family: var(--s-serif);
+  font-size: 0.9375rem;
+  letter-spacing: 0.1em;
+}
+
+html[data-skin="weblog"] .skin-picker-groups {
+  columns: 14rem;
+  column-gap: 1rem;
+  padding: 0.25rem 0.625rem 0.625rem;
+}
+
+html[data-skin="weblog"] .skin-picker-group {
+  break-inside: avoid;
+  padding-top: 0.375rem;
+}
+
+html[data-skin="weblog"] .skin-picker-era {
+  margin: 0;
+  border-bottom: var(--s-rule);
+  color: var(--s-meta);
+  font-size: 0.6875rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 html[data-skin="weblog"] .skin-picker-list {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 0.75rem;
-  margin: 0 0 0.625rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-html[data-skin="weblog"] .skin-picker-list::before {
-  content: "skins" / "";
-  flex-basis: 100%;
-}
-
 html[data-skin="weblog"] .skin-picker-link {
-  display: inline-block;
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
   min-height: 1.75rem;
   padding: 0.3125rem 0.125rem;
+}
+
+html[data-skin="weblog"] .skin-picker-year {
+  flex: none;
+  margin-left: auto;
+  color: var(--s-meta);
+  font-weight: normal;
+}
+
+html[data-skin="weblog"] .site .skin-picker-link:focus-visible {
+  outline-offset: -2px;
+}
+
+html[data-skin="weblog"] .skin-picker-link[aria-current="true"] {
+  background: var(--s-side);
 }
 
 html[data-skin="weblog"] .ornament--foot {
@@ -225,6 +351,12 @@ html[data-skin="weblog"] .ornament--foot {
   order: 1;
   flex-wrap: wrap;
   gap: 0.375rem;
+}
+
+html[data-skin="weblog"]
+  .site-foot:has(.skin-picker-button)
+  .ornament--foot {
+  display: none;
 }
 
 html[data-skin="weblog"] .ornament--foot::before,
@@ -633,7 +765,7 @@ html[data-skin="weblog"] .ornament--busy::before {
 /* Sidebar headings */
 
 html[data-skin="weblog"] .site-nav::before,
-html[data-skin="weblog"] .skin-picker-list::before {
+html[data-skin="weblog"] .site-foot:has(.skin-picker-button)::before {
   border-bottom: var(--s-rule);
   color: var(--s-meta);
   font-size: 0.6875rem;
@@ -642,142 +774,168 @@ html[data-skin="weblog"] .skin-picker-list::before {
   text-transform: uppercase;
 }
 
-/* Three columns */
+/*
+ * Three columns. They need subgrid. A browser without it keeps one column,
+ * with the two bars.
+ */
 
 @media (min-width: 48em) {
-  html[data-skin="weblog"] .site {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr) 11rem;
-    grid-template-rows: auto auto 1fr auto;
-    margin: 0.625rem auto;
-    font-size: 0.8125rem;
-  }
-
-  html[data-skin="weblog"] .site-head {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-row: 1 / 4;
-    grid-template-columns: subgrid;
-    grid-template-rows: subgrid;
-  }
-
-  html[data-skin="weblog"] .site-title {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  html[data-skin="weblog"] .site-logout {
-    position: static;
-    z-index: 1;
-    grid-column: 3;
-    grid-row: 1;
-    align-self: start;
-    justify-self: end;
-  }
-
-  html[data-skin="weblog"] .ornament--head {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  html[data-skin="weblog"] .site-nav {
-    grid-column: 1;
-    grid-row: 3;
-    align-self: start;
-    padding: 0.625rem;
-    border-right: var(--s-rule);
-    font-size: 0.6875rem;
-  }
-
-  html[data-skin="weblog"] .site-nav::before {
-    content: "pages" / "";
-    display: block;
-  }
-
-  html[data-skin="weblog"] .site-nav-list {
-    display: block;
-  }
-
-  html[data-skin="weblog"] .site-nav-item + .site-nav-item::before {
-    content: none;
-  }
-
-  html[data-skin="weblog"] .site-nav-link {
-    padding: 0.3125rem 0.125rem;
-  }
-
-  html[data-skin="weblog"] .page {
-    grid-column: 2;
-    grid-row: 3;
-    padding: 1.25rem 1.5rem;
-  }
-
-  html[data-skin="weblog"] .site-foot {
-    grid-column: 3;
-    grid-row: 3;
-    align-self: start;
-    border-top: 0;
-    border-bottom: var(--s-rule);
-    border-left: var(--s-rule);
-    font-size: 0.6875rem;
-  }
-
-  html[data-skin="weblog"] .skin-picker-list {
-    display: block;
-  }
-
-  html[data-skin="weblog"] .skin-picker-list::before {
-    display: block;
-  }
-
-  html[data-skin="weblog"] .skin-picker-link {
-    display: block;
-  }
-
-  html[data-skin="weblog"] .ornament--foot {
-    flex-direction: column;
-  }
-
-  html[data-skin="weblog"] .ornament--site-bottom {
-    grid-column: 1 / -1;
-    grid-row: 4;
-  }
-}
-
-/* Without subgrid, the page links are a strip under the banner. */
-@supports not (grid-template-rows: subgrid) {
-  @media (min-width: 48em) {
-    html[data-skin="weblog"] .site {
-      grid-template-columns: minmax(0, 1fr) 11rem;
-      grid-template-rows: auto 1fr auto;
+  @supports (grid-template-rows: subgrid) {
+    html[data-skin="weblog"] {
+      /* Nothing covers the middle column. */
+      --s-head-height: 0rem;
+      --s-foot-height: 0rem;
     }
 
+    html[data-skin="weblog"] .site {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr) 14rem;
+      grid-template-rows: auto auto 1fr auto;
+      margin: 0.625rem auto;
+      font-size: 0.8125rem;
+    }
+
+    /* The head only places its parts here. The sidebar with the links sticks. */
     html[data-skin="weblog"] .site-head {
-      display: flex;
+      position: static;
+      z-index: auto;
+      display: grid;
+      grid-column: 1 / -1;
+      grid-row: 1 / 4;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      background: none;
+    }
+
+    html[data-skin="weblog"] .site-title {
+      grid-column: 1 / -1;
       grid-row: 1;
     }
 
     html[data-skin="weblog"] .site-logout {
-      position: absolute;
+      position: static;
+      z-index: 1;
+      grid-column: 3;
+      grid-row: 1;
+      align-self: start;
+      justify-self: end;
+    }
+
+    html[data-skin="weblog"] .ornament--head {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    html[data-skin="weblog"] .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      grid-column: 1;
+      grid-row: 3;
+      align-self: start;
+      padding: 0.625rem;
+      border-right: var(--s-rule);
+      font-size: 0.6875rem;
+    }
+
+    html[data-skin="weblog"] .site-nav::before {
+      content: "pages" / "";
+      display: block;
     }
 
     html[data-skin="weblog"] .site-nav-list {
-      display: flex;
-      column-gap: 0.75rem;
+      display: block;
+    }
+
+    html[data-skin="weblog"] .site-nav-item + .site-nav-item::before {
+      content: none;
+    }
+
+    html[data-skin="weblog"] .site-nav-link {
+      padding: 0.3125rem 0.125rem;
     }
 
     html[data-skin="weblog"] .page {
-      grid-column: 1;
-      grid-row: 2;
+      grid-column: 2;
+      grid-row: 3;
+      padding: 1.25rem 1.5rem;
     }
 
-    html[data-skin="weblog"] .site-foot {
-      grid-column: 2;
-      grid-row: 2;
+    /* The picker is a sidebar box that sticks to the top of the window. */
+    html[data-skin="weblog"] .site-foot,
+    html[data-skin="weblog"] .site-foot:has(.skin-picker-button) {
+      top: 0;
+      bottom: auto;
+      grid-column: 3;
+      grid-row: 3;
+      align-self: start;
+      padding: 0.625rem 0.375rem;
+      border-top: 0;
+      border-bottom: var(--s-rule);
+      border-left: var(--s-rule);
+      font-size: 0.6875rem;
+    }
+
+    html[data-skin="weblog"] .site-foot:has(.skin-picker-button) {
+      position: sticky;
+    }
+
+    html[data-skin="weblog"] .site-foot:has(.skin-picker-button)::before {
+      content: "skins" / "";
+    }
+
+    html[data-skin="weblog"]
+      .site-foot:has(.skin-picker-button)
+      .ornament--foot {
+      display: flex;
+    }
+
+    html[data-skin="weblog"] .skin-picker-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    html[data-skin="weblog"] .skin-picker-button {
+      flex: 1;
+      justify-content: center;
+      padding: 0 0.125rem;
+    }
+
+    html[data-skin="weblog"] .skin-picker {
+      gap: 0.125rem;
+    }
+
+    html[data-skin="weblog"] .skin-picker-step {
+      min-width: 1.5rem;
+    }
+
+    /* The name needs the room. The panel does not open upward here. */
+    html[data-skin="weblog"] .skin-picker-button::after,
+    html[data-skin="weblog"]
+      .skin-picker:has(.skin-picker-panel:popover-open)
+      .skin-picker-button::after {
+      content: none;
+    }
+
+    /* The panel opens to the left of its box. */
+    html[data-skin="weblog"] .skin-picker-panel {
+      inset: 0.625rem calc(max(0px, 50% - 30rem) + 14rem) auto auto;
+      width: 19rem;
+      max-height: calc(100dvh - 1.25rem);
+    }
+
+    html[data-skin="weblog"] .ornament--foot {
+      flex-direction: column;
     }
 
     html[data-skin="weblog"] .ornament--site-bottom {
-      grid-row: 3;
+      grid-column: 1 / -1;
+      grid-row: 4;
     }
   }
 }

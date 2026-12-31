@@ -18,6 +18,11 @@ html[data-skin="broadsheet"] {
   --s-mono: "Courier New", Courier, "Nimbus Mono PS", monospace;
   --s-hair: 1px solid var(--s-ink);
   --s-double: 4px double var(--s-ink);
+  /* The name stays on one line, so that the offset of the head is right. */
+  --s-title-size: min(clamp(2rem, 9vw, 7rem), 13vw);
+  /* The nav line and the footer bar. */
+  --s-head-height: 3rem;
+  --s-foot-height: 3.25rem;
 }
 
 html[data-skin="broadsheet"],
@@ -129,12 +134,22 @@ html[data-skin="broadsheet"]
 
 /* Masthead */
 
+/* The name of the paper scrolls away. The line of sections stays. */
 html[data-skin="broadsheet"] .site-head {
-  position: relative;
+  top: calc(-4px - 1.25rem - var(--s-title-size));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
+  background: var(--s-paper);
   border-top: var(--s-double);
   border-bottom: var(--s-double);
+  backdrop-filter: none;
+}
+
+/* Back in view for the keyboard. */
+html[data-skin="broadsheet"]
+  .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+  top: 0;
 }
 
 html[data-skin="broadsheet"] .site-title {
@@ -144,7 +159,8 @@ html[data-skin="broadsheet"] .site-title {
   border: 0;
   cursor: pointer;
   font-family: var(--s-display);
-  font-size: clamp(2.5rem, 9vw, 7rem);
+  font-size: var(--s-title-size);
+  max-width: 100%;
   font-weight: 900;
   letter-spacing: 0.02em;
   line-height: 1;
@@ -281,6 +297,7 @@ html[data-skin="broadsheet"] .item + .item {
 }
 
 html[data-skin="broadsheet"] .item-title {
+  overflow-wrap: anywhere;
   margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
@@ -635,33 +652,177 @@ html[data-skin="broadsheet"] .ornament--foot::before {
   content: "\2766" / "";
 }
 
-html[data-skin="broadsheet"] .skin-picker:not(:empty)::before {
-  content: "Other editions" / "";
+/* With the picker, the footer is a thin bar at the foot of the sheet. */
+html[data-skin="broadsheet"] .site-foot:has(.skin-picker-button) {
+  padding: 0.25rem 0;
+  background: var(--s-paper);
+  backdrop-filter: none;
+}
+
+html[data-skin="broadsheet"]
+  .site-foot:has(.skin-picker-button)
+  .ornament--foot {
+  display: none;
+}
+
+html[data-skin="broadsheet"] .skin-picker {
+  justify-content: center;
+}
+
+html[data-skin="broadsheet"] .skin-picker-button,
+html[data-skin="broadsheet"] .skin-picker-step {
+  min-height: 2.25rem;
+  padding: 0 0.625rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 1.0625rem;
+}
+
+html[data-skin="broadsheet"] .skin-picker-step {
+  min-width: min(2.75rem, 12vw);
+  padding: 0;
+  border-left: var(--s-hair);
+}
+
+html[data-skin="broadsheet"] .skin-picker-step--previous {
+  border-right: var(--s-hair);
+  border-left: 0;
+}
+
+html[data-skin="broadsheet"] .skin-picker-step--next {
+  border-left: var(--s-hair);
+}
+
+html[data-skin="broadsheet"] .site .skin-picker-button:focus-visible,
+html[data-skin="broadsheet"] .site .skin-picker-step:focus-visible {
+  outline-offset: -3px;
+}
+
+html[data-skin="broadsheet"] .skin-picker-step:hover,
+html[data-skin="broadsheet"] .skin-picker-button:hover {
+  background: #e8e1cc;
+}
+
+html[data-skin="broadsheet"] .skin-picker-label {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+}
+
+html[data-skin="broadsheet"] .skin-picker-current {
+  font-style: italic;
+  font-weight: 700;
+}
+
+html[data-skin="broadsheet"] .skin-picker-button::after {
+  flex: none;
+  content: "\25B4" / "";
+}
+
+html[data-skin="broadsheet"]
+  .skin-picker:has(.skin-picker-panel:popover-open)
+  .skin-picker-button::after {
+  content: "\25BE" / "";
+}
+
+/* The open panel: the index of the paper. */
+html[data-skin="broadsheet"] .skin-picker-panel {
+  width: min(100%, 48rem);
+  padding: 0 0.875rem 0.75rem;
+  color: var(--s-ink);
+  background: var(--s-paper);
+  border: var(--s-hair);
+  border-top: var(--s-double);
+  font-family: var(--s-text);
+}
+
+html[data-skin="broadsheet"] .skin-picker-panel::before {
+  display: block;
+  padding: 0.375rem 0;
+  border-bottom: var(--s-double);
+  content: "Index of editions" / "";
+  font-family: var(--s-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+html[data-skin="broadsheet"] .skin-picker-groups {
+  columns: 15rem;
+  column-gap: 1.5rem;
+  column-rule: var(--s-hair);
+}
+
+html[data-skin="broadsheet"] .skin-picker-group {
+  break-inside: avoid;
+  padding-top: 0.5rem;
+}
+
+html[data-skin="broadsheet"] .skin-picker-era {
+  margin: 0;
+  border-bottom: var(--s-hair);
+  font-size: 1.0625rem;
+  font-variant-caps: all-small-caps;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
 }
 
 html[data-skin="broadsheet"] .skin-picker-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   margin: 0;
   padding: 0;
-  font-style: italic;
   list-style: none;
 }
 
-html[data-skin="broadsheet"] .skin-picker-item:not(:last-child)::after {
-  content: "\00b7" / "";
+/* Name, a row of dots, the year. */
+html[data-skin="broadsheet"] .site .skin-picker-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.25rem 0.125rem;
+  text-align: left;
+  text-decoration: none;
 }
 
-html[data-skin="broadsheet"] .site .skin-picker-link {
-  display: inline-block;
-  min-height: 1.75rem;
-  padding: 0.125rem 0.5rem;
+html[data-skin="broadsheet"] .skin-picker-link::after {
+  flex: 1 1 1rem;
+  order: 1;
+  border-bottom: 1px dotted var(--s-ink-2);
+  content: "" / "";
+}
+
+html[data-skin="broadsheet"] .skin-picker-year {
+  flex: none;
+  order: 2;
+  font-variant-numeric: oldstyle-nums;
+}
+
+html[data-skin="broadsheet"] .site .skin-picker-link:hover .skin-picker-name {
+  text-decoration: underline;
+}
+
+html[data-skin="broadsheet"] .site .skin-picker-link:focus-visible {
+  outline-offset: -2px;
 }
 
 html[data-skin="broadsheet"] .skin-picker-link[aria-current] {
-  font-style: normal;
   font-weight: 700;
+}
+
+html[data-skin="broadsheet"] .skin-picker-link[aria-current] .skin-picker-name::before {
+  content: "\261E\00a0" / "";
+}
+
+/* Below 48em, the logout button has a row of its own, which scrolls away too. */
+html[data-skin="broadsheet"] .site-head:has(.site-logout) {
+  top: calc(-4px - 3rem - var(--s-title-size));
+}
+
+html[data-skin="broadsheet"]
+  .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+  top: 0;
 }
 
 /* The nav wraps here, so a rule would start a row. */
@@ -676,6 +837,15 @@ html[data-skin="broadsheet"] .skin-picker-link[aria-current] {
 @media (min-width: 48em) {
   html[data-skin="broadsheet"] .site {
     padding: 0 2rem;
+  }
+
+  html[data-skin="broadsheet"] .site-head:has(.site-logout) {
+    top: calc(-4px - 1.25rem - var(--s-title-size));
+  }
+
+  html[data-skin="broadsheet"]
+    .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+    top: 0;
   }
 
   html[data-skin="broadsheet"] .site-logout {

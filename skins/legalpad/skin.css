@@ -1,0 +1,748 @@
+/*
+ * Yellow legal pad, about 2011. A ruled yellow pad on a dark desk.
+ *
+ * The line grid: inside main every text line is var(--s-line) high, every
+ * vertical space is a whole number of lines, and no box adds a border to the
+ * height. The faces below give each local font the same ascent and descent, so
+ * that the base line does not depend on which font the machine has:
+ * base line = line / 2 + 0.345em. --s-shift puts a rule just under it. A
+ * larger or smaller text size gets a `top` correction of 0.345 x the
+ * difference in size.
+ */
+
+@font-face {
+  font-family: "legalpad-hand";
+  font-weight: 400;
+  src:
+    local("Noteworthy Light"),
+    local("Noteworthy-Light"),
+    local("Segoe Print"),
+    local("Comic Sans MS"),
+    local("Comic Neue"),
+    local("DejaVu Sans"),
+    local("Liberation Sans");
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "legalpad-hand";
+  font-weight: 700;
+  src:
+    local("Noteworthy Bold"),
+    local("Noteworthy-Bold"),
+    local("Segoe Print Bold"),
+    local("Comic Sans MS Bold"),
+    local("Comic Neue Bold"),
+    local("DejaVu Sans Bold"),
+    local("Liberation Sans Bold");
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "legalpad-marker";
+  font-weight: 400 700;
+  src:
+    local("MarkerFelt-Wide"),
+    local("Marker Felt Wide"),
+    local("Segoe Print Bold"),
+    local("Comic Sans MS Bold"),
+    local("Comic Neue Bold"),
+    local("DejaVu Sans Bold"),
+    local("Liberation Sans Bold");
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "legalpad-mono";
+  font-weight: 400 700;
+  src:
+    local("Courier New"),
+    local("Liberation Mono"),
+    local("DejaVu Sans Mono");
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@keyframes legalpad-stroke {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+html[data-skin="legalpad"] {
+  --s-paper: #fdf3a7;
+  --s-ink: #1c2a4a;
+  --s-marker: #111111;
+  --s-link: #0b3d91;
+  --s-visited: #5b2a86;
+  --s-pencil: #4a5370;
+  --s-red: #b3261e;
+  --s-pink: #ffb3c7;
+  --s-desk: #3b2a20;
+  --s-hand: "legalpad-hand", "Noteworthy", "Segoe Print", "Comic Sans MS", "Comic Neue", "DejaVu Sans", cursive;
+  --s-marker-face: "legalpad-marker", "Marker Felt", "Segoe Print", "Comic Sans MS", "Comic Neue", "DejaVu Sans", fantasy;
+  --s-mono: "legalpad-mono", "Courier New", Courier, "Liberation Mono", monospace;
+  background: var(--s-desk);
+}
+
+html[data-skin="legalpad"] body {
+  background: var(--s-desk)
+    repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 9px);
+  min-height: 100vh;
+  color-scheme: light;
+}
+
+/* Shell */
+
+html[data-skin="legalpad"] .site {
+  --s-line: 1.75rem;
+  --s-shift: 1.375rem;
+  --s-margin: 3.5rem;
+  --s-pad-left: 4.5rem;
+  --s-pad-right: 1.5rem;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+  font-family: var(--s-hand);
+  font-size: 1.0625rem;
+  line-height: var(--s-line);
+  color: var(--s-ink);
+  text-align: left;
+}
+
+html[data-skin="legalpad"] .site a {
+  color: var(--s-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+html[data-skin="legalpad"] .site a:visited {
+  color: var(--s-visited);
+}
+
+html[data-skin="legalpad"] .site a:focus-visible,
+html[data-skin="legalpad"] .site button:focus-visible {
+  outline: 2px solid var(--s-red);
+  outline-offset: 2px;
+  border-radius: 0.5rem 0.2rem;
+}
+
+html[data-skin="legalpad"] .site .skip-link:focus {
+  padding: 0.5rem 1rem;
+  background: #ffffff;
+  color: var(--s-ink);
+  outline: 3px solid var(--s-red);
+  outline-offset: -5px;
+}
+
+/* Head: a paper label and index tabs on the desk */
+
+html[data-skin="legalpad"] .site-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: 0.75rem;
+  row-gap: 0.75rem;
+}
+
+html[data-skin="legalpad"] .site-title {
+  min-height: 1.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0.25rem 1rem;
+  font-family: var(--s-marker-face);
+  font-size: 1.75rem;
+  line-height: 1.3;
+  color: var(--s-marker);
+  background: #ffffff;
+  border: 1px solid #cfcfcf;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  transform: rotate(-1.2deg);
+  cursor: pointer;
+}
+
+html[data-skin="legalpad"] .site-logout {
+  min-height: 1.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0 0.625rem;
+  font-size: 0.875rem;
+  color: var(--s-ink);
+  background: #ffffff;
+  border: 1px solid #cfcfcf;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+/* The desk is dark, so controls on it take a pale focus ring. */
+
+html[data-skin="legalpad"] .site .site-title:focus-visible,
+html[data-skin="legalpad"] .site .site-logout:focus-visible,
+html[data-skin="legalpad"] .site .site-nav-link:focus-visible,
+html[data-skin="legalpad"] .site .skin-picker-link:focus-visible {
+  outline-color: var(--s-paper);
+}
+
+html[data-skin="legalpad"] .site-nav {
+  margin-left: auto;
+}
+
+html[data-skin="legalpad"] .site-nav-list {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="legalpad"] .site .site-nav-link {
+  display: block;
+  min-height: 1.75rem;
+  padding: 0.375rem 0.875rem;
+  text-align: center;
+  color: var(--s-ink);
+  background: #ffffff;
+  border-radius: 0.5rem 0.5rem 0 0;
+  box-shadow: inset 0 4px 0 var(--s-pink);
+}
+
+html[data-skin="legalpad"] .site-nav-item:nth-child(2) .site-nav-link {
+  box-shadow: inset 0 4px 0 #9cc3d8;
+}
+
+html[data-skin="legalpad"] .site-nav-item:nth-child(3) .site-nav-link {
+  box-shadow: inset 0 4px 0 #b8e0a5;
+}
+
+html[data-skin="legalpad"] .site-nav-item:nth-child(4) .site-nav-link {
+  box-shadow: inset 0 4px 0 #ffd27a;
+}
+
+html[data-skin="legalpad"] .site .site-nav-link[aria-current="page"] {
+  padding-bottom: 0.625rem;
+  font-weight: 700;
+  background: var(--s-paper);
+}
+
+/* The pad */
+
+html[data-skin="legalpad"] main.page {
+  display: flow-root;
+  position: relative;
+  min-height: calc(var(--s-line) * 16);
+  padding: 0 var(--s-pad-right) calc(var(--s-line) * 2) var(--s-pad-left);
+  overflow-wrap: anywhere;
+  background-color: var(--s-paper);
+  background-image:
+    linear-gradient(to right, transparent var(--s-margin), #d9534f var(--s-margin), #d9534f calc(var(--s-margin) + 1px), transparent calc(var(--s-margin) + 1px), transparent calc(var(--s-margin) + 4px), #d9534f calc(var(--s-margin) + 4px), #d9534f calc(var(--s-margin) + 5px), transparent calc(var(--s-margin) + 5px)),
+    linear-gradient(to bottom, transparent calc(var(--s-line) - 1px), #9cc3d8 calc(var(--s-line) - 1px));
+  background-size: 100% 100%, 100% var(--s-line);
+  background-position: 0 0, 0 var(--s-shift);
+  box-shadow:
+    0 1px 0 #e6da8a,
+    0 3px 0 var(--s-paper),
+    0 4px 0 #e6da8a,
+    0 6px 0 var(--s-paper),
+    0 7px 0 #d9cd7f,
+    0 12px 24px rgba(0, 0, 0, 0.45);
+}
+
+html[data-skin="legalpad"] main.page:focus-visible {
+  outline: 2px solid var(--s-paper);
+  outline-offset: 0.75rem;
+}
+
+html[data-skin="legalpad"] .ornament--page-top {
+  display: block;
+  height: calc(var(--s-line) * 2);
+  margin: 0 calc(-1 * var(--s-pad-right)) var(--s-line) calc(-1 * var(--s-pad-left));
+  background: linear-gradient(to bottom, #7a1f1a, #5c1512);
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.35);
+}
+
+html[data-skin="legalpad"] .ornament--page-bottom {
+  display: block;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: linear-gradient(135deg, #e6da8a 0 50%, var(--s-desk) 50%);
+  box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.2);
+  border-top-left-radius: 0.375rem;
+}
+
+/* Page head in marker */
+
+html[data-skin="legalpad"] .page-head {
+  margin: 0 0 var(--s-line);
+}
+
+html[data-skin="legalpad"] .page-title {
+  position: relative;
+  top: -0.1rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0.375rem;
+  left: -0.375rem;
+  font-family: var(--s-marker-face);
+  font-size: 1.5rem;
+  line-height: var(--s-line);
+  color: var(--s-marker);
+  background: linear-gradient(to bottom, transparent 55%, var(--s-pink) 55%, var(--s-pink) 90%, transparent 90%);
+  background-size: 100% var(--s-line);
+  transform: rotate(-1.2deg);
+  transform-origin: left;
+}
+
+html[data-skin="legalpad"] .page-summary {
+  margin: 0;
+  color: var(--s-pencil);
+}
+
+html[data-skin="legalpad"] .page-action {
+  margin: 0;
+}
+
+html[data-skin="legalpad"] .about-links .link::before,
+html[data-skin="legalpad"] .item-links .link::before,
+html[data-skin="legalpad"] .page-action .link::before {
+  content: "\2192\00a0" / "";
+}
+
+html[data-skin="legalpad"] .site .about-links .link,
+html[data-skin="legalpad"] .site .item-links .link,
+html[data-skin="legalpad"] .site .page-action .link {
+  display: inline-block;
+  min-width: 1.5rem;
+  min-height: var(--s-line);
+}
+
+/* About: a taped photo, links and the bio */
+
+html[data-skin="legalpad"] .about-picture {
+  position: relative;
+  float: right;
+  width: 11rem;
+  height: calc(var(--s-line) * 7);
+  margin: 0 0 var(--s-line) 1rem;
+  padding: 0.375rem;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  transform: rotate(2deg);
+}
+
+html[data-skin="legalpad"] .about-picture::before {
+  content: "" / "";
+  position: absolute;
+  top: -0.625rem;
+  left: calc(50% - 1.75rem);
+  width: 3.5rem;
+  height: 1.25rem;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transform: rotate(-4deg);
+}
+
+html[data-skin="legalpad"] .about-picture-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html[data-skin="legalpad"] .about-links {
+  margin: 0 0 var(--s-line);
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="legalpad"] .about-bio p,
+html[data-skin="legalpad"] .about-bio ul,
+html[data-skin="legalpad"] .about-bio ol,
+html[data-skin="legalpad"] .about-bio pre,
+html[data-skin="legalpad"] .about-bio blockquote,
+html[data-skin="legalpad"] .about-bio table {
+  margin: 0 0 var(--s-line);
+}
+
+html[data-skin="legalpad"] .about-bio ul ul,
+html[data-skin="legalpad"] .about-bio ul ol,
+html[data-skin="legalpad"] .about-bio ol ul,
+html[data-skin="legalpad"] .about-bio ol ol {
+  margin: 0;
+}
+
+html[data-skin="legalpad"] .about-bio ul,
+html[data-skin="legalpad"] .about-bio ol {
+  padding-left: 1.5rem;
+}
+
+html[data-skin="legalpad"] .about-bio blockquote {
+  padding-left: 1rem;
+  box-shadow: inset 2px 0 0 #9aa0b5;
+}
+
+html[data-skin="legalpad"] .about-bio h2,
+html[data-skin="legalpad"] .about-bio h3,
+html[data-skin="legalpad"] .about-bio h4,
+html[data-skin="legalpad"] .about-bio h5,
+html[data-skin="legalpad"] .about-bio h6 {
+  position: relative;
+  top: -0.04rem;
+  margin: 0;
+  font-family: var(--s-marker-face);
+  font-size: 1.1875rem;
+  line-height: var(--s-line);
+  color: var(--s-marker);
+}
+
+html[data-skin="legalpad"] .about-bio img {
+  display: block;
+  width: auto;
+  height: calc(var(--s-line) * 8);
+  object-fit: contain;
+}
+
+html[data-skin="legalpad"] .about-bio hr {
+  height: var(--s-line);
+  margin: 0;
+  border: 0;
+}
+
+html[data-skin="legalpad"] .about-bio table {
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+html[data-skin="legalpad"] .about-bio th,
+html[data-skin="legalpad"] .about-bio td {
+  padding: 0 0.5rem;
+  text-align: left;
+}
+
+/* Code, in the bio and in quotes */
+
+html[data-skin="legalpad"] .site code,
+html[data-skin="legalpad"] .site pre {
+  font-family: var(--s-mono);
+  font-size: 1em;
+  line-height: var(--s-line);
+}
+
+html[data-skin="legalpad"] .site pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Items */
+
+html[data-skin="legalpad"] .items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="legalpad"] .item {
+  position: relative;
+  margin: 0 0 var(--s-line);
+}
+
+html[data-skin="legalpad"] .item[data-first-of-year]::before {
+  content: attr(data-year) / "";
+  position: absolute;
+  top: 0.125rem;
+  left: calc(0.5rem - var(--s-pad-left));
+  font-size: 0.8125rem;
+  line-height: var(--s-line);
+  color: var(--s-red);
+}
+
+html[data-skin="legalpad"] .item-title {
+  position: relative;
+  top: -0.04rem;
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: var(--s-line);
+  color: var(--s-marker);
+}
+
+html[data-skin="legalpad"] .item-title::before {
+  content: "\2731" / "";
+  position: absolute;
+  top: 0;
+  left: -0.7rem;
+  font-size: 0.6875rem;
+  line-height: var(--s-line);
+  color: var(--s-red);
+}
+
+html[data-skin="legalpad"] .site .item-link {
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1px;
+}
+
+html[data-skin="legalpad"] .item-lede {
+  margin: 0;
+  font-family: var(--s-marker-face);
+  color: var(--s-marker);
+}
+
+html[data-skin="legalpad"] .item-text {
+  margin: 0;
+}
+
+html[data-skin="legalpad"] .item-quote {
+  padding: 0 0 0 1rem;
+  box-shadow: inset 2px 0 0 #9aa0b5;
+}
+
+html[data-skin="legalpad"] .item-quote p,
+html[data-skin="legalpad"] .item-quote ul,
+html[data-skin="legalpad"] .item-quote ol,
+html[data-skin="legalpad"] .item-quote pre {
+  margin: 0 0 var(--s-line);
+}
+
+html[data-skin="legalpad"] .item-quote > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-skin="legalpad"] .item-quote ul,
+html[data-skin="legalpad"] .item-quote ol {
+  padding-left: 1.25rem;
+}
+
+html[data-skin="legalpad"] .item-quote h2,
+html[data-skin="legalpad"] .item-quote h3,
+html[data-skin="legalpad"] .item-quote h4 {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 700;
+}
+
+html[data-skin="legalpad"] .item-meta {
+  margin: 0;
+  color: var(--s-pencil);
+}
+
+html[data-skin="legalpad"] .item-sep,
+html[data-skin="legalpad"] .item-found {
+  display: none;
+}
+
+html[data-skin="legalpad"] .item-author ~ .item-publication::before {
+  content: ", " / "";
+}
+
+/* The markup has a space before the date, so the comma goes after the name. */
+
+html[data-skin="legalpad"] .item-publication:has(~ .item-date)::after,
+html[data-skin="legalpad"] .item-author:has(+ .item-date)::after {
+  content: "," / "";
+}
+
+html[data-skin="legalpad"] .item-links {
+  margin: 0;
+}
+
+/* Loading and error */
+
+html[data-skin="legalpad"] .page-status {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  color: var(--s-pencil);
+}
+
+html[data-skin="legalpad"] .page-status .ornament--status {
+  display: inline;
+}
+
+html[data-skin="legalpad"] .page-status .ornament--status::before {
+  content: "\2026" / "";
+}
+
+html[data-skin="legalpad"] .page[data-state="loading"] .ornament--status::after {
+  content: "" / "";
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 2px;
+  background: var(--s-pencil);
+  transform-origin: left;
+}
+
+html[data-skin="legalpad"] .page-status--error {
+  margin: 0 0.75rem;
+  padding: 0 0.75rem;
+  color: var(--s-red);
+  outline: 2px solid var(--s-red);
+  outline-offset: 0.25rem;
+  border-radius: 50% 40% 55% 45%;
+}
+
+html[data-skin="legalpad"] .page-status-detail {
+  display: block;
+}
+
+html[data-skin="legalpad"] .page-status--error .ornament--status {
+  display: none;
+}
+
+html[data-skin="legalpad"] .site-busy {
+  position: fixed;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 10;
+}
+
+html[data-skin="legalpad"] .site-busy .ornament--busy {
+  display: block;
+  padding: 0.25rem 0.875rem;
+  background: var(--s-pink);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  transform: rotate(2deg);
+}
+
+html[data-skin="legalpad"] .ornament--busy::before {
+  content: "\2026" / "";
+}
+
+/* Footer: sticky notes on the desk */
+
+html[data-skin="legalpad"] .site-foot {
+  padding: 1.75rem 0.75rem 0;
+  color: var(--s-paper);
+}
+
+html[data-skin="legalpad"] .skin-picker-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="legalpad"] .skin-picker-list::before {
+  content: "other pads:" / "";
+}
+
+html[data-skin="legalpad"] .site .skin-picker-link {
+  display: inline-block;
+  min-width: 1.5rem;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.625rem;
+  color: var(--s-ink);
+  background: var(--s-paper);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+  transform: rotate(0.8deg);
+}
+
+html[data-skin="legalpad"] .skin-picker-item:nth-child(even) .skin-picker-link {
+  transform: rotate(-0.8deg);
+}
+
+html[data-skin="legalpad"] .site .skin-picker-link[aria-current="true"] {
+  background: var(--s-pink);
+}
+
+/* Motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin="legalpad"] .site-nav-link {
+    transition: transform 120ms;
+  }
+
+  html[data-skin="legalpad"] .site-nav-link:hover {
+    transform: translateY(-0.125rem);
+  }
+
+  html[data-skin="legalpad"] .page[data-state="loading"] .ornament--status::after {
+    animation: legalpad-stroke 1.2s ease-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="legalpad"] .site-nav-link,
+  html[data-skin="legalpad"] .ornament--status::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phone */
+
+@media (max-width: 47.99em) {
+  html[data-skin="legalpad"] .site {
+    --s-margin: 2rem;
+    --s-pad-left: 2.75rem;
+    --s-pad-right: 1rem;
+    padding: 0.75rem 0 2rem;
+  }
+
+  html[data-skin="legalpad"] .site-head {
+    justify-content: center;
+    padding-top: 0.25rem;
+  }
+
+  html[data-skin="legalpad"] .site-title,
+  html[data-skin="legalpad"] .site-logout {
+    margin-bottom: 0;
+  }
+
+  html[data-skin="legalpad"] .site-nav {
+    flex-basis: 100%;
+    margin: 0;
+    padding: 0 0.25rem;
+  }
+
+  html[data-skin="legalpad"] .site-nav-item {
+    flex: 1 1 auto;
+  }
+
+  html[data-skin="legalpad"] .site .site-nav-link {
+    padding-right: 0.25rem;
+    padding-left: 0.25rem;
+    font-size: 0.9375rem;
+  }
+
+  html[data-skin="legalpad"] .site .site-nav-link[aria-current="page"] {
+    padding-bottom: 0.625rem;
+  }
+
+  html[data-skin="legalpad"] .about-picture {
+    width: 8rem;
+    height: calc(var(--s-line) * 5);
+    margin-left: 0.75rem;
+  }
+
+  html[data-skin="legalpad"] .item[data-first-of-year]::before {
+    content: none;
+  }
+
+  html[data-skin="legalpad"] .item-title::before {
+    left: -0.5rem;
+    font-size: 0.5rem;
+  }
+
+  html[data-skin="legalpad"] .ornament--page-bottom {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}

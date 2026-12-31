@@ -1,0 +1,11 @@
+{
+  "contract": 1,
+  "id": "terminal",
+  "name": "Green phosphor terminal",
+  "era": "Before the web",
+  "year": 1983,
+  "modes": ["dark"],
+  "status": "draft",
+  "fonts": [],
+  "notes": "A text terminal of the early 1980s, before the web. One green color on a black tube, one monospace size, and menus that you pick by number. The glow and the scan lines come from the screen, not from the page."
+}

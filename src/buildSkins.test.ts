@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-import { buildSkins } from '../scripts/build-skins';
+import { buildSkins, includesDrafts } from '../scripts/build-skins';
 import { createSkinsDir } from '../test/skins';
 
 let dir: ReturnType<typeof createSkinsDir>;
@@ -17,8 +17,8 @@ const inSkins = (...parts: string[]) =>
 const inPublic = (...parts: string[]) =>
   path.join(dir.options.publicDir, ...parts);
 
-const changeSkin = (changes: Record<string, unknown>) => {
-  const file = inSkins('test-dark', 'skin.json');
+const changeSkin = (changes: Record<string, unknown>, id = 'test-dark') => {
+  const file = inSkins(id, 'skin.json');
   const skin = JSON.parse(fs.readFileSync(file, 'utf8'));
   fs.writeFileSync(file, JSON.stringify({ ...skin, ...changes }));
 };
@@ -66,6 +66,44 @@ it('changes the stylesheet URL with its content and removes old files', () => {
   fs.rmSync(inSkins('test-dark'), { recursive: true });
   buildSkins(dir.options);
   expect(fs.existsSync(inPublic('skins', 'test-dark', 'skin.css'))).toBe(false);
+});
+
+it.each([
+  [{}, true],
+  [{ NODE_ENV: 'development' }, true],
+  [{ NODE_ENV: 'production' }, false],
+  [{ NODE_ENV: 'production', SKIN_DRAFTS: '0' }, false],
+  [{ NODE_ENV: 'production', SKIN_DRAFTS: '1' }, true],
+])('with the environment %p, includes drafts: %p', (env, expected) => {
+  expect(includesDrafts(env)).toBe(expected);
+});
+
+describe('without drafts', () => {
+  const build = () => buildSkins({ ...dir.options, drafts: false });
+
+  it('leaves a draft out of every output and removes its old files', () => {
+    buildSkins({ ...dir.options, drafts: true });
+    const manifest = build();
+
+    expect(manifest.skins.map(skin => skin.id)).toEqual(['house']);
+    expect(fs.readdirSync(inPublic('skins')).sort()).toEqual([
+      'house',
+      'index.json',
+    ]);
+    [inPublic('skin-boot.js'), dir.options.generatedFile].forEach(file =>
+      expect(fs.readFileSync(file, 'utf8')).not.toContain('test-dark')
+    );
+  });
+
+  it('keeps a frozen skin', () => {
+    changeSkin({ status: 'frozen' });
+    expect(build().skins.map(skin => skin.id)).toEqual(['test-dark', 'house']);
+  });
+
+  it('keeps the default skin when it is a draft', () => {
+    changeSkin({ status: 'draft' }, 'house');
+    expect(build().skins.map(skin => skin.id)).toEqual(['house']);
+  });
 });
 
 it.each([

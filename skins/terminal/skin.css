@@ -14,6 +14,11 @@ html[data-skin="terminal"] {
   --s-line: 1.5rem;
   --s-gutter: 4ch;
   --s-glow: 0 0 0.35em rgba(61, 255, 122, 0.45);
+  /* The space at the sides of the screen. */
+  --s-side: 2rem;
+  /* The heights of the menu line and the status line. */
+  --s-head-height: 2.75rem;
+  --s-foot-height: 1.75rem;
 
   background: #030a05;
   color-scheme: dark;
@@ -26,9 +31,9 @@ html[data-skin="terminal"] body {
 }
 
 html[data-skin="terminal"] .site {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
-  max-width: calc(80ch + 4rem);
-  padding: 1.5rem 2rem 4.5rem;
   color: var(--s-fg);
   font-family:
     Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New',
@@ -54,8 +59,6 @@ html[data-skin="terminal"] .site a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  /* Keeps a focused link clear of the fixed status line. */
-  scroll-margin: 3rem 0;
 }
 
 html[data-skin="terminal"] .page a:visited {
@@ -99,19 +102,22 @@ html[data-skin="terminal"] .page:focus-visible {
   outline-offset: 0.5rem;
 }
 
-/* 3. Head: the title line, the menu line, a dashed rule */
+/* 3. Head: the menu line at the top of the screen */
 
 html[data-skin="terminal"] .site-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   /* The row gap keeps the focus outline of the title clear of the menu. */
-  gap: 0.375rem 2ch;
+  gap: 0.375rem 3ch;
+  padding: 0.5rem var(--s-side);
+  background: var(--s-bg);
+  border-bottom: 1px dashed var(--s-dim);
 }
 
 html[data-skin="terminal"] .site-title {
   min-height: 1.75rem;
-  padding: 0.25rem 0;
+  padding: 0.125rem 0;
   color: var(--s-bright);
   text-align: left;
 }
@@ -141,8 +147,7 @@ html[data-skin="terminal"] .site-title:focus-visible::after {
 
 html[data-skin="terminal"] .site-logout {
   min-height: 1.75rem;
-  margin-left: auto;
-  padding: 0.25rem 0;
+  padding: 0.125rem 0;
 }
 
 html[data-skin="terminal"] .site-logout::before {
@@ -155,12 +160,7 @@ html[data-skin="terminal"] .site-logout::after {
   content: ']' / '';
 }
 
-html[data-skin="terminal"] .site-nav {
-  flex: 1 0 100%;
-}
-
-html[data-skin="terminal"] .site-nav-list,
-html[data-skin="terminal"] .skin-picker-list {
+html[data-skin="terminal"] .site-nav-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0 2ch;
@@ -178,8 +178,7 @@ html[data-skin="terminal"] .site-nav-item {
   counter-increment: terminal-nav;
 }
 
-html[data-skin="terminal"] .site-nav-link,
-html[data-skin="terminal"] .skin-picker-link {
+html[data-skin="terminal"] .site-nav-link {
   display: inline-block;
   min-height: 1.75rem;
   padding: 0.125rem 0.5ch;
@@ -202,44 +201,115 @@ html[data-skin="terminal"] .site a.skin-picker-link[aria-current='true'] {
   text-shadow: none;
 }
 
-html[data-skin="terminal"] .ornament--head {
-  display: block;
-  flex: 1 0 100%;
-  margin: 0.75rem 0 var(--s-line);
-  border-top: 1px dashed var(--s-dim);
-}
+/* 4. Foot: the status line in inverse video, with the skin menu. It stays at
+   the bottom without the picker too, because it has its own text. */
 
-/* 4. Foot: a dashed rule, then the skin menu with letter keys */
+html[data-skin="terminal"] .site-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2ch;
+  min-height: 1.75rem;
+  margin-top: auto;
+  padding: 0 var(--s-side);
+  background: var(--s-fg);
+  color: var(--s-bg);
+  text-shadow: none;
+}
 
 html[data-skin="terminal"] .ornament--foot {
   display: block;
-  margin: calc(2 * var(--s-line)) 0 0.75rem;
-  border-top: 1px dashed var(--s-dim);
+  flex: 0 1 auto;
+  order: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+html[data-skin="terminal"] .ornament--foot::before {
+  content: attr(data-title) ' -- READY';
+  content: attr(data-title) ' -- READY' / '';
+}
+
+html[data-skin="terminal"] .site .skin-picker-button {
+  min-height: 1.75rem;
+  margin-left: -0.5ch;
+  padding: 0 0.5ch;
+  color: var(--s-bg);
+  text-align: left;
+  text-shadow: none;
+}
+
+html[data-skin="terminal"] .skin-picker-label {
+  text-transform: uppercase;
+}
+
+html[data-skin="terminal"] .skin-picker-label::after {
+  content: ':';
+  content: ':' / '';
+}
+
+html[data-skin="terminal"] .skin-picker-current::after {
+  content: ' [+]';
+  content: ' [+]' / '';
+}
+
+html[data-skin="terminal"]
+  .skin-picker:has(.skin-picker-panel:popover-open)
+  .skin-picker-current::after {
+  content: ' [-]';
+  content: ' [-]' / '';
+}
+
+/* The button is on the bright line, so its states are the dark inverse. */
+html[data-skin="terminal"] .site .skin-picker-button:hover,
+html[data-skin="terminal"] .site .skin-picker-button:focus-visible {
+  background: var(--s-bg);
+  color: var(--s-fg);
+}
+
+html[data-skin="terminal"] .site .skin-picker-button:focus-visible {
+  outline-offset: -2px;
+}
+
+html[data-skin="terminal"] .skin-picker-panel {
+  width: min(100%, calc(80ch + 2 * var(--s-side)));
+  margin: 0;
+  padding: 0.75rem var(--s-side);
+  background: var(--s-bg);
+  border: solid var(--s-fg);
+  border-width: 1px 1px 0 0;
+  color: var(--s-fg);
 }
 
 html[data-skin="terminal"] .skin-picker-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 32ch), 1fr));
+  gap: 0 2ch;
+  margin: 0 0 0 -0.5ch;
+  padding: 0;
+  list-style: none;
   counter-reset: terminal-skin;
-}
-
-/* On the list, because the nav is empty while the picker is off. */
-html[data-skin="terminal"] .skin-picker-list::before {
-  content: 'SKINS:';
-  content: 'SKINS:' / '';
-  flex: 1 0 100%;
-  padding-left: 0.5ch;
-  color: var(--s-dim);
 }
 
 html[data-skin="terminal"] .skin-picker-item {
   counter-increment: terminal-skin;
 }
 
-html[data-skin="terminal"] .skin-picker-link::before {
-  content: '[' counter(terminal-skin, upper-alpha) '] ';
-  content: '[' counter(terminal-skin, upper-alpha) '] ' / '';
+html[data-skin="terminal"] .skin-picker-link {
+  display: block;
+  padding: 0.25rem 0.5ch;
 }
 
-/* 5. The screen: scan lines, tube corners, status line */
+/* Numbers, not letters: the list can grow past 26. */
+html[data-skin="terminal"] .skin-picker-link::before {
+  content: '[' counter(terminal-skin, decimal-leading-zero) '] ';
+  content: '[' counter(terminal-skin, decimal-leading-zero) '] ' / '';
+}
+
+/* 5. The screen: scan lines and tube corners */
 
 html[data-skin="terminal"] .ornament--site-top {
   display: block;
@@ -274,28 +344,13 @@ html[data-skin="terminal"] .ornament--site-top::after {
   pointer-events: none;
 }
 
-html[data-skin="terminal"] .ornament--site-bottom {
-  display: block;
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 5;
-  height: 1.5rem;
-  padding: 0 2rem;
-  overflow: hidden;
-  background: var(--s-fg);
-  color: var(--s-bg);
-  text-shadow: none;
-  white-space: nowrap;
-}
-
-html[data-skin="terminal"] .ornament--site-bottom::before {
-  content: attr(data-title) ' -- READY';
-  content: attr(data-title) ' -- READY' / '';
-}
-
 /* 6. Page head */
+
+html[data-skin="terminal"] .page {
+  width: 100%;
+  max-width: calc(80ch + 2 * var(--s-side));
+  padding: 1.5rem var(--s-side) 3rem;
+}
 
 html[data-skin="terminal"] .page-head {
   margin-bottom: var(--s-line);
@@ -693,19 +748,45 @@ html[data-skin="terminal"] .ornament--busy::before {
 @media (max-width: 47.99em) {
   html[data-skin="terminal"] {
     --s-gutter: 3ch;
+    --s-side: 0.75rem;
   }
 
-  html[data-skin="terminal"] .site {
-    padding: 1rem 0.75rem 4rem;
+  /* The title line scrolls away. The menu line stays. */
+  html[data-skin="terminal"] .site-head {
+    top: -2.125rem;
   }
 
-  html[data-skin="terminal"] .site-nav-item {
-    /* Two rows of two. With large text, one link per row. */
-    flex: 1 0 max(40%, 14ch);
+  /* Back in view for the keyboard. */
+  html[data-skin="terminal"]
+    .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+    top: 0;
   }
 
-  html[data-skin="terminal"] .ornament--site-bottom {
-    padding: 0 0.75rem;
+  html[data-skin="terminal"] .site-title {
+    margin-right: auto;
+  }
+
+  /* The status line has no room for both texts. */
+  html[data-skin="terminal"]
+    .site-foot:has(.skin-picker-button)
+    .ornament--foot {
+    display: none;
+  }
+
+  html[data-skin="terminal"] .site-nav {
+    flex: 1 0 100%;
+  }
+
+  /* Short keys, so that the four links fit one line of 38 characters. */
+  html[data-skin="terminal"] .site-nav-list {
+    justify-content: space-between;
+    gap: 0;
+    margin-right: -0.5ch;
+  }
+
+  html[data-skin="terminal"] .site-nav-link::before {
+    content: counter(terminal-nav) ':';
+    content: counter(terminal-nav) ':' / '';
   }
 
   /* The date gets its own line, so that it does not break in the middle. */
@@ -715,6 +796,18 @@ html[data-skin="terminal"] .ornament--busy::before {
 
   html[data-skin="terminal"] .page--readings .item-meta .item-date::before {
     content: none;
+  }
+}
+
+/* Two lines of links */
+@media (max-width: 24em) {
+  html[data-skin="terminal"] {
+    --s-head-height: 4.5rem;
+    --s-foot-height: 3rem;
+  }
+
+  html[data-skin="terminal"] .site-nav-item {
+    flex: 1 0 50%;
   }
 }
 

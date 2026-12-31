@@ -481,7 +481,7 @@ html[data-skin="tiles"] .site .page-action .link:focus-visible {
 /* Loading and error states */
 
 html[data-skin="tiles"] .page-status {
-  margin: 0;
+  margin: 0.75rem 0 0;
   color: var(--s-muted);
   font-size: 1.125rem;
   font-weight: 300;
@@ -556,6 +556,10 @@ html[data-skin="tiles"] .ornament--busy {
   height: 0.25rem;
 }
 
+html[data-skin="tiles"] .ornament--busy::before {
+  background-size: 0.25rem 0.25rem;
+}
+
 /* Footer: the picker is a row of small tiles */
 
 html[data-skin="tiles"] .site-foot {
@@ -597,8 +601,8 @@ html[data-skin="tiles"] .site .skin-picker .skin-picker-link {
   display: flex;
   flex: 1 1 auto;
   align-items: flex-end;
+  width: 9rem;
   min-width: 7.5rem;
-  max-width: 10rem;
   min-height: 3.75rem;
   padding: 0.5rem;
   color: var(--s-on-tile);
@@ -667,6 +671,11 @@ html[data-skin="tiles"] .site .skin-picker .skin-picker-link:focus-visible {
     font-size: 3rem;
   }
 
+  html[data-skin="tiles"] .about-picture,
+  html[data-skin="tiles"] .about-links {
+    max-width: 24rem;
+  }
+
   html[data-skin="tiles"] .page-summary {
     margin-bottom: 1.5rem;
   }
@@ -691,7 +700,7 @@ html[data-skin="tiles"] .site .skin-picker .skin-picker-link:focus-visible {
   }
 
   html[data-skin="tiles"] .site .skin-picker .skin-picker-link {
-    max-width: none;
+    width: auto;
   }
 }
 

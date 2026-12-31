@@ -52,7 +52,11 @@ module.exports = phase => {
           source: '/(.*)',
           headers: [
             { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
-            { key: 'X-Frame-Options', value: 'DENY' },
+            // The skin lab (development only) shows the pages in iframes.
+            {
+              key: 'X-Frame-Options',
+              value: phase === PHASE_DEVELOPMENT_SERVER ? 'SAMEORIGIN' : 'DENY',
+            },
             { key: 'X-Content-Type-Options', value: 'nosniff' },
             {
               key: 'Referrer-Policy',

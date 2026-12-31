@@ -81,10 +81,21 @@
   backdrop-filter: blur(1rem);
 }
 
+:where(.site-foot) {
+  anchor-name: --site-foot;
+}
+
 /* A skin sets these two properties to the heights of its bars. */
 :where(html) {
   scroll-padding-top: var(--s-head-height, 6rem);
   scroll-padding-bottom: var(--s-foot-height, 3.5rem);
+}
+
+/* Without this, the page jumps when a control in a bar takes the focus: the
+   browser tries to move the control out of the scroll padding. */
+:where(.site-head a, .site-head button, .skin-picker-button) {
+  scroll-margin: calc(-1 * var(--s-head-height, 6rem)) 0
+    calc(-1 * var(--s-foot-height, 3.5rem));
 }
 
 /* The open panel sits on top of the footer bar and scrolls inside. */
@@ -99,6 +110,14 @@
   margin: 0 auto;
   overflow: hidden auto;
   overscroll-behavior: contain;
+}
+
+/* The real top of the bar, also when large text makes the bar higher. */
+@supports (bottom: anchor(top)) {
+  :where(.skin-picker-panel) {
+    position-anchor: --site-foot;
+    bottom: anchor(top, var(--s-foot-height, 3.5rem));
+  }
 }
 
 /* An old browser shows the panel all the time. Keep it in the bar, and low. */

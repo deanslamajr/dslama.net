@@ -431,6 +431,7 @@ html[data-skin="bento"] .item-title {
 }
 
 html[data-skin="bento"] .item-link {
+  display: block;
   border-radius: 0.25rem;
   text-decoration: none;
 }
@@ -562,6 +563,10 @@ html[data-skin="bento"] .page-action .link {
   font-size: 1.125rem;
   font-weight: 600;
   text-decoration-color: currentColor;
+}
+
+html[data-skin="bento"] .page-action .link:focus-visible {
+  outline-offset: 4px;
 }
 
 /* Loading and error states */

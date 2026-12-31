@@ -28,55 +28,77 @@ const CONTROLS = [
   'skin-picker',
   'skin-picker-link',
 ];
-// No display:none and no visibility:hidden (contract 5.4 and 11).
-const KEPT = [
-  'skip-link',
+// The elements that a skin may remove (contract 5.4), with every ornament.
+// site-busy shows nothing without a skin (contract 4.1), and
+// page-status-detail does not render in production.
+const HIDEABLE = [
+  'item-found',
+  'item-sep',
+  'about-picture',
+  'about-picture-img',
+  'mode-toggle-icon',
+  'page-status-detail',
+  'site-busy',
+];
+// Hideable on the projects page only.
+const HIDEABLE_ON_PROJECTS = ['item-meta', 'item-date'];
+// May be hidden from view, but stay for screen readers. The skip link too,
+// until it has focus.
+const VISUALLY_HIDEABLE = [
   'page-title',
   'mode-toggle-label',
   'page-status-text',
-  'item-title',
-  'item-link',
-  'item-text',
-  'item-lede',
-  'item-author',
-  'item-publication',
-  'page-summary',
-  'about-links',
-  'about-bio',
-  'link',
-  'page-status',
-  'page-action',
-  // Containers: hiding one hides the elements above that are in it.
+];
+// Every class of contract section 6, without the ornament slots.
+const CONTRACT_CLASSES = [
+  ...CONTROLS,
+  ...HIDEABLE,
+  ...HIDEABLE_ON_PROJECTS,
+  ...VISUALLY_HIDEABLE,
   'site',
+  'skip-link',
   'site-head',
-  'site-foot',
   'site-nav-list',
   'site-nav-item',
+  'site-foot',
   'skin-picker-list',
   'skin-picker-item',
   'page',
+  'page--about',
+  'page--posts',
+  'page--projects',
+  'page--readings',
+  'page--not-found',
+  'page--error',
   'page-head',
+  'page-summary',
+  'page-status',
+  'page-status--error',
+  'page-action',
+  'about-links',
   'about-link',
+  'about-bio',
   'items',
   'item',
+  'item-title',
+  'item-link',
+  'item-lede',
+  'item-text',
+  'item-quote',
+  'item-meta',
+  'item-author',
+  'item-publication',
   'item-links',
+  'link',
+  'visually-hidden',
 ];
-// Hideable on the projects page only.
-const KEPT_OUTSIDE_PROJECTS = ['item-meta', 'item-date'];
-// Element selectors that reach a protected element without a class.
-const KEPT_TYPES = [
-  'a',
-  'button',
-  'nav',
-  'header',
-  'footer',
-  'main',
-  'h1',
-  'h2',
-];
+const isOrnament = name => /^ornament(--[a-z-]+)?$/.test(name);
+// Grommet's layer, which holds the edit modal, has z-index 20.
+const MAX_Z_INDEX = 19;
 const PAGE_PROPERTIES =
   /^(background(-[a-z-]+)?|color-scheme|scrollbar-color|scrollbar-width|overflow(-x|-y)?|min-height|--s-.*)$/;
 const PSEUDO_ELEMENT = /::|:(before|after|first-line|first-letter)(?![a-z-])/i;
+const GENERATED_BOX = /::?(before|after)(?![a-z-])/i;
 
 // Replaces every attribute selector with [n], so that the text of a string
 // never counts as a class, an id or a combinator.
@@ -144,6 +166,12 @@ const isAnchored = compound => {
   return Boolean(list) && postcss.list.comma(list[2]).every(isAnchored);
 };
 
+// Whether the compounds of a selector end at html or body.
+const stylesPage = compounds =>
+  /^html(?![\w-])/i.test(compounds[0].text) &&
+  (compounds.length === 1 ||
+    (compounds.length === 2 && /^body(?![\w-])/i.test(compounds[1].text)));
+
 const prefixOf = id => `html[data-skin="${id}"]`;
 
 // The problems of one selector of a rule.
@@ -157,6 +185,11 @@ const checkSelector = (selector, id) => {
 
   const { bare, attributes } = maskAttributes(selector);
   const classes = classesOf(bare);
+  if (bare.includes('\\')) problems.push('uses a backslash escape');
+  classes
+    .filter(name => !CONTRACT_CLASSES.includes(name) && !isOrnament(name))
+    .filter(name => !/^sc-|-sc-|Styled|^grommet/i.test(name))
+    .forEach(name => problems.push(`names .${name}, not a contract class`));
   if (
     classes.some(name => /^sc-|-sc-|Styled|^grommet/i.test(name)) ||
     attributes.some(attribute => /^\[\s*class/i.test(attribute))
@@ -188,6 +221,12 @@ const checkSelector = (selector, id) => {
   }
 
   const compounds = splitCompounds(bare);
+  if (
+    stylesPage(compounds) &&
+    GENERATED_BOX.test(compounds[compounds.length - 1].text)
+  ) {
+    problems.push('generates a box on html or body');
+  }
   compounds.forEach((compound, index) => {
     const before = compounds[index - 1];
     if (!before) return;
@@ -215,20 +254,23 @@ const subjectOf = selector => {
   const { bare, attributes } = maskAttributes(selector);
   const compounds = splitCompounds(bare);
   const last = compounds[compounds.length - 1];
-  if (!last || PSEUDO_ELEMENT.test(last.text)) return null;
+  if (!last) return null;
+  const isPage = stylesPage(compounds);
+  // A generated box on the page is refused as a selector.
+  if (PSEUDO_ELEMENT.test(last.text)) {
+    return isPage && !GENERATED_BOX.test(last.text) ? { isPage } : null;
+  }
   const text = dropPseudo(last.text, 'not|has');
-  const classes = classesOf(text);
   const type = (text.match(/^[a-z][a-z0-9-]*/i) || [''])[0].toLowerCase();
   const own = Array.from(
     text.matchAll(/\[(\d+)\]/g),
     match => attributes[match[1]]
   );
   return {
-    isPage:
-      /^html(?![\w-])/i.test(compounds[0].text) &&
-      (compounds.length === 1 || (compounds.length === 2 && type === 'body')),
-    classes,
+    isPage,
+    classes: classesOf(text),
     type,
+    focused: /:focus/i.test(text),
     navLink: own.some(a => /data-kind\s*=\s*["']?(nav|skin)/.test(a)),
     onProjects:
       classesOf(bare).includes('page--projects') ||
@@ -236,32 +278,90 @@ const subjectOf = selector => {
   };
 };
 
-const checkHiding = (subject, property, value) => {
-  const hides =
-    (property === 'display' && value === 'none') ||
-    (property === 'visibility' && /^(hidden|collapse)$/.test(value)) ||
-    (property === 'content-visibility' && value === 'hidden');
-  const loses =
-    (property === 'opacity' && /^0*\.?0+%?$/.test(value)) ||
-    (property === 'pointer-events' && value === 'none');
-  if (!hides && !loses) return null;
-
-  const { classes, type, navLink, onProjects } = subject;
-  const control = classes.find(name => CONTROLS.includes(name));
-  const kept = classes.find(
-    name =>
-      KEPT.includes(name) ||
-      (!onProjects && KEPT_OUTSIDE_PROJECTS.includes(name))
+// Whether a value holds a length that moves a box off the screen.
+const isFarAway = value =>
+  Array.from(value.matchAll(/(-?(?:\d*\.)?\d+)(px|r?em|ch|%|v[a-z]+)/g)).some(
+    ([, number, unit]) => {
+      let limit = 100;
+      if (unit === 'px') limit = 200;
+      if (/^(r?em|ch)$/.test(unit)) limit = 20;
+      return Number(number) <= -limit || Number(number) >= limit * 10;
+    }
   );
-  const bareType = !classes.length && KEPT_TYPES.includes(type) && type;
-  let target = null;
-  if (control) target = `.${control}`;
-  else if (navLink) target = 'a navigation link';
-  else if (hides && kept) target = `.${kept}`;
-  else if (hides && bareType) target = `the ${bareType} elements`;
-  else if (loses && classes.includes('skip-link')) target = '.skip-link';
-  return target && `${property}: ${value} hides ${target}`;
+
+// Whether a clip-path leaves nothing of the box.
+const clipsAway = value =>
+  (/inset\(/.test(value) && /(^|[^\d.])([5-9]\d|100)(\.\d+)?%/.test(value)) ||
+  /(circle|ellipse)\(\s*0(?![.\d])/.test(value) ||
+  /polygon\(([\s,]|0(px|%)?(?![.\d]))*\)/.test(value);
+
+const ZERO = /^-?0*\.?0+([a-z]+|%)?$/;
+
+// Takes the element away, for screen readers too.
+const removes = (property, value) =>
+  (property === 'display' && value === 'none') ||
+  (property === 'visibility' && /^(hidden|collapse)$/.test(value)) ||
+  (property === 'content-visibility' && value === 'hidden') ||
+  (/^(display|visibility|content-visibility)$/.test(property) &&
+    value.includes('var('));
+
+// Takes the element out of view, or out of reach of the pointer.
+// `clipped` tells that the same rule hides the overflow.
+const conceals = (property, value, clipped) => {
+  if (property === 'opacity') return ZERO.test(value) || value.includes('var(');
+  if (property === 'pointer-events') {
+    return value === 'none' || value.includes('var(');
+  }
+  if (
+    /^(left|right|top|bottom|inset(-[a-z-]+)?|margin(-[a-z-]+)?|text-indent|translate|transform)$/.test(
+      property
+    )
+  ) {
+    return (
+      isFarAway(value) ||
+      (property === 'text-indent' && /^100%/.test(value)) ||
+      (property === 'transform' && /scale[xy3d]*\(\s*0(?![.\d])/.test(value))
+    );
+  }
+  if (property === 'scale') return ZERO.test(value.split(/\s+/)[0]);
+  if (property === 'clip') return value !== 'auto';
+  if (property === 'clip-path') return clipsAway(value);
+  if (property === 'font-size') return ZERO.test(value);
+  if (property === 'font') return /(^|\s)0([a-z]+|%)?(\s|\/)/.test(value);
+  if (/^(max-)?(width|height|inline-size|block-size)$/.test(property)) {
+    return clipped && /^(0*\.?0+([a-z]+|%)?|1px)$/.test(value);
+  }
+  return false;
 };
+
+const checkHiding = (subject, property, value, clipped) => {
+  const gone = removes(property, value);
+  if (!gone && !conceals(property, value, clipped)) return null;
+
+  const { classes, type, navLink, focused, onProjects } = subject;
+  const hideable = name =>
+    isOrnament(name) ||
+    HIDEABLE.includes(name) ||
+    (onProjects && HIDEABLE_ON_PROJECTS.includes(name));
+  const unseen = name =>
+    !gone &&
+    (VISUALLY_HIDEABLE.includes(name) || (name === 'skip-link' && !focused));
+  const control = classes.find(name => CONTROLS.includes(name));
+  const kept = classes.find(name => !hideable(name) && !unseen(name));
+  if (!control && !navLink && !kept && classes.length) return null;
+
+  let target = 'an element selected without a class';
+  if (type) target = `the ${type} elements`;
+  if (kept) target = `.${kept}`;
+  if (navLink) target = 'a navigation link';
+  if (control) target = `.${control}`;
+  return `${property}: ${value} hides ${target}`;
+};
+
+// Whether a z-index can put a box over the edit modal.
+const coversModal = value =>
+  !/^(auto|inherit|initial|unset|revert)$/.test(value) &&
+  !(/^[+-]?\d+$/.test(value) && Number(value) <= MAX_Z_INDEX);
 
 const unquote = text => text.trim().replace(/^(["'])(.*)\1$/, '$2');
 
@@ -362,12 +462,28 @@ const checkStylesheet = (css, id, skinDir) => {
   });
 
   root.walkDecls(decl => {
+    const unquoted = decl.value.replace(
+      /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,
+      '""'
+    );
+    if (decl.prop.includes('\\') || unquoted.includes('\\')) {
+      report(decl, `${decl.prop}: a backslash escape outside a string`);
+    }
     urlsIn(decl.value)
       .filter(url => !isAllowedUrl(url, skinDir))
       .forEach(url =>
         report(decl, `url(${url}) is outside the skin's assets/ folder`)
       );
     const ancestors = ancestorsOf(decl);
+    const rule = ancestors.find(node => node.type === 'rule');
+    const zIndex =
+      decl.prop.toLowerCase() === 'z-index' && decl.value.trim().toLowerCase();
+    const onSkipLink =
+      rule &&
+      rule.selectors.every(selector => /\.skip-link(?![\w-])/.test(selector));
+    if (zIndex && !onSkipLink && coversModal(zIndex)) {
+      report(decl, `z-index: ${zIndex} can cover the edit modal (at most 19)`);
+    }
     if (ancestors.some(isKeyframes)) return;
     if (
       decl.important &&
@@ -379,12 +495,15 @@ const checkStylesheet = (css, id, skinDir) => {
     ) {
       report(decl, '!important is only allowed for prefers-reduced-motion');
     }
-    const rule = ancestors.find(node => node.type === 'rule');
     if (!rule) return;
     const property = decl.prop.startsWith('--')
       ? decl.prop
       : decl.prop.toLowerCase();
     const value = decl.value.trim().toLowerCase();
+    const clipped = rule.nodes.some(
+      node =>
+        /^overflow(-x|-y)?$/i.test(node.prop) && /hidden|clip/i.test(node.value)
+    );
     rule.selectors.forEach(selector => {
       const subject = subjectOf(selector);
       if (!subject) return;
@@ -394,7 +513,7 @@ const checkStylesheet = (css, id, skinDir) => {
         }
         return;
       }
-      const hidden = checkHiding(subject, property, value);
+      const hidden = checkHiding(subject, property, value, clipped);
       if (hidden) report(decl, hidden);
     });
   });

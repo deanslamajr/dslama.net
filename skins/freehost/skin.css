@@ -6,7 +6,7 @@
 
 /* ---------- Tokens and the tiled night sky ---------- */
 
-html[data-skin="homestead"] {
+html[data-skin="freehost"] {
   color-scheme: dark;
   scrollbar-color: #c0c0c0 #000033;
 
@@ -48,7 +48,7 @@ html[data-skin="homestead"] {
   );
 }
 
-html[data-skin="homestead"] body {
+html[data-skin="freehost"] body {
   background-color: var(--s-tile);
   background-image:
     radial-gradient(ellipse 1.5px 8px at 70px 100px, #ffffff, transparent),
@@ -81,7 +81,7 @@ html[data-skin="homestead"] body {
 
 /* ---------- The column of beveled panels ---------- */
 
-html[data-skin="homestead"] .site {
+html[data-skin="freehost"] .site {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -96,52 +96,52 @@ html[data-skin="homestead"] .site {
   overflow-wrap: anywhere;
 }
 
-html[data-skin="homestead"] .site-head,
-html[data-skin="homestead"] .page,
-html[data-skin="homestead"] .site-foot {
+html[data-skin="freehost"] .site-head,
+html[data-skin="freehost"] .page,
+html[data-skin="freehost"] .site-foot {
   min-width: 0;
   padding: 1rem;
   background: var(--s-panel);
   border: 3px outset var(--s-face);
 }
 
-html[data-skin="homestead"] .site-head {
+html[data-skin="freehost"] .site-head {
   position: relative;
 }
 
 /* ---------- Links, focus and the gray button ---------- */
 
-html[data-skin="homestead"] .site a {
+html[data-skin="freehost"] .site a {
   color: var(--s-link);
   text-decoration: underline;
 }
 
-html[data-skin="homestead"] .site a:where(:visited) {
+html[data-skin="freehost"] .site a:where(:visited) {
   color: var(--s-visited);
 }
 
-html[data-skin="homestead"] .site a:where(:hover) {
+html[data-skin="freehost"] .site a:where(:hover) {
   color: var(--s-hot);
 }
 
-html[data-skin="homestead"] .site a:focus-visible,
-html[data-skin="homestead"] .site button:focus-visible,
-html[data-skin="homestead"] .page:focus-visible {
+html[data-skin="freehost"] .site a:focus-visible,
+html[data-skin="freehost"] .site button:focus-visible,
+html[data-skin="freehost"] .page:focus-visible {
   outline: 3px dotted var(--s-head);
   outline-offset: 2px;
 }
 
-html[data-skin="homestead"] .site .skip-link:focus {
+html[data-skin="freehost"] .site .skip-link:focus {
   color: #000000;
   background: var(--s-head);
   border: 2px outset #ffffff;
   font-weight: bold;
 }
 
-html[data-skin="homestead"] .site .site-nav-link,
-html[data-skin="homestead"] .site .site-logout,
-html[data-skin="homestead"] .site .about-link .link,
-html[data-skin="homestead"] .site .page-action .link {
+html[data-skin="freehost"] .site .site-nav-link,
+html[data-skin="freehost"] .site .site-logout,
+html[data-skin="freehost"] .site .about-link .link,
+html[data-skin="freehost"] .site .page-action .link {
   display: inline-block;
   min-height: 1.75rem;
   padding: 0.25rem 0.75rem;
@@ -154,28 +154,28 @@ html[data-skin="homestead"] .site .page-action .link {
   cursor: pointer;
 }
 
-html[data-skin="homestead"] .site .site-nav-link:hover,
-html[data-skin="homestead"] .site .site-logout:hover,
-html[data-skin="homestead"] .site .about-link .link:hover,
-html[data-skin="homestead"] .site .page-action .link:hover {
+html[data-skin="freehost"] .site .site-nav-link:hover,
+html[data-skin="freehost"] .site .site-logout:hover,
+html[data-skin="freehost"] .site .about-link .link:hover,
+html[data-skin="freehost"] .site .page-action .link:hover {
   background: #ffffff;
 }
 
-html[data-skin="homestead"] .site .site-nav-link:active,
-html[data-skin="homestead"] .site .site-logout:active,
-html[data-skin="homestead"] .site .about-link .link:active,
-html[data-skin="homestead"] .site .page-action .link:active {
+html[data-skin="freehost"] .site .site-nav-link:active,
+html[data-skin="freehost"] .site .site-logout:active,
+html[data-skin="freehost"] .site .about-link .link:active,
+html[data-skin="freehost"] .site .page-action .link:active {
   border-style: inset;
 }
 
-html[data-skin="homestead"] .site .site-nav-link[aria-current="page"] {
+html[data-skin="freehost"] .site .site-nav-link[aria-current="page"] {
   background: var(--s-head);
   border-style: inset;
 }
 
 /* ---------- Welcome line ---------- */
 
-html[data-skin="homestead"] .ornament--site-top {
+html[data-skin="freehost"] .ornament--site-top {
   display: block;
   overflow: hidden;
   color: var(--s-head);
@@ -184,7 +184,7 @@ html[data-skin="homestead"] .ornament--site-top {
   container-type: inline-size;
 }
 
-html[data-skin="homestead"] .ornament--site-top::before {
+html[data-skin="freehost"] .ornament--site-top::before {
   content: "*** welcome to the homepage of " attr(data-title) " ***";
   content: "*** welcome to the homepage of " attr(data-title) " ***" / "";
   display: inline-block;
@@ -193,7 +193,7 @@ html[data-skin="homestead"] .ornament--site-top::before {
 
 /* ---------- Head ---------- */
 
-html[data-skin="homestead"] .site-title {
+html[data-skin="freehost"] .site-title {
   min-height: 1.75rem;
   padding: 0.25rem 0.5rem;
   color: var(--s-head);
@@ -207,11 +207,11 @@ html[data-skin="homestead"] .site-title {
   cursor: pointer;
 }
 
-html[data-skin="homestead"] .site-title:hover {
+html[data-skin="freehost"] .site-title:hover {
   color: #ffffff;
 }
 
-html[data-skin="homestead"] .site-title::after {
+html[data-skin="freehost"] .site-title::after {
   content: " <-- click me!";
   content: " <-- click me!" / "";
   color: var(--s-head);
@@ -221,16 +221,16 @@ html[data-skin="homestead"] .site-title::after {
   vertical-align: middle;
 }
 
-html[data-skin="homestead"] .site .site-logout {
+html[data-skin="freehost"] .site .site-logout {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
   font-size: 0.875rem;
 }
 
-html[data-skin="homestead"] .site-nav-list,
-html[data-skin="homestead"] .about-links,
-html[data-skin="homestead"] .skin-picker-list {
+html[data-skin="freehost"] .site-nav-list,
+html[data-skin="freehost"] .about-links,
+html[data-skin="freehost"] .skin-picker-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -240,15 +240,15 @@ html[data-skin="homestead"] .skin-picker-list {
   list-style: none;
 }
 
-html[data-skin="homestead"] .site-nav-list {
+html[data-skin="freehost"] .site-nav-list {
   margin-top: 0.5rem;
 }
 
 /* ---------- Rainbow bars ---------- */
 
-html[data-skin="homestead"] .ornament--head,
-html[data-skin="homestead"] .ornament--foot,
-html[data-skin="homestead"] .ornament--item-bottom {
+html[data-skin="freehost"] .ornament--head,
+html[data-skin="freehost"] .ornament--foot,
+html[data-skin="freehost"] .ornament--item-bottom {
   display: block;
   width: 80%;
   height: 4px;
@@ -256,17 +256,17 @@ html[data-skin="homestead"] .ornament--item-bottom {
   background: var(--s-rainbow);
 }
 
-html[data-skin="homestead"] .ornament--head {
+html[data-skin="freehost"] .ornament--head {
   margin: 1rem auto 0;
 }
 
-html[data-skin="homestead"] .ornament--foot {
+html[data-skin="freehost"] .ornament--foot {
   margin: 0.25rem auto;
 }
 
 /* ---------- Page head and the under-construction bar ---------- */
 
-html[data-skin="homestead"] .page-title {
+html[data-skin="freehost"] .page-title {
   margin: 0;
   color: var(--s-head);
   font-family: var(--s-fun-font);
@@ -275,23 +275,23 @@ html[data-skin="homestead"] .page-title {
   line-height: 1.2;
 }
 
-html[data-skin="homestead"] .page-title::before {
+html[data-skin="freehost"] .page-title::before {
   content: "~*~ ";
   content: "~*~ " / "";
 }
 
-html[data-skin="homestead"] .page-title::after {
+html[data-skin="freehost"] .page-title::after {
   content: " ~*~";
   content: " ~*~" / "";
 }
 
-html[data-skin="homestead"] .page-summary {
+html[data-skin="freehost"] .page-summary {
   margin: 0.5rem 0 0;
   font-size: 1.125rem;
   font-style: italic;
 }
 
-html[data-skin="homestead"] .ornament--page-bottom {
+html[data-skin="freehost"] .ornament--page-bottom {
   display: flex;
   justify-content: center;
   min-height: 1.75rem;
@@ -303,7 +303,7 @@ html[data-skin="homestead"] .ornament--page-bottom {
   );
 }
 
-html[data-skin="homestead"] .ornament--page-bottom::before {
+html[data-skin="freehost"] .ornament--page-bottom::before {
   content: "UNDER CONSTRUCTION";
   content: "UNDER CONSTRUCTION" / "";
   padding: 0.25rem 0.5rem;
@@ -316,91 +316,91 @@ html[data-skin="homestead"] .ornament--page-bottom::before {
 
 /* ---------- About ---------- */
 
-html[data-skin="homestead"] .about-picture {
+html[data-skin="freehost"] .about-picture {
   width: fit-content;
   max-width: 15rem;
   margin: 1rem auto;
   border: 4px ridge var(--s-face);
 }
 
-html[data-skin="homestead"] .about-picture-img {
+html[data-skin="freehost"] .about-picture-img {
   display: block;
 }
 
-html[data-skin="homestead"] .about-links {
+html[data-skin="freehost"] .about-links {
   margin: 1rem 0;
 }
 
-html[data-skin="homestead"] .about-bio,
-html[data-skin="homestead"] .item-text {
+html[data-skin="freehost"] .about-bio,
+html[data-skin="freehost"] .item-text {
   padding: 0.75rem;
   border: 2px inset var(--s-face);
   text-align: left;
 }
 
-html[data-skin="homestead"] .about-bio p,
-html[data-skin="homestead"] .about-bio ul,
-html[data-skin="homestead"] .about-bio ol,
-html[data-skin="homestead"] .about-bio blockquote,
-html[data-skin="homestead"] .about-bio pre {
+html[data-skin="freehost"] .about-bio p,
+html[data-skin="freehost"] .about-bio ul,
+html[data-skin="freehost"] .about-bio ol,
+html[data-skin="freehost"] .about-bio blockquote,
+html[data-skin="freehost"] .about-bio pre {
   margin: 0 0 0.75rem;
 }
 
-html[data-skin="homestead"] .about-bio > :last-child {
+html[data-skin="freehost"] .about-bio > :last-child {
   margin-bottom: 0;
 }
 
-html[data-skin="homestead"] .about-bio h2,
-html[data-skin="homestead"] .about-bio h3,
-html[data-skin="homestead"] .about-bio h4,
-html[data-skin="homestead"] .about-bio h5,
-html[data-skin="homestead"] .about-bio h6 {
+html[data-skin="freehost"] .about-bio h2,
+html[data-skin="freehost"] .about-bio h3,
+html[data-skin="freehost"] .about-bio h4,
+html[data-skin="freehost"] .about-bio h5,
+html[data-skin="freehost"] .about-bio h6 {
   margin: 1rem 0 0.5rem;
   color: var(--s-head);
   font-family: var(--s-fun-font);
   font-size: 1.25rem;
 }
 
-html[data-skin="homestead"] .about-bio hr {
+html[data-skin="freehost"] .about-bio hr {
   height: 4px;
   background: var(--s-rainbow);
   border: 0;
 }
 
-html[data-skin="homestead"] .about-bio table {
+html[data-skin="freehost"] .about-bio table {
   border: 2px outset var(--s-face);
 }
 
-html[data-skin="homestead"] .about-bio th,
-html[data-skin="homestead"] .about-bio td {
+html[data-skin="freehost"] .about-bio th,
+html[data-skin="freehost"] .about-bio td {
   padding: 0.25rem 0.5rem;
   border: 1px inset var(--s-face);
 }
 
 /* ---------- Lists ---------- */
 
-html[data-skin="homestead"] .items {
+html[data-skin="freehost"] .items {
   margin: 1rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-html[data-skin="homestead"] .items::before {
+html[data-skin="freehost"] .items::before {
   color: var(--s-lime);
   font-weight: bold;
 }
 
-html[data-skin="homestead"] .items[data-latest]::before {
+html[data-skin="freehost"] .items[data-latest]::before {
   content: "Last updated: " attr(data-latest);
   content: "Last updated: " attr(data-latest) / "";
 }
 
 /* The number of items, drawn as a counter. */
-html[data-skin="homestead"] .items::after {
-  counter-reset: homestead-n var(--n);
-  content: "items on this page: 0000" counter(homestead-n, decimal-leading-zero);
+html[data-skin="freehost"] .items::after {
+  counter-reset: freehost-n var(--n);
+  content: "items on this page: 0000" counter(freehost-n, decimal-leading-zero);
   content: "items on this page: 0000"
-    counter(homestead-n, decimal-leading-zero) / "";
+    counter(freehost-n, decimal-leading-zero) / "";
   display: block;
   width: fit-content;
   margin: 1.5rem auto 0;
@@ -412,11 +412,11 @@ html[data-skin="homestead"] .items::after {
   font-weight: bold;
 }
 
-html[data-skin="homestead"] .item {
+html[data-skin="freehost"] .item {
   padding: 1rem 0 0.25rem;
 }
 
-html[data-skin="homestead"] .ornament--item-top {
+html[data-skin="freehost"] .ornament--item-top {
   display: block;
   width: 1.25rem;
   height: 1.25rem;
@@ -425,7 +425,7 @@ html[data-skin="homestead"] .ornament--item-top {
   clip-path: var(--s-star);
 }
 
-html[data-skin="homestead"] .item-title {
+html[data-skin="freehost"] .item-title {
   margin: 0;
   font-family: var(--s-fun-font);
   font-size: 1.25rem;
@@ -433,32 +433,32 @@ html[data-skin="homestead"] .item-title {
   line-height: 1.3;
 }
 
-html[data-skin="homestead"] .item-lede {
+html[data-skin="freehost"] .item-lede {
   margin: 0.25rem 0 0;
   color: var(--s-head);
   font-style: italic;
 }
 
-html[data-skin="homestead"] .item-text {
+html[data-skin="freehost"] .item-text {
   margin: 0.5rem 0;
 }
 
-html[data-skin="homestead"] .item-meta,
-html[data-skin="homestead"] .item-links {
+html[data-skin="freehost"] .item-meta,
+html[data-skin="freehost"] .item-links {
   margin: 0.25rem 0;
 }
 
-html[data-skin="homestead"] .item-date {
+html[data-skin="freehost"] .item-date {
   color: var(--s-lime);
 }
 
-html[data-skin="homestead"] .page--posts .item-date::before,
-html[data-skin="homestead"] .page--projects .item-date::before {
+html[data-skin="freehost"] .page--posts .item-date::before,
+html[data-skin="freehost"] .page--projects .item-date::before {
   content: "posted: ";
   content: "posted: " / "";
 }
 
-html[data-skin="homestead"] .item-links .link {
+html[data-skin="freehost"] .item-links .link {
   display: inline-block;
   min-height: 1.75rem;
   padding: 0.125rem 0.25rem;
@@ -467,24 +467,24 @@ html[data-skin="homestead"] .item-links .link {
 
 /* ---------- Readings: 81 long quotes ---------- */
 
-html[data-skin="homestead"] .page--readings .items > .item {
+html[data-skin="freehost"] .page--readings .items > .item {
   padding: 1rem 0;
   border-top: 1px dashed #6666cc;
 }
 
 /* The first item, and each item after a rainbow bar, needs no dashed line. */
-html[data-skin="homestead"] .page--readings .items > .item:nth-child(5n + 1) {
+html[data-skin="freehost"] .page--readings .items > .item:nth-child(5n + 1) {
   border-top: 0;
 }
 
-html[data-skin="homestead"]
+html[data-skin="freehost"]
   .page--readings
   .item:not(:nth-child(5n))
   .ornament--item-bottom {
   display: none;
 }
 
-html[data-skin="homestead"] .page--readings .item[data-first-of-year]::before {
+html[data-skin="freehost"] .page--readings .item[data-first-of-year]::before {
   content: "* " attr(data-year) " *";
   content: "* " attr(data-year) " *" / "";
   display: block;
@@ -493,50 +493,50 @@ html[data-skin="homestead"] .page--readings .item[data-first-of-year]::before {
   font-weight: bold;
 }
 
-html[data-skin="homestead"] .page--readings .item-date {
+html[data-skin="freehost"] .page--readings .item-date {
   display: block;
 }
 
-html[data-skin="homestead"] .item-author {
+html[data-skin="freehost"] .item-author {
   font-weight: bold;
 }
 
-html[data-skin="homestead"] .item-publication {
+html[data-skin="freehost"] .item-publication {
   font-style: italic;
 }
 
-html[data-skin="homestead"] .item-found {
+html[data-skin="freehost"] .item-found {
   display: none;
 }
 
-html[data-skin="homestead"] .item-quote {
+html[data-skin="freehost"] .item-quote {
   font-size: 0.9375rem;
   line-height: 1.45;
 }
 
-html[data-skin="homestead"] .item-quote p {
+html[data-skin="freehost"] .item-quote p {
   margin: 0;
   white-space: pre-wrap;
 }
 
-html[data-skin="homestead"] .item-quote h2,
-html[data-skin="homestead"] .item-quote h3,
-html[data-skin="homestead"] .item-quote h4 {
+html[data-skin="freehost"] .item-quote h2,
+html[data-skin="freehost"] .item-quote h3,
+html[data-skin="freehost"] .item-quote h4 {
   margin: 0.5rem 0;
   font-size: 1em;
   font-weight: bold;
 }
 
-html[data-skin="homestead"] .item-quote ul,
-html[data-skin="homestead"] .item-quote ol {
+html[data-skin="freehost"] .item-quote ul,
+html[data-skin="freehost"] .item-quote ol {
   margin: 0.5rem 0;
   padding-left: 1.5rem;
 }
 
-html[data-skin="homestead"] .about-bio code,
-html[data-skin="homestead"] .about-bio pre,
-html[data-skin="homestead"] .item-text code,
-html[data-skin="homestead"] .item-text pre {
+html[data-skin="freehost"] .about-bio code,
+html[data-skin="freehost"] .about-bio pre,
+html[data-skin="freehost"] .item-text code,
+html[data-skin="freehost"] .item-text pre {
   color: var(--s-lime);
   font-family: var(--s-digit-font);
   font-size: 0.9375em;
@@ -546,28 +546,28 @@ html[data-skin="homestead"] .item-text pre {
 
 /* ---------- Loading, error and 404 ---------- */
 
-html[data-skin="homestead"] .page-status {
+html[data-skin="freehost"] .page-status {
   margin: 1.5rem 0;
   color: var(--s-head);
   font-size: 1.25rem;
   font-weight: bold;
 }
 
-html[data-skin="homestead"] .page-status--error {
+html[data-skin="freehost"] .page-status--error {
   padding: 0.75rem;
   color: var(--s-hot);
   border: 2px inset var(--s-face);
 }
 
-html[data-skin="homestead"] .page-status-detail {
+html[data-skin="freehost"] .page-status-detail {
   display: block;
   color: var(--s-text);
   font-size: 1rem;
   font-weight: normal;
 }
 
-html[data-skin="homestead"] .ornament--status,
-html[data-skin="homestead"] .ornament--busy {
+html[data-skin="freehost"] .ornament--status,
+html[data-skin="freehost"] .ornament--busy {
   display: inline-block;
   width: 1rem;
   height: 1rem;
@@ -575,17 +575,17 @@ html[data-skin="homestead"] .ornament--busy {
   clip-path: var(--s-star);
 }
 
-html[data-skin="homestead"] .page--not-found .page-title,
-html[data-skin="homestead"] .page--error .page-title {
+html[data-skin="freehost"] .page--not-found .page-title,
+html[data-skin="freehost"] .page--error .page-title {
   color: var(--s-hot);
   font-size: 2.5rem;
 }
 
-html[data-skin="homestead"] .page-action {
+html[data-skin="freehost"] .page-action {
   margin: 1.5rem 0;
 }
 
-html[data-skin="homestead"] .site-busy {
+html[data-skin="freehost"] .site-busy {
   position: fixed;
   top: 0.5rem;
   left: 0.5rem;
@@ -596,25 +596,25 @@ html[data-skin="homestead"] .site-busy {
   border: 2px outset var(--s-face);
 }
 
-html[data-skin="homestead"] .ornament--status {
+html[data-skin="freehost"] .ornament--status {
   margin-left: 0.375rem;
 }
 
-html[data-skin="homestead"] .ornament--busy {
+html[data-skin="freehost"] .ornament--busy {
   width: 1.5rem;
   height: 1.5rem;
 }
 
 /* ---------- Foot: the skin picker and two plates ---------- */
 
-html[data-skin="homestead"] .skin-picker:empty::before {
+html[data-skin="freehost"] .skin-picker:empty::before {
   content: "~ thanks for stopping by ~";
   content: "~ thanks for stopping by ~" / "";
   color: var(--s-head);
   font-style: italic;
 }
 
-html[data-skin="homestead"] .skin-picker:not(:empty)::before {
+html[data-skin="freehost"] .skin-picker:not(:empty)::before {
   content: "~ pick a look ~";
   content: "~ pick a look ~" / "";
   display: block;
@@ -623,46 +623,46 @@ html[data-skin="homestead"] .skin-picker:not(:empty)::before {
   font-weight: bold;
 }
 
-html[data-skin="homestead"] .skin-picker-list {
+html[data-skin="freehost"] .skin-picker-list {
   gap: 0 0.5rem;
 }
 
-html[data-skin="homestead"] .skin-picker-item:not(:last-child)::after {
+html[data-skin="freehost"] .skin-picker-item:not(:last-child)::after {
   content: " |";
   content: " |" / "";
 }
 
-html[data-skin="homestead"] .skin-picker-link {
+html[data-skin="freehost"] .skin-picker-link {
   display: inline-block;
   min-width: 1.5rem;
   min-height: 1.75rem;
   padding: 0.125rem 0.25rem;
 }
 
-html[data-skin="homestead"] .site .skin-picker-link[aria-current="true"] {
+html[data-skin="freehost"] .site .skin-picker-link[aria-current="true"] {
   color: var(--s-head);
   font-weight: bold;
 }
 
-html[data-skin="homestead"] .skin-picker-link[aria-current="true"]::before {
+html[data-skin="freehost"] .skin-picker-link[aria-current="true"]::before {
   content: "> ";
   content: "> " / "";
 }
 
-html[data-skin="homestead"] .skin-picker-link[aria-current="true"]::after {
+html[data-skin="freehost"] .skin-picker-link[aria-current="true"]::after {
   content: " <";
   content: " <" / "";
 }
 
-html[data-skin="homestead"] .ornament--site-bottom {
+html[data-skin="freehost"] .ornament--site-bottom {
   display: flex;
   justify-content: center;
   gap: 0.5rem;
   padding-bottom: 0.5rem;
 }
 
-html[data-skin="homestead"] .ornament--site-bottom::before,
-html[data-skin="homestead"] .ornament--site-bottom::after {
+html[data-skin="freehost"] .ornament--site-bottom::before,
+html[data-skin="freehost"] .ornament--site-bottom::after {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -675,13 +675,13 @@ html[data-skin="homestead"] .ornament--site-bottom::after {
   line-height: 1.2;
 }
 
-html[data-skin="homestead"] .ornament--site-bottom::before {
+html[data-skin="freehost"] .ornament--site-bottom::before {
   content: "made by hand";
   content: "made by hand" / "";
   background: linear-gradient(to right, #000066, #3366ff);
 }
 
-html[data-skin="homestead"] .ornament--site-bottom::after {
+html[data-skin="freehost"] .ornament--site-bottom::after {
   content: "best viewed with\a any browser";
   content: "best viewed with\a any browser" / "";
   white-space: pre;
@@ -692,56 +692,56 @@ html[data-skin="homestead"] .ornament--site-bottom::after {
 /* ---------- Phone ---------- */
 
 @media (max-width: 47.99em) {
-  html[data-skin="homestead"] .site {
+  html[data-skin="freehost"] .site {
     padding: 0.25rem;
   }
 
-  html[data-skin="homestead"] .site-head,
-  html[data-skin="homestead"] .page,
-  html[data-skin="homestead"] .site-foot {
+  html[data-skin="freehost"] .site-head,
+  html[data-skin="freehost"] .page,
+  html[data-skin="freehost"] .site-foot {
     padding: 0.75rem;
     border-width: 2px;
   }
 
-  html[data-skin="homestead"] .ornament--site-top {
+  html[data-skin="freehost"] .ornament--site-top {
     font-size: 1rem;
   }
 
-  html[data-skin="homestead"] .site-title {
+  html[data-skin="freehost"] .site-title {
     font-size: 1.75rem;
   }
 
-  html[data-skin="homestead"] .site-title::after {
+  html[data-skin="freehost"] .site-title::after {
     display: block;
     font-size: 1rem;
   }
 
-  html[data-skin="homestead"] .site .site-logout {
+  html[data-skin="freehost"] .site .site-logout {
     position: static;
     display: block;
     margin: 0.25rem auto;
   }
 
-  html[data-skin="homestead"] .site-nav-list {
+  html[data-skin="freehost"] .site-nav-list {
     gap: 0.375rem;
   }
 
-  html[data-skin="homestead"] .site .site-nav-link {
+  html[data-skin="freehost"] .site .site-nav-link {
     padding: 0.25rem 0.4rem;
     font-size: 0.9375rem;
   }
 
   /* The long titles leave no room for the marks beside them. */
-  html[data-skin="homestead"] .page--not-found .page-title::before,
-  html[data-skin="homestead"] .page--not-found .page-title::after,
-  html[data-skin="homestead"] .page--error .page-title::before,
-  html[data-skin="homestead"] .page--error .page-title::after {
+  html[data-skin="freehost"] .page--not-found .page-title::before,
+  html[data-skin="freehost"] .page--not-found .page-title::after,
+  html[data-skin="freehost"] .page--error .page-title::before,
+  html[data-skin="freehost"] .page--error .page-title::after {
     display: block;
     font-size: 1.5rem;
   }
 
-  html[data-skin="homestead"] .about-bio,
-  html[data-skin="homestead"] .item-text {
+  html[data-skin="freehost"] .about-bio,
+  html[data-skin="freehost"] .item-text {
     padding: 0.5rem;
   }
 }
@@ -750,27 +750,27 @@ html[data-skin="homestead"] .ornament--site-bottom::after {
 
 @media (prefers-reduced-motion: no-preference) {
   /* From the right edge to the left edge, measured from the centered place. */
-  html[data-skin="homestead"] .ornament--site-top::before {
+  html[data-skin="freehost"] .ornament--site-top::before {
     white-space: nowrap;
-    animation: homestead-marquee 18s linear infinite;
+    animation: freehost-marquee 18s linear infinite;
   }
 
-  html[data-skin="homestead"] .ornament--site-top:hover::before {
+  html[data-skin="freehost"] .ornament--site-top:hover::before {
     animation-play-state: paused;
   }
 
-  html[data-skin="homestead"] .site-title::after {
-    animation: homestead-blink 1.2s steps(1, end) infinite;
+  html[data-skin="freehost"] .site-title::after {
+    animation: freehost-blink 1.2s steps(1, end) infinite;
   }
 
-  html[data-skin="homestead"] .ornament--item-top,
-  html[data-skin="homestead"] .ornament--status,
-  html[data-skin="homestead"] .ornament--busy {
-    animation: homestead-spin 4s linear infinite;
+  html[data-skin="freehost"] .ornament--item-top,
+  html[data-skin="freehost"] .ornament--status,
+  html[data-skin="freehost"] .ornament--busy {
+    animation: freehost-spin 4s linear infinite;
   }
 
   /* 81 turning stars are too many. Only the first of each five turns. */
-  html[data-skin="homestead"]
+  html[data-skin="freehost"]
     .page--readings
     .item:not(:nth-child(5n + 1))
     .ornament--item-top {
@@ -779,17 +779,17 @@ html[data-skin="homestead"] .ornament--site-bottom::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-skin="homestead"] .ornament--site-top::before,
-  html[data-skin="homestead"] .site-title::after,
-  html[data-skin="homestead"] .ornament--item-top,
-  html[data-skin="homestead"] .ornament--status,
-  html[data-skin="homestead"] .ornament--busy {
+  html[data-skin="freehost"] .ornament--site-top::before,
+  html[data-skin="freehost"] .site-title::after,
+  html[data-skin="freehost"] .ornament--item-top,
+  html[data-skin="freehost"] .ornament--status,
+  html[data-skin="freehost"] .ornament--busy {
     animation: none !important;
     transition: none !important;
   }
 }
 
-@keyframes homestead-marquee {
+@keyframes freehost-marquee {
   from {
     transform: translateX(calc(50cqw + 50%));
   }
@@ -799,7 +799,7 @@ html[data-skin="homestead"] .ornament--site-bottom::after {
   }
 }
 
-@keyframes homestead-blink {
+@keyframes freehost-blink {
   0% {
     opacity: 1;
   }
@@ -809,7 +809,7 @@ html[data-skin="homestead"] .ornament--site-bottom::after {
   }
 }
 
-@keyframes homestead-spin {
+@keyframes freehost-spin {
   to {
     transform: rotate(360deg);
   }

@@ -42,11 +42,15 @@ You need Node 22.23.4 (see `.nvmrc`), nvm, and Docker.
 
 ## Skin tests
 
-`npm run test:skins` (`scripts/test-skins.js`) takes screenshots of the four pages and the 404 page, at 1280 and 390 pixels wide and at most 3000 pixels high, in each mode that a skin declares. It compares them with the references in `test/skins/screenshots/<skin>/<mode>/`, and it runs axe on each page at 1280. `npm run test:skins -- <skin-id>` tests one skin. The command first makes a production build with the draft skins and without the picker, and that build replaces the one in `.next`. It then empties `dslama_test`, seeds it with `test/fixtures/live-content.json`, starts a copy of the build on port 8082, and runs Playwright in the official Docker image of the pinned `@playwright/test` version, so fonts render the same on every machine. The command takes no lock. If several agents share the machine, wrap it in the machine's browser lock and the database lock.
+`npm run test:skins` (`scripts/test-skins.js`) takes screenshots of the four pages and the 404 page, at 1280 and 390 pixels wide and at most 3000 pixels high, in each mode that a skin declares. It compares them with the references in `test/skins/screenshots/<skin>/<mode>/`, and it runs axe on each page at 1280. `npm run test:skins -- <skin-id>` tests one skin. The command first makes a production build with the draft skins and the skin picker, and that build replaces the one in `.next`. It then empties `dslama_test`, seeds it with `test/fixtures/live-content.json`, starts a copy of the build on port 8082, and runs Playwright in the official Docker image of the pinned `@playwright/test` version, so fonts render the same on every machine. The command takes no lock. If several agents share the machine, wrap it in the machine's browser lock and the database lock.
 
-The suite reads `id`, `modes`, and `status` from each `skins/*/skin.json`. A `frozen` skin fails on a screenshot difference, on a page that shows another skin or mode, and on a serious or critical axe violation. A `draft` skin never fails, and the run only lists its findings. The `house` skin is frozen, because it is the default look of the site. While `skins/` holds no skin, the suite tests the plain site as `reference-today`, whose axe violations are only listed. The HTML report, the difference images, and the axe results are in `test/skins/results/` (gitignored).
+The suite reads `id`, `modes`, and `status` from each `skins/*/skin.json`. A `frozen` skin fails on a screenshot difference, on a page that shows another skin or mode, and on a serious or critical axe violation. A `draft` skin never fails, and the run only lists its findings. The `house` skin is frozen, because it is the default look of the site.
 
-To update the references after an intended change, run `npm run test:skins -- --update [skin-id]`, look at the changed images, and commit them. `node scripts/compare-skin-screenshots.js <skinA> <skinB>` compares the references of two skins and writes difference images to `test/skins/results/diff/`.
+The suite also checks the header bar, the footer bar and the skin picker on `/readings` (`test/skins/bars.spec.ts`): the controls stay on screen, the focus is never under a bar, and the panel opens inside the screen. `npm run test:skins -- --bars [skin-id]` runs only these checks, which leave screenshots in `test/skins/results/bars/`. After a change of a `skin.css` only, skip the build: `SKIN_DRAFTS=1 npm run skins:build && node scripts/test-skins.js --bars [skin-id]`.
+
+While `skins/` holds no skin, the suite tests the plain site as `reference-today`, whose axe violations are only listed. The HTML report, the difference images, and the axe results are in `test/skins/results/` (gitignored).
+
+To update the references after an intended change, run `npm run test:skins -- --update [skin-id]`, look at the changed images, and commit them. In a screenshot of a long page, the footer bar is at the bottom of the first screen, not at the end of the image. `node scripts/compare-skin-screenshots.js <skinA> <skinB>` compares the references of two skins and writes difference images to `test/skins/results/diff/`.
 
 `test/skins/remote-image.png` replaces every image from another host, and the browser clock is fixed, so a run does not depend on the network or the date.
 
@@ -83,7 +87,7 @@ A skin has the status `draft` or `frozen` in its `skin.json`. A production build
 
 ### Skin picker
 
-The footer can list the skins by name. It lists only the skins that the build holds. It is off by default. To turn it on, set `NEXT_PUBLIC_SKIN_PICKER=1` in `.env` or in the command, for `npm run build` or `npm run dev`.
+The footer bar can show a skin picker: a button with the name of the skin, a panel that lists the skins by era, and buttons for the previous, the next and a random skin. It offers only the skins that the build holds. While the picker is off, the footer is not a bar and stays at the end of the page. It is off by default. To turn it on, set `NEXT_PUBLIC_SKIN_PICKER=1` in `.env` or in the command, for `npm run build` or `npm run dev`.
 
 ### Skin flags in the production image
 

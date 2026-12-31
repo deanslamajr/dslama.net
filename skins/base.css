@@ -1,8 +1,8 @@
 /*
  * The base stylesheet of the skin contract (skins/CONTRACT.md, section 9).
  * It loads on every page, before the skin. It has no look. Every rule sits in
- * :where(), so its specificity is zero and any skin rule wins. The last rule is
- * the exception.
+ * :where(), so its specificity is zero and any skin rule wins. The last two
+ * rules are the exception.
  */
 
 :where(.site, .site *),
@@ -60,6 +60,110 @@
 
 :where(.ornament) {
   display: none;
+}
+
+/*
+ * The bars stay on screen while the page scrolls. The footer is a bar only
+ * while it holds the picker button. The blur keeps the text of a bar readable
+ * in a skin that has not yet given it a background.
+ */
+:where(.site-head) {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(1rem);
+}
+
+:where(.site-foot:has(.skin-picker-button)) {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  backdrop-filter: blur(1rem);
+}
+
+:where(.site-foot) {
+  anchor-name: --site-foot;
+}
+
+/* The picker is one row at every width. If there is no room, the name of the
+   skin gets shorter. */
+:where(.skin-picker) {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+:where(.skin-picker-button) {
+  display: flex;
+  gap: 0.5ch;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+:where(.skin-picker-current) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:where(.skin-picker-step) {
+  flex: none;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+}
+
+/* A skin sets these two properties to the heights of its bars. */
+:where(html) {
+  scroll-padding-top: var(--s-head-height, 6rem);
+  scroll-padding-bottom: var(--s-foot-height, 3.5rem);
+}
+
+/* Without this, the page jumps when a control in a bar takes the focus: the
+   browser tries to move the control out of the scroll padding. */
+:where(
+  .site-head a,
+  .site-head button,
+  .skin-picker-button,
+  .skin-picker-step
+) {
+  scroll-margin: calc(-1 * var(--s-head-height, 6rem)) 0
+    calc(-1 * var(--s-foot-height, 3.5rem));
+}
+
+/* The open panel sits on top of the footer bar and scrolls inside. */
+:where(.skin-picker-panel) {
+  position: fixed;
+  inset: auto 0 var(--s-foot-height, 3.5rem);
+  width: min(100%, 30rem);
+  height: auto;
+  max-height: calc(
+    100dvh - var(--s-head-height, 6rem) - var(--s-foot-height, 3.5rem)
+  );
+  margin: 0 auto;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+/* The real top of the bar, also when large text makes the bar higher. */
+@supports (bottom: anchor(top)) {
+  :where(.skin-picker-panel) {
+    position-anchor: --site-foot;
+    bottom: anchor(top, var(--s-foot-height, 3.5rem));
+  }
+}
+
+/* An old browser shows the panel all the time. Keep it in the bar, and low. */
+@supports not selector(:popover-open) {
+  :where(.skin-picker-panel) {
+    position: static;
+    max-height: 20vh;
+  }
+}
+
+/* A skin that sets display on the panel must not open it. */
+.skin-picker-panel:not(:popover-open) {
+  display: none !important;
 }
 
 /*

@@ -1,9 +1,13 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
-// Screenshot and accessibility tests for the skins. `npm run test:skins` first
-// makes a production build with the draft skins. The script empties the test database from test/database.js, seeds it
-// with test/fixtures/live-content.json, starts the standalone build, and runs
+// Screenshot, accessibility and bar tests for the skins. `npm run test:skins`
+// first makes a production build with the draft skins and the skin picker. The
+// script empties the test database from test/database.js, seeds it with
+// test/fixtures/live-content.json, starts the standalone build, and runs
 // Playwright in its official Docker image, so fonts render the same everywhere.
-// Usage: npm run test:skins -- [--update] [skin-id]
+// Usage: npm run test:skins -- [--update] [--bars] [skin-id]
+// --bars runs only test/skins/bars.spec.ts.
+// After a change of a skin.css only, skip the build:
+// SKIN_DRAFTS=1 npm run skins:build && node scripts/test-skins.js [options]
 const { execFileSync, spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
@@ -24,6 +28,7 @@ const CONFIG = 'test/skins/playwright.config.ts';
 
 const args = process.argv.slice(2);
 const update = args.includes('--update');
+const barsOnly = args.includes('--bars');
 const [skinId] = args.filter(arg => !arg.startsWith('--'));
 
 const toRows = (rows, dateFields) =>
@@ -75,6 +80,15 @@ const checkBuiltSkins = () => {
   if (missing.length) {
     throw new Error(
       `The build has no skin ${missing.join(', ')}. Run \`npm run test:skins\`, or build with SKIN_DRAFTS=1.`
+    );
+  }
+  const page = path.join(ROOT, '.next/server/pages/404.html');
+  if (
+    fs.existsSync(page) &&
+    !fs.readFileSync(page, 'utf8').includes('skin-picker-button')
+  ) {
+    throw new Error(
+      'The build has no skin picker. Run `npm run test:skins`, or build with NEXT_PUBLIC_SKIN_PICKER=1.'
     );
   }
 };
@@ -135,6 +149,7 @@ const startPlaywright = () => {
       ...['-e', `SKIN_ID=${skinId || ''}`],
       IMAGE,
       ...['node', 'node_modules/@playwright/test/cli.js', 'test'],
+      ...(barsOnly ? ['bars.spec.ts'] : []),
       ...['--config', CONFIG],
       ...['--update-snapshots', update ? 'all' : 'none'],
     ],

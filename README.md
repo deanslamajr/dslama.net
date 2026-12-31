@@ -22,6 +22,7 @@ You need Node 22.23.4 (see `.nvmrc`), nvm, and Docker.
 | Dev server with codegen and typecheck in watch mode | `npm run dev` |
 | Dev server with the Node inspector on port 9229 | `npm run dev:debug` |
 | Generate GraphQL types and hooks | `npm run codegen` |
+| Check the skins and copy them to `public/` | `npm run skins:build` |
 | Lint | `npm run lint` |
 | Lint and fix | `npm run lint:fix` |
 | Typecheck (run `npm run codegen` first) | `npm run typecheck` |
@@ -41,6 +42,20 @@ You need Node 22.23.4 (see `.nvmrc`), nvm, and Docker.
 ## Night mode
 
 The site follows the system light or dark setting. The sun or moon button in the navbar switches the mode and stores the choice in the browser. The server always renders light, so a visitor in dark mode sees the light page for a moment before it switches.
+
+## Skins
+
+A skin is a stylesheet for the whole site. `skins/CONTRACT.md` describes the markup that a skin can use. Open a page with `?skin=<id>` to select a skin. The browser stores the choice.
+
+To add a skin:
+
+1. Create the folder `skins/<id>/` with `skin.json` and `skin.css`. Put fonts and images in `skins/<id>/assets/`. The folder name and the `id` in `skin.json` must be the same.
+2. Run `npm run skins:build`. It checks each `skin.json` and stops with a message if a file is wrong.
+3. Run `npm run dev` and open `/?skin=<id>`.
+
+`npm run skins:build` copies the skins to `public/skins/`. It also writes `public/skin-boot.js` and `src/generated/skins.json`. Git ignores all three. The `dev`, `dev:debug`, `build`, `typecheck` and `test` scripts run it first. If you change a skin while the dev server runs, run `npm run skins:build` again and reload the page.
+
+`skin-boot.js` runs before the first paint. It takes the skin from `?skin=`, then from the stored choice, and then uses the `house` skin. Without JavaScript, the page shows the `house` skin.
 
 ## Edit mode
 

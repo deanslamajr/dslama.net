@@ -23,6 +23,9 @@ html[data-skin="house"] {
   --s-spinner-track: #e7efed;
   --s-focus: #1d84b5;
   --s-bar-focus: #6fffb0;
+  /* The heights of the two bars, for the scroll padding in base.css. */
+  --s-head-height: 3.25rem;
+  --s-foot-height: 2.25rem;
   background: var(--s-page);
 }
 
@@ -74,9 +77,6 @@ html[data-skin="house"] .site .skip-link:focus {
 
 html[data-skin="house"] .site-head {
   --s-focus: var(--s-bar-focus);
-  position: sticky;
-  top: 0;
-  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -156,8 +156,7 @@ html[data-skin="house"] .page[data-state="loading"] .page-status-text {
   border: 0;
 }
 
-html[data-skin="house"] .site-nav-list,
-html[data-skin="house"] .skin-picker-list {
+html[data-skin="house"] .site-nav-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
@@ -166,8 +165,7 @@ html[data-skin="house"] .skin-picker-list {
   list-style: none;
 }
 
-html[data-skin="house"] .site-nav-link,
-html[data-skin="house"] .skin-picker-link {
+html[data-skin="house"] .site-nav-link {
   display: block;
   padding: 0.125rem 0;
   text-decoration: none;
@@ -187,14 +185,83 @@ html[data-skin="house"] .skin-picker-link[aria-current] {
   font-weight: bold;
 }
 
-/* The footer takes no space while the picker is empty. */
+/* The footer bar. Without the picker button, the footer takes no space. */
+html[data-skin="house"] .site-foot:has(.skin-picker-button) {
+  --s-focus: var(--s-bar-focus);
+  align-self: center;
+  width: 100%;
+  max-width: 1280px;
+  margin-top: 2.5rem;
+  text-align: center;
+  background: var(--s-bar);
+}
+
+html[data-skin="house"] .skin-picker-button {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  font-size: 0.8125rem;
+  color: var(--s-bar-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+html[data-skin="house"] .site .skin-picker-button:focus-visible {
+  outline-offset: -4px;
+}
+
+html[data-skin="house"] .skin-picker-current {
+  font-weight: bold;
+  color: var(--s-bar-link);
+}
+
+/* A triangle that points up, to where the panel opens. */
+html[data-skin="house"] .skin-picker-current::after {
+  content: '';
+  display: inline-block;
+  margin-left: 0.5rem;
+  border: 0.3125rem solid transparent;
+  border-top-width: 0;
+  border-bottom-color: currentcolor;
+  vertical-align: 0.0625rem;
+}
+
+html[data-skin="house"]
+  .skin-picker:has(.skin-picker-panel:popover-open)
+  .skin-picker-current::after {
+  rotate: 180deg;
+}
+
+/* The colors of the bar, so the panel reads as a part of it. */
+html[data-skin="house"] .skin-picker-panel {
+  width: min(100%, 45rem);
+  padding: 0.625rem;
+  text-align: left;
+  color: var(--s-bar-text);
+  background: var(--s-bar);
+  border: 0;
+  border-bottom: 1px solid var(--s-bar-icon);
+  border-radius: 10px 10px 0 0;
+}
+
+/* As many columns as fit, for a long list. */
 html[data-skin="house"] .skin-picker-list {
-  justify-content: center;
-  padding: 2.5rem 1.25rem 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 html[data-skin="house"] .skin-picker-link {
-  color: var(--s-text-strong);
+  display: block;
+  padding: 0.625rem;
+  color: var(--s-bar-link);
+  text-decoration: none;
+}
+
+html[data-skin="house"] .site .skin-picker-link:focus-visible {
+  outline-offset: -2px;
 }
 
 /* Pages */
@@ -204,7 +271,6 @@ html[data-skin="house"] .page {
   align-self: center;
   width: 100%;
   max-width: 1280px;
-  scroll-margin-top: 4rem;
 }
 
 html[data-skin="house"] .page-head {
@@ -577,6 +643,13 @@ html[data-skin="house"] .ornament--busy {
   html[data-skin="house"] .item-lede {
     padding: 0.625rem 0.625rem 0;
     margin-bottom: 1.875rem;
+  }
+}
+
+/* The links of the header wrap to a second row. */
+@media (max-width: 359px) {
+  html[data-skin="house"] {
+    --s-head-height: 4.5rem;
   }
 }
 

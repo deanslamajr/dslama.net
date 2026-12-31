@@ -1,0 +1,762 @@
+/*
+ * Green phosphor terminal, 1983. Dark only.
+ * One color on black, one monospace size, text in a left column.
+ * Weight never changes: brightness and inverse video carry the hierarchy.
+ */
+
+/* 1. Page and tokens */
+
+html[data-skin="terminal"] {
+  --s-bg: #030a05;
+  --s-fg: #3dff7a;
+  --s-dim: #25b85a;
+  --s-bright: #c8ffd8;
+  --s-line: 1.5rem;
+  --s-gutter: 4ch;
+  --s-glow: 0 0 0.35em rgba(61, 255, 122, 0.45);
+
+  background: #030a05;
+  color-scheme: dark;
+  scrollbar-color: #25b85a #030a05;
+}
+
+html[data-skin="terminal"] body {
+  background: #030a05;
+  color-scheme: dark;
+}
+
+html[data-skin="terminal"] .site {
+  min-height: 100vh;
+  max-width: calc(80ch + 4rem);
+  padding: 1.5rem 2rem 4.5rem;
+  color: var(--s-fg);
+  font-family:
+    Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New',
+    monospace;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  text-shadow: var(--s-glow);
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="terminal"] .site ::selection {
+  background: var(--s-fg);
+  color: var(--s-bg);
+  text-shadow: none;
+}
+
+/* 2. Links, buttons and focus */
+
+html[data-skin="terminal"] .site a {
+  color: var(--s-fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  /* Keeps a focused link clear of the fixed status line. */
+  scroll-margin: 3rem 0;
+}
+
+html[data-skin="terminal"] .page a:visited {
+  color: var(--s-dim);
+}
+
+html[data-skin="terminal"] .site a:hover,
+html[data-skin="terminal"] .site a:focus-visible,
+html[data-skin="terminal"] .site button:hover,
+html[data-skin="terminal"] .site button:focus-visible {
+  background: var(--s-fg);
+  color: var(--s-bg);
+  text-shadow: none;
+}
+
+html[data-skin="terminal"] .site a:focus-visible,
+html[data-skin="terminal"] .site button:focus-visible {
+  outline: 2px solid var(--s-bright);
+  outline-offset: 2px;
+}
+
+html[data-skin="terminal"] .site button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+html[data-skin="terminal"] .skip-link:focus {
+  background: var(--s-fg);
+  color: var(--s-bg);
+  text-shadow: none;
+}
+
+html[data-skin="terminal"] .page:focus {
+  outline: none;
+}
+
+html[data-skin="terminal"] .page:focus-visible {
+  outline: 2px solid var(--s-bright);
+  outline-offset: 0.5rem;
+}
+
+/* 3. Head: the title line, the menu line, a dashed rule */
+
+html[data-skin="terminal"] .site-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* The row gap keeps the focus outline of the title clear of the menu. */
+  gap: 0.375rem 2ch;
+}
+
+html[data-skin="terminal"] .site-title {
+  min-height: 1.75rem;
+  padding: 0.25rem 0;
+  color: var(--s-bright);
+  text-align: left;
+}
+
+html[data-skin="terminal"] .site-title::before {
+  content: '> ';
+  content: '> ' / '';
+}
+
+/* The block cursor */
+html[data-skin="terminal"] .site-title::after {
+  content: '';
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 0.4ch;
+  background: var(--s-fg);
+  box-shadow: var(--s-glow);
+  vertical-align: text-bottom;
+}
+
+html[data-skin="terminal"] .site-title:hover::after,
+html[data-skin="terminal"] .site-title:focus-visible::after {
+  background: var(--s-bg);
+  box-shadow: none;
+}
+
+html[data-skin="terminal"] .site-logout {
+  min-height: 1.75rem;
+  margin-left: auto;
+  padding: 0.25rem 0;
+}
+
+html[data-skin="terminal"] .site-logout::before {
+  content: '[';
+  content: '[' / '';
+}
+
+html[data-skin="terminal"] .site-logout::after {
+  content: ']';
+  content: ']' / '';
+}
+
+html[data-skin="terminal"] .site-nav {
+  flex: 1 0 100%;
+}
+
+html[data-skin="terminal"] .site-nav-list,
+html[data-skin="terminal"] .skin-picker-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2ch;
+  /* The links have a padding of 0.5ch, so this lines up the first bracket. */
+  margin: 0 0 0 -0.5ch;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="terminal"] .site-nav-list {
+  counter-reset: terminal-nav;
+}
+
+html[data-skin="terminal"] .site-nav-item {
+  counter-increment: terminal-nav;
+}
+
+html[data-skin="terminal"] .site-nav-link,
+html[data-skin="terminal"] .skin-picker-link {
+  display: inline-block;
+  min-height: 1.75rem;
+  padding: 0.125rem 0.5ch;
+}
+
+html[data-skin="terminal"] .site a.site-nav-link,
+html[data-skin="terminal"] .site a.skin-picker-link {
+  text-decoration: none;
+}
+
+html[data-skin="terminal"] .site-nav-link::before {
+  content: '[' counter(terminal-nav) '] ';
+  content: '[' counter(terminal-nav) '] ' / '';
+}
+
+html[data-skin="terminal"] .site a.site-nav-link[aria-current='page'],
+html[data-skin="terminal"] .site a.skin-picker-link[aria-current='true'] {
+  background: var(--s-fg);
+  color: var(--s-bg);
+  text-shadow: none;
+}
+
+html[data-skin="terminal"] .ornament--head {
+  display: block;
+  flex: 1 0 100%;
+  margin: 0.75rem 0 var(--s-line);
+  border-top: 1px dashed var(--s-dim);
+}
+
+/* 4. Foot: a dashed rule, then the skin menu with letter keys */
+
+html[data-skin="terminal"] .ornament--foot {
+  display: block;
+  margin: calc(2 * var(--s-line)) 0 0.75rem;
+  border-top: 1px dashed var(--s-dim);
+}
+
+html[data-skin="terminal"] .skin-picker-list {
+  counter-reset: terminal-skin;
+}
+
+/* On the list, because the nav is empty while the picker is off. */
+html[data-skin="terminal"] .skin-picker-list::before {
+  content: 'SKINS:';
+  content: 'SKINS:' / '';
+  flex: 1 0 100%;
+  padding-left: 0.5ch;
+  color: var(--s-dim);
+}
+
+html[data-skin="terminal"] .skin-picker-item {
+  counter-increment: terminal-skin;
+}
+
+html[data-skin="terminal"] .skin-picker-link::before {
+  content: '[' counter(terminal-skin, upper-alpha) '] ';
+  content: '[' counter(terminal-skin, upper-alpha) '] ' / '';
+}
+
+/* 5. The screen: scan lines, tube corners, status line */
+
+html[data-skin="terminal"] .ornament--site-top {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(0, 0, 0, 0.22) 2px 3px
+  );
+  pointer-events: none;
+}
+
+/* A faint glow in the middle of the tube and darker corners. The corners stay
+   light enough for the dim color: 4.5 to 1 or more at the very edge. */
+html[data-skin="terminal"] .ornament--site-top::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(61, 255, 122, 0.05) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 60%,
+      rgba(0, 0, 0, 0.22) 100%
+    );
+  pointer-events: none;
+}
+
+html[data-skin="terminal"] .ornament--site-bottom {
+  display: block;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  height: 1.5rem;
+  padding: 0 2rem;
+  overflow: hidden;
+  background: var(--s-fg);
+  color: var(--s-bg);
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+html[data-skin="terminal"] .ornament--site-bottom::before {
+  content: attr(data-title) ' -- READY';
+  content: attr(data-title) ' -- READY' / '';
+}
+
+/* 6. Page head */
+
+html[data-skin="terminal"] .page-head {
+  margin-bottom: var(--s-line);
+}
+
+html[data-skin="terminal"] .page-title {
+  margin: 0;
+  color: var(--s-bright);
+  font-size: 1em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+html[data-skin="terminal"] .page-title::before {
+  content: '== ';
+  content: '== ' / '';
+}
+
+html[data-skin="terminal"] .page-title::after {
+  content: ' ==';
+  content: ' ==' / '';
+}
+
+html[data-skin="terminal"] .page-summary {
+  margin: var(--s-line) 0 0;
+}
+
+/* 7. Lists: a number in the gutter, the text in the second column */
+
+html[data-skin="terminal"] .items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="terminal"] .item {
+  display: grid;
+  grid-template-columns: var(--s-gutter) minmax(0, 1fr);
+  align-items: start;
+}
+
+html[data-skin="terminal"] .item + .item {
+  margin-top: var(--s-line);
+}
+
+html[data-skin="terminal"] .item::before {
+  counter-reset: terminal-item calc(var(--i) + 1);
+  content: counter(terminal-item, decimal-leading-zero);
+  content: counter(terminal-item, decimal-leading-zero) / '';
+  grid-row: 1;
+  grid-column: 1;
+  color: var(--s-dim);
+}
+
+html[data-skin="terminal"] .item > .item-title {
+  grid-row: 1;
+}
+
+html[data-skin="terminal"] .item-title,
+html[data-skin="terminal"] .item-lede,
+html[data-skin="terminal"] .item-text,
+html[data-skin="terminal"] .item-meta,
+html[data-skin="terminal"] .item-found,
+html[data-skin="terminal"] .item-links {
+  grid-column: 2;
+  margin: 0;
+}
+
+html[data-skin="terminal"] .item-title {
+  color: var(--s-bright);
+  font-size: 1em;
+  font-weight: 400;
+}
+
+html[data-skin="terminal"] .item-title .item-link {
+  color: var(--s-bright);
+}
+
+html[data-skin="terminal"] .item-title .item-link:visited {
+  color: var(--s-dim);
+}
+
+html[data-skin="terminal"] .item-lede {
+  color: var(--s-bright);
+}
+
+html[data-skin="terminal"] .item-meta,
+html[data-skin="terminal"] .item-found {
+  color: var(--s-dim);
+}
+
+html[data-skin="terminal"] .item-author + .item-date::before,
+html[data-skin="terminal"] .item-publication + .item-date::before {
+  content: ' | ';
+  content: ' | ' / '';
+}
+
+/* 8. Projects */
+
+html[data-skin="terminal"] .page--projects .item-text,
+html[data-skin="terminal"] .page--projects .item-meta {
+  margin-top: 0.75rem;
+}
+
+html[data-skin="terminal"] .item-links .link {
+  display: inline-block;
+  min-height: 1.75rem;
+  padding: 0.125rem 0;
+}
+
+html[data-skin="terminal"] .site .item-links a.link {
+  text-decoration: none;
+}
+
+html[data-skin="terminal"] .item-links .link::before {
+  content: '[';
+  content: '[' / '';
+}
+
+html[data-skin="terminal"] .item-links .link::after {
+  content: ']';
+  content: ']' / '';
+}
+
+/* 9. Readings: 81 items */
+
+html[data-skin="terminal"] .page--readings .item {
+  padding: 0.25rem 0;
+}
+
+html[data-skin="terminal"] .page--readings .item + .item {
+  margin-top: var(--s-line);
+}
+
+html[data-skin="terminal"] .page--readings .item[data-first-of-year] {
+  padding-top: var(--s-line);
+  border-top: 1px dashed var(--s-dim);
+}
+
+html[data-skin="terminal"] .page--readings .item[data-first-of-year]::before,
+html[data-skin="terminal"]
+  .page--readings
+  .item[data-first-of-year]
+  > .item-title {
+  grid-row: 2;
+}
+
+html[data-skin="terminal"] .page--readings .item[data-first-of-year]::after {
+  content: '--- ' attr(data-year) ' ---';
+  content: '--- ' attr(data-year) ' ---' / '';
+  grid-row: 1;
+  grid-column: 1 / -1;
+  margin-bottom: 0.75rem;
+  color: var(--s-dim);
+}
+
+html[data-skin="terminal"] .item-quote {
+  margin: 0.75rem 0;
+  padding-left: 2ch;
+  border-left: 1px solid var(--s-dim);
+}
+
+/* 10. Rich text: the bio and the quotes hold HTML without classes */
+
+html[data-skin="terminal"] .about-bio p,
+html[data-skin="terminal"] .item-quote p {
+  margin: 0 0 var(--s-line);
+}
+
+html[data-skin="terminal"] .about-bio > :last-child,
+html[data-skin="terminal"] .item-quote > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-skin="terminal"] .about-bio :is(h2, h3, h4, h5, h6),
+html[data-skin="terminal"] .item-quote :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 var(--s-line);
+  color: var(--s-bright);
+  font-size: 1em;
+  font-weight: 400;
+}
+
+html[data-skin="terminal"] .about-bio :is(strong, b),
+html[data-skin="terminal"] .item-quote :is(strong, b) {
+  color: var(--s-bright);
+  font-weight: 400;
+}
+
+/* A text screen has no italic: an underline would read as a link. */
+html[data-skin="terminal"] .about-bio :is(em, i),
+html[data-skin="terminal"] .item-quote :is(em, i) {
+  color: var(--s-bright);
+  font-style: normal;
+}
+
+html[data-skin="terminal"] .about-bio :is(ul, ol),
+html[data-skin="terminal"] .item-quote :is(ul, ol) {
+  margin: 0 0 var(--s-line);
+  padding-left: 4ch;
+}
+
+html[data-skin="terminal"] .about-bio ul,
+html[data-skin="terminal"] .item-quote ul {
+  list-style: '- ';
+}
+
+html[data-skin="terminal"] .about-bio :is(code, pre),
+html[data-skin="terminal"] .item-quote :is(code, pre) {
+  border: 1px solid var(--s-dim);
+  font-family: inherit;
+  font-size: 1em;
+}
+
+html[data-skin="terminal"] .about-bio code,
+html[data-skin="terminal"] .item-quote code {
+  padding: 0 0.25ch;
+}
+
+html[data-skin="terminal"] .about-bio pre,
+html[data-skin="terminal"] .item-quote pre {
+  margin: 0 0 var(--s-line);
+  padding: 0.75rem 1ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="terminal"] .about-bio pre code,
+html[data-skin="terminal"] .item-quote pre code {
+  padding: 0;
+  border: 0;
+}
+
+html[data-skin="terminal"] .about-bio blockquote {
+  margin: 0 0 var(--s-line);
+  padding-left: 2ch;
+  border-left: 1px solid var(--s-dim);
+}
+
+html[data-skin="terminal"] .about-bio hr {
+  margin: var(--s-line) 0;
+  border: 0;
+  border-top: 1px dashed var(--s-dim);
+}
+
+html[data-skin="terminal"] .about-bio img {
+  border: 1px solid var(--s-dim);
+}
+
+html[data-skin="terminal"] .about-bio table {
+  max-width: 100%;
+  margin: 0 0 var(--s-line);
+  border: 1px solid var(--s-dim);
+  border-collapse: collapse;
+}
+
+html[data-skin="terminal"] .about-bio :is(th, td) {
+  padding: 0 1ch;
+  border: 1px solid var(--s-dim);
+  font-weight: 400;
+  text-align: left;
+}
+
+/* 11. About */
+
+html[data-skin="terminal"] .about-picture {
+  display: none;
+}
+
+html[data-skin="terminal"] .about-links {
+  margin: 0 0 var(--s-line);
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="terminal"] .about-link .link {
+  display: inline-block;
+  min-height: 1.75rem;
+  padding: 0.125rem 0;
+}
+
+/* An inline block keeps the underline of the link off the generated text. */
+html[data-skin="terminal"] .about-link .link::before {
+  content: '-> ';
+  content: '-> ' / '';
+  display: inline-block;
+  white-space: pre;
+}
+
+html[data-skin="terminal"] .about-link .link::after {
+  content: ' (' attr(data-host) ')';
+  content: ' (' attr(data-host) ')' / '';
+  display: inline-block;
+  color: var(--s-dim);
+  white-space: pre;
+}
+
+html[data-skin="terminal"] .about-link .link:hover::after,
+html[data-skin="terminal"] .about-link .link:focus-visible::after {
+  color: inherit;
+}
+
+/* 12. 404, error page, loading and error states */
+
+html[data-skin="terminal"] .page--not-found .page-title::before,
+html[data-skin="terminal"] .page--error .page-title::before {
+  content: '?? ';
+  content: '?? ' / '';
+}
+
+html[data-skin="terminal"] .page--not-found .page-title::after,
+html[data-skin="terminal"] .page--error .page-title::after {
+  content: none;
+}
+
+html[data-skin="terminal"] .page-action {
+  margin: 0;
+}
+
+html[data-skin="terminal"] .page-action .link {
+  display: inline-block;
+  min-height: 1.75rem;
+  padding: 0.125rem 0;
+}
+
+html[data-skin="terminal"] .page-action .link::before {
+  content: '[0] ';
+  content: '[0] ' / '';
+  display: inline-block;
+  white-space: pre;
+}
+
+html[data-skin="terminal"] .page-status {
+  margin: 0;
+}
+
+html[data-skin="terminal"] .ornament--status {
+  display: inline-block;
+  width: 3ch;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+html[data-skin="terminal"] .ornament--status::before {
+  content: '...';
+  content: '...' / '';
+}
+
+html[data-skin="terminal"] .page-status--error {
+  padding: 0 1ch;
+  background: var(--s-fg);
+  color: var(--s-bg);
+  text-shadow: none;
+}
+
+html[data-skin="terminal"] .page-status--error::before {
+  content: 'ERR: ';
+  content: 'ERR: ' / '';
+}
+
+html[data-skin="terminal"] .page-status--error .ornament--status {
+  display: none;
+}
+
+html[data-skin="terminal"] .page-status-detail {
+  display: block;
+  margin: 0 -1ch;
+  padding: 0 1ch;
+  background: var(--s-bg);
+  color: var(--s-dim);
+}
+
+html[data-skin="terminal"] .site-busy {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 5;
+}
+
+html[data-skin="terminal"] .ornament--busy {
+  display: inline-block;
+  background: var(--s-fg);
+  color: var(--s-bg);
+  text-shadow: none;
+  white-space: pre;
+}
+
+html[data-skin="terminal"] .ornament--busy::before {
+  content: ' BUSY ';
+  content: ' BUSY ' / '';
+}
+
+/* 13. Phone */
+
+@media (max-width: 47.99em) {
+  html[data-skin="terminal"] {
+    --s-gutter: 3ch;
+  }
+
+  html[data-skin="terminal"] .site {
+    padding: 1rem 0.75rem 4rem;
+  }
+
+  html[data-skin="terminal"] .site-nav-item {
+    /* Two rows of two. With large text, one link per row. */
+    flex: 1 0 max(40%, 14ch);
+  }
+
+  html[data-skin="terminal"] .ornament--site-bottom {
+    padding: 0 0.75rem;
+  }
+
+  /* The date gets its own line, so that it does not break in the middle. */
+  html[data-skin="terminal"] .page--readings .item-date {
+    display: block;
+  }
+
+  html[data-skin="terminal"] .page--readings .item-meta .item-date::before {
+    content: none;
+  }
+}
+
+/* 14. Motion: a blink of one flash per second, and the loading dots */
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin="terminal"] .site-title::after,
+  html[data-skin="terminal"] .ornament--busy {
+    animation: terminal-blink 1.06s steps(1, end) infinite;
+  }
+
+  html[data-skin="terminal"] .ornament--status {
+    animation: terminal-dots 1.2s steps(4, end) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="terminal"] .site-title::after,
+  html[data-skin="terminal"] .ornament--busy,
+  html[data-skin="terminal"] .ornament--status {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes terminal-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes terminal-dots {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 4ch;
+  }
+}

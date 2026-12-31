@@ -38,6 +38,7 @@ beforeEach(() => {
   document.head.innerHTML = '';
   root.removeAttribute('data-skin');
   root.removeAttribute('data-mode');
+  root.removeAttribute('data-modes');
   mockSystem('light');
 });
 
@@ -51,6 +52,7 @@ const run = (url = '/', script = boot) => {
   return {
     skin: root.dataset.skin,
     mode: root.dataset.mode,
+    modes: root.dataset.modes,
     href: links[0].getAttribute('href'),
   };
 };
@@ -60,6 +62,7 @@ it('uses the house skin and the system setting by default', () => {
   expect(run()).toEqual({
     skin: 'house',
     mode: 'dark',
+    modes: '2',
     href: expect.stringMatching(/^\/skins\/house\/skin\.css\?v=/),
   });
   expect(window.localStorage.getItem('skin')).toBeNull();
@@ -108,7 +111,7 @@ it('prefers the stored mode over the system setting', () => {
 
 it('forces the mode of a one-mode skin and keeps the stored choice', () => {
   window.localStorage.setItem('themeMode', 'light');
-  expect(run('/?skin=test-dark').mode).toBe('dark');
+  expect(run('/?skin=test-dark')).toMatchObject({ mode: 'dark', modes: '1' });
   expect(window.localStorage.getItem('themeMode')).toBe('light');
 });
 

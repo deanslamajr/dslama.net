@@ -110,8 +110,10 @@ it('goes back to the stored mode after a one-mode skin', () => {
   render(app);
   change('test-dark');
   expect(root.dataset.mode).toBe('dark');
+  expect(root.dataset.modes).toBe('1');
   change('house');
   expect(root.dataset.mode).toBe('light');
+  expect(root.dataset.modes).toBe('2');
 });
 
 it('keeps the shown mode when the new skin has it', () => {

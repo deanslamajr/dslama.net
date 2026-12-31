@@ -1,7 +1,8 @@
 /*
  * The base stylesheet of the skin contract (skins/CONTRACT.md, section 9).
  * It loads on every page, before the skin. It has no look. Every rule sits in
- * :where(), so its specificity is zero and any skin rule wins.
+ * :where(), so its specificity is zero and any skin rule wins. The last rule is
+ * the exception.
  */
 
 :where(.site, .site *),
@@ -59,4 +60,13 @@
 
 :where(.ornament) {
   display: none;
+}
+
+/*
+ * The server renders the mode toggle, because it knows only the default skin.
+ * This hides it in a skin with one mode until the app removes it. A skin sets
+ * display on the toggle, so only !important wins.
+ */
+html[data-modes='1'] .mode-toggle {
+  display: none !important;
 }

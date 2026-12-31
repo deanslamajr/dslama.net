@@ -62,6 +62,7 @@
 
   root.setAttribute('data-skin', skin.id);
   root.setAttribute('data-mode', mode);
+  root.setAttribute('data-modes', String(skin.modes.length));
 
   var link = document.createElement('link');
   link.rel = 'stylesheet';

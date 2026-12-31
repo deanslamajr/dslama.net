@@ -9,9 +9,18 @@ import {
   Provider as EditModeProvider,
   useState as useEditModeState,
 } from '../../contexts/EditModeState';
+import { SkinProvider } from '../../contexts/Skin';
 import { ThemeModeProvider } from '../../contexts/ThemeMode';
 import { FetchViewerDocument } from '../../graphql/generated/ops';
 import { Navbar } from '.';
+
+jest.mock('../../generated/skins.json', () => ({
+  defaultSkin: 'house',
+  skins: [
+    { id: 'house', modes: ['light', 'dark'] },
+    { id: 'test-dark', modes: ['dark'] },
+  ],
+}));
 
 const Probe: React.FC = () => {
   const [{ showModal }] = useEditModeState();
@@ -29,12 +38,14 @@ const renderNavbar = (viewer: { id: string; username: string } | null) =>
           },
         },
       ]}>
-      <ThemeModeProvider>
-        <EditModeProvider>
-          <Navbar pageName="posts" />
-          <Probe />
-        </EditModeProvider>
-      </ThemeModeProvider>
+      <SkinProvider>
+        <ThemeModeProvider>
+          <EditModeProvider>
+            <Navbar pageName="posts" />
+            <Probe />
+          </EditModeProvider>
+        </ThemeModeProvider>
+      </SkinProvider>
     </MockedProvider>
   );
 
@@ -51,7 +62,11 @@ const press = (element: HTMLElement, key: 'Enter' | ' ') => {
 const answerViewer = () =>
   act(() => new Promise(resolve => setTimeout(resolve, 0)));
 
-beforeEach(() => window.localStorage.clear());
+beforeEach(() => {
+  window.localStorage.clear();
+  document.documentElement.dataset.skin = 'house';
+  document.documentElement.dataset.mode = 'light';
+});
 
 it('shows logout to a logged-in account without ?edit', async () => {
   renderNavbar({ id: '1', username: 'owner' });
@@ -105,5 +120,15 @@ it('shows the mode that the toggle switches to', async () => {
 
   expect(toggle.dataset.target).toBe('light');
   expect(toggle.getAttribute('aria-label')).toBe('switch to light mode');
+  expect(document.documentElement.dataset.mode).toBe('dark');
+});
+
+it('shows no mode toggle for a skin with one mode', async () => {
+  document.documentElement.dataset.skin = 'test-dark';
+  document.documentElement.dataset.mode = 'dark';
+  const { container } = renderNavbar(null);
+  await answerViewer();
+
+  expect(container.querySelector('.mode-toggle')).toBeNull();
   expect(document.documentElement.dataset.mode).toBe('dark');
 });

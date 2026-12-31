@@ -4,19 +4,22 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 
+import { SkinProvider } from '../contexts/Skin';
 import { ThemeModeProvider } from '../contexts/ThemeMode';
 import { EditorPortal } from './EditorRoot';
 
 const App: React.FC<{ isOpen: boolean }> = ({ isOpen }) => (
-  <ThemeModeProvider>
-    <div className="site">
-      {isOpen && (
-        <EditorPortal>
-          <p>editor</p>
-        </EditorPortal>
-      )}
-    </div>
-  </ThemeModeProvider>
+  <SkinProvider>
+    <ThemeModeProvider>
+      <div className="site">
+        {isOpen && (
+          <EditorPortal>
+            <p>editor</p>
+          </EditorPortal>
+        )}
+      </div>
+    </ThemeModeProvider>
+  </SkinProvider>
 );
 
 it('renders outside the site and makes the site inert while it is open', () => {

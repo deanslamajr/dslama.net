@@ -52,7 +52,7 @@ To update the references after an intended change, run `npm run test:skins -- --
 
 ## Night mode
 
-The site follows the system light or dark setting. The mode button in the navbar switches the mode and stores the choice in the browser. The server always renders light, so a visitor in dark mode sees the light page for a moment before it switches.
+The site follows the system light or dark setting. The mode button in the navbar switches the mode and stores the choice in the browser. A small script sets the mode before the first paint, so a visitor in dark mode does not see the light page first. If a skin has only one mode, the page shows that mode and no button.
 
 ## Skins
 
@@ -64,7 +64,7 @@ To add a skin:
 2. Run `npm run skins:build`. It checks each `skin.json` and stops with a message if a file is wrong.
 3. Run `npm run dev` and open `/?skin=<id>`.
 
-`npm run skins:build` copies the skins to `public/skins/`. It also writes `public/skin-boot.js` and `src/generated/skins.json`. Git ignores all three. The `dev`, `dev:debug`, `build`, `typecheck` and `test` scripts run it first. If you change a skin while the dev server runs, run `npm run skins:build` again and reload the page.
+`npm run skins:build` copies the skins to `public/skins/`. It also writes `public/skin-boot.js` and `src/generated/skins.json`. Git ignores all three. The `dev`, `dev:debug`, `build`, `typecheck`, `test` and `test:skins` scripts run it first. If you change a skin while the dev server runs, run `npm run skins:build` again and reload the page. If you add a skin or change a `skin.json`, run `npm run build` before `npm run test:skins`, because the app holds the skin list.
 
 `skin-boot.js` runs before the first paint. It takes the skin from `?skin=`, then from the stored choice, and then uses the `house` skin. Without JavaScript, the page shows the `house` skin.
 

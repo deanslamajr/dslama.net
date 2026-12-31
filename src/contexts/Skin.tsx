@@ -10,7 +10,13 @@ import React, {
 } from 'react';
 
 import manifest from '../generated/skins.json';
-import type { ThemeMode } from './ThemeMode';
+import {
+  readShownMode,
+  readStoredMode,
+  showMode,
+  systemMode,
+  ThemeMode,
+} from './modePreference';
 
 export type Skin = {
   id: string;
@@ -30,23 +36,10 @@ const findSkin = (id: string | null | undefined): Skin | undefined =>
 
 const defaultSkin = findSkin(manifest.defaultSkin) as Skin;
 
-// scripts/skin-boot.template.js uses the same keys and the same mode rule.
+// scripts/skin-boot.template.js uses the same key and the same mode rule.
 const SKIN_KEY = 'skin';
-const MODE_KEY = 'themeMode';
 const LINK_SELECTOR = 'link[data-skin-css]';
-
-const isMode = (value: unknown): value is ThemeMode =>
-  value === 'light' || value === 'dark';
-
-// Storage can be missing or throw, for example in a private window.
-const readStoredMode = (): ThemeMode | null => {
-  try {
-    const value = window.localStorage.getItem(MODE_KEY);
-    return isMode(value) ? value : null;
-  } catch (error) {
-    return null;
-  }
-};
+const URL_PARAMETER = /([?&]skin=)[^&#]*/;
 
 const storeSkin = (id: string) => {
   try {
@@ -56,13 +49,26 @@ const storeSkin = (id: string) => {
   }
 };
 
-const systemMode = (): ThemeMode | null => {
-  if (!window.matchMedia) return null;
-  if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
-  if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-    return 'light';
-  }
-  return null;
+// The boot script prefers ?skin= over the stored skin. If the URL names a skin,
+// name the new one there, so that a reload keeps it. Next keeps the URL in the
+// history state too, and it goes back to that one.
+const updateUrl = (id: string) => {
+  const { hash, pathname, search } = window.location;
+  if (!URL_PARAMETER.test(search)) return;
+  const rename = (url: string) => url.replace(URL_PARAMETER, `$1${id}`);
+  const { state } = window.history;
+  window.history.replaceState(
+    typeof state?.as === 'string' && typeof state.url === 'string'
+      ? { ...state, as: rename(state.as), url: rename(state.url) }
+      : state,
+    '',
+    `${pathname}${rename(search)}${hash}`
+  );
+};
+
+const rememberSkin = (id: string) => {
+  storeSkin(id);
+  updateUrl(id);
 };
 
 // The mode that a skin shows when the visitor prefers `preferred`.
@@ -76,19 +82,13 @@ export const hasModeToggle = (skin: Pick<Skin, 'modes'>): boolean =>
   skin.modes.length > 1;
 
 const applySkin = (next: Skin) => {
-  const root = document.documentElement;
-  const previous = findSkin(root.dataset.skin);
-  // A skin with one mode forces data-mode, so only a skin with both shows
+  const { dataset } = document.documentElement;
+  const previous = findSkin(dataset.skin);
+  // A skin with one mode forces the shown mode, so only a skin with both shows
   // what the visitor prefers.
-  const shown =
-    previous && hasModeToggle(previous) && isMode(root.dataset.mode)
-      ? root.dataset.mode
-      : null;
-  root.dataset.mode = limitMode(
-    next,
-    readStoredMode() || shown || systemMode()
-  );
-  root.dataset.skin = next.id;
+  const shown = previous && hasModeToggle(previous) ? readShownMode() : null;
+  showMode(limitMode(next, readStoredMode() || shown || systemMode()));
+  dataset.skin = next.id;
 };
 
 type SkinValue = {
@@ -132,7 +132,7 @@ export const SkinProvider = ({
     pendingLink.current = null;
 
     if (document.documentElement.dataset.skin === next.id) {
-      storeSkin(next.id);
+      rememberSkin(next.id);
       return;
     }
 
@@ -149,7 +149,7 @@ export const SkinProvider = ({
         if (other !== link) other.remove();
       });
       applySkin(next);
-      storeSkin(next.id);
+      rememberSkin(next.id);
       setActiveSkin(next);
     };
     link.onerror = () => {

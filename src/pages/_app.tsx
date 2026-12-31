@@ -13,8 +13,6 @@ import { EditorRoot } from '../components/EditorRoot';
 import { SiteShell } from '../components/site/SiteShell';
 import { SitePage } from '../components/site/types';
 
-import '../../skins/base.css';
-
 const ReducedMotion = createGlobalStyle`
   @media (prefers-reduced-motion: reduce) {
     *,

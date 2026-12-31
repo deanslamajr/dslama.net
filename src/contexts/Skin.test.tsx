@@ -69,6 +69,7 @@ const change = (skin: string) => {
 
 beforeEach(() => {
   window.localStorage.clear();
+  window.history.replaceState(null, '', '/');
   boot('house', 'light');
 });
 
@@ -142,6 +143,25 @@ it('uses only the latest of two quick choices', () => {
     '/skins/base.css',
     '/skins/test-light/skin.css?v=1',
   ]);
+});
+
+it('names the new skin in a URL that names a skin', () => {
+  const url = '/posts?a=1%202&skin=house&b=2';
+  window.history.replaceState({ as: url, url, key: 'k' }, '', `${url}#main`);
+  render(app);
+  change('test-dark');
+
+  const changed = '/posts?a=1%202&skin=test-dark&b=2';
+  const { pathname, search, hash } = window.location;
+  expect(`${pathname}${search}${hash}`).toBe(`${changed}#main`);
+  expect(window.history.state).toEqual({ as: changed, url: changed, key: 'k' });
+});
+
+it('does not add a skin to a URL without one', () => {
+  window.history.replaceState(null, '', '/posts?a=1');
+  render(app);
+  change('test-dark');
+  expect(window.location.search).toBe('?a=1');
 });
 
 it('ignores an unknown id', () => {

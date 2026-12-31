@@ -7,31 +7,16 @@ import React, {
   useState,
 } from 'react';
 
-export type ThemeMode = 'light' | 'dark';
-
-const STORAGE_KEY = 'themeMode';
-const DARK_QUERY = '(prefers-color-scheme: dark)';
-
-// Storage can be missing or throw, for example in a private window.
-const readOverride = (): ThemeMode | null => {
-  try {
-    const value = window.localStorage.getItem(STORAGE_KEY);
-    return value === 'light' || value === 'dark' ? value : null;
-  } catch (error) {
-    return null;
-  }
-};
-
-const writeOverride = (mode: ThemeMode) => {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, mode);
-  } catch (error) {
-    // The choice then lasts only until the page reloads.
-  }
-};
-
-const systemMode = (): ThemeMode =>
-  window.matchMedia && window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
+import {
+  DARK_QUERY,
+  readShownMode,
+  readStoredMode,
+  showMode,
+  storeMode,
+  systemMode,
+  ThemeMode,
+} from './modePreference';
+import { limitMode, useSkin } from './Skin';
 
 type ThemeModeValue = { mode: ThemeMode; toggle: () => void };
 
@@ -47,28 +32,34 @@ export const useThemeMode = (): ThemeModeValue => {
 
 type Props = { children: ReactNode };
 
-// The server always renders light, because it cannot know the visitor's
-// choice. The browser switches in an effect, so hydration matches.
+// <html data-mode> holds the mode. The boot script sets it on load and
+// setSkin when the skin changes. This provider follows it, and it writes it only
+// for the toggle and for a change of the system setting. The server always
+// renders light, and the browser reads the mode in an effect, so hydration
+// matches.
 export const ThemeModeProvider = ({ children }: Props): React.JSX.Element => {
+  const { skin } = useSkin();
   const [mode, setMode] = useState<ThemeMode>('light');
 
   // Skins read the mode from <html data-mode>, the editor from the state.
-  const applyMode = useCallback((next: ThemeMode) => {
-    document.documentElement.dataset.mode = next;
-    setMode(next);
-  }, []);
+  const applyMode = useCallback(
+    (preferred: ThemeMode | null) => {
+      const next = limitMode(skin, preferred);
+      showMode(next);
+      setMode(next);
+    },
+    [skin]
+  );
 
   useEffect(() => {
-    // The house skin is the only skin until the skin loader sets this.
-    const { dataset } = document.documentElement;
-    if (!dataset.skin) dataset.skin = 'house';
+    setMode(readShownMode() || 'light');
+  }, [skin]);
 
-    applyMode(readOverride() || systemMode());
-
+  useEffect(() => {
     if (!window.matchMedia) return;
     const query = window.matchMedia(DARK_QUERY);
     const onChange = () => {
-      if (!readOverride()) applyMode(systemMode());
+      if (!readStoredMode()) applyMode(systemMode());
     };
     // Safari before 14 has only addListener.
     query.addListener(onChange);
@@ -77,7 +68,7 @@ export const ThemeModeProvider = ({ children }: Props): React.JSX.Element => {
 
   const toggle = useCallback(() => {
     const next = mode === 'dark' ? 'light' : 'dark';
-    writeOverride(next);
+    storeMode(next);
     applyMode(next);
   }, [applyMode, mode]);
 

@@ -68,6 +68,12 @@ const copyStandaloneBuild = () => {
   if (!fs.existsSync(standalone)) {
     throw new Error('No standalone build. Run `npm run build` first.');
   }
+  // next build does not trace packages through a node_modules link.
+  if (!fs.existsSync(path.join(standalone, 'node_modules/next'))) {
+    throw new Error(
+      'The standalone build holds no packages. If node_modules is a link, run `npm ci`, then `npm run build`.'
+    );
+  }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'test-skins-'));
   for (const [from, to] of [
     ['.next/standalone', '.'],

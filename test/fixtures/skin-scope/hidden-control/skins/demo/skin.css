@@ -1,0 +1,8 @@
+html[data-skin="demo"] .site-title { display: none; }
+html[data-skin="demo"] .site-nav { visibility: hidden; }
+html[data-skin="demo"] .site-head .site-nav-link { opacity: 0; }
+html[data-skin="demo"] .skip-link:focus { display: none; }
+html[data-skin="demo"] .mode-toggle { visibility: hidden; }
+html[data-skin="demo"] .site-logout { display: none !important; }
+html[data-skin="demo"] .page-title { display: none; }
+html[data-skin="demo"] .item-meta { display: none; }

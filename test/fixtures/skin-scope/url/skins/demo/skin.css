@@ -1,0 +1,6 @@
+html[data-skin="demo"] .item { background: url(https://example.org/a.png); }
+html[data-skin="demo"] .item { background: url('http://example.org/a.png'); }
+html[data-skin="demo"] .item { background: url(//example.org/a.png); }
+html[data-skin="demo"] .item { background: url(../other/assets/a.png); }
+html[data-skin="demo"] .item { background: url(/a.png); }
+html[data-skin="demo"] .item { background: image-set('https://example.org/a.png' 1x); }

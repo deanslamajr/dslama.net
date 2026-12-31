@@ -1,0 +1,5 @@
+@media (min-width: 40em) {
+  @container (min-width: 1px) {
+    html[data-skin="other"] .item { color: red; }
+  }
+}

@@ -123,6 +123,7 @@ html[data-skin="gloss"] .site-title::after {
 
 html[data-skin="gloss"] .site-logout {
   align-self: center;
+  margin: 0 min(3.5rem, 18vw) 0 0;
   min-height: 1.75rem;
   padding: 0.125rem 0.75rem;
   border: 1px solid #8a5600;
@@ -704,6 +705,7 @@ html[data-skin="gloss"] .site .skin-picker-link[aria-current="true"] {
 
   html[data-skin="gloss"] .site-logout {
     align-self: baseline;
+    margin-right: 0;
   }
 
   html[data-skin="gloss"] .site-nav {

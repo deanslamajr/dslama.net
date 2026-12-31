@@ -1,5 +1,6 @@
 import {
   formatDate,
+  isoDate,
   transformDateInputValueToGqlDate,
   transformGqlDateForDateInput,
 } from './dates';
@@ -15,6 +16,20 @@ describe('formatDate', () => {
     expect(formatDate(null)).toBe('');
     expect(formatDate(undefined)).toBe('');
     expect(formatDate(NaN)).toBe('');
+  });
+});
+
+describe('isoDate', () => {
+  it('holds the same UTC calendar date as the visible text', () => {
+    expect(isoDate(Date.UTC(2021, 2, 4, 0, 0))).toBe('2021-03-04');
+    expect(isoDate(Date.UTC(2021, 2, 4, 23, 59))).toBe('2021-03-04');
+    expect(formatDate(Date.UTC(2021, 2, 4, 23, 59))).toBe('4 March 2021');
+  });
+
+  it('returns an empty string for a missing or invalid date', () => {
+    expect(isoDate(null)).toBe('');
+    expect(isoDate(undefined)).toBe('');
+    expect(isoDate(NaN)).toBe('');
   });
 });
 

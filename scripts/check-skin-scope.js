@@ -1,0 +1,442 @@
+#!/usr/bin/env node
+// Fails if a skins/<id>/skin.css breaks the rules of skins/CONTRACT.md
+// (sections 5.4 and 10) that static analysis can see.
+// Usage: node scripts/check-skin-scope.js [root folder that holds skins/]
+/* eslint-disable @typescript-eslint/no-var-requires */
+const fs = require('fs');
+const path = require('path');
+const postcss = require('postcss');
+
+const ALLOWED_AT_RULES = [
+  'media',
+  'supports',
+  'container',
+  'font-face',
+  'keyframes',
+  '-webkit-keyframes',
+  'layer',
+  'property',
+];
+
+// Never hidden from view in any way (contract 5.4, first two rows).
+const CONTROLS = [
+  'site-title',
+  'site-logout',
+  'mode-toggle',
+  'site-nav',
+  'site-nav-link',
+  'skin-picker',
+  'skin-picker-link',
+];
+// No display:none and no visibility:hidden (contract 5.4 and 11).
+const KEPT = [
+  'skip-link',
+  'page-title',
+  'mode-toggle-label',
+  'page-status-text',
+  'item-title',
+  'item-link',
+  'item-text',
+  'item-lede',
+  'item-author',
+  'item-publication',
+  'page-summary',
+  'about-links',
+  'about-bio',
+  'link',
+  'page-status',
+  'page-action',
+  // Containers: hiding one hides the elements above that are in it.
+  'site',
+  'site-head',
+  'site-foot',
+  'site-nav-list',
+  'site-nav-item',
+  'skin-picker-list',
+  'skin-picker-item',
+  'page',
+  'page-head',
+  'about-link',
+  'items',
+  'item',
+  'item-links',
+];
+// Hideable on the projects page only.
+const KEPT_OUTSIDE_PROJECTS = ['item-meta', 'item-date'];
+// Element selectors that reach a protected element without a class.
+const KEPT_TYPES = [
+  'a',
+  'button',
+  'nav',
+  'header',
+  'footer',
+  'main',
+  'h1',
+  'h2',
+];
+const PAGE_PROPERTIES =
+  /^(background(-[a-z-]+)?|color-scheme|scrollbar-color|scrollbar-width|overflow(-x|-y)?|min-height|--s-.*)$/;
+const PSEUDO_ELEMENT = /::|:(before|after|first-line|first-letter)(?![a-z-])/i;
+
+// Replaces every attribute selector with [n], so that the text of a string
+// never counts as a class, an id or a combinator.
+const maskAttributes = selector => {
+  const attributes = [];
+  const bare = selector.replace(
+    /\[(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^\]"'])*\]/g,
+    attribute => `[${attributes.push(attribute) - 1}]`
+  );
+  return { bare, attributes };
+};
+
+// Splits a masked selector into compounds and the combinator before each.
+const splitCompounds = bare => {
+  const compounds = [];
+  let text = '';
+  let combinator = '';
+  let depth = 0;
+  for (const char of bare.trim()) {
+    if (char === '(') depth += 1;
+    if (char === ')') depth -= 1;
+    if (depth === 0 && /[\s>+~]/.test(char)) {
+      if (text) compounds.push({ text, combinator });
+      if (text) combinator = ' ';
+      text = '';
+      if (!/\s/.test(char)) combinator = char;
+    } else {
+      text += char;
+    }
+  }
+  if (text) compounds.push({ text, combinator });
+  return compounds;
+};
+
+// Removes :name(...) with its arguments, for each of the names.
+const dropPseudo = (compound, names) => {
+  let result = '';
+  let depth = 0;
+  for (let index = 0; index < compound.length; index += 1) {
+    const match =
+      depth === 0 &&
+      compound.slice(index).match(new RegExp(`^:(${names})\\(`, 'i'));
+    if (match) {
+      depth = 1;
+      index += match[0].length - 1;
+    } else if (depth > 0) {
+      if (compound[index] === '(') depth += 1;
+      if (compound[index] === ')') depth -= 1;
+    } else {
+      result += compound[index];
+    }
+  }
+  return result;
+};
+
+const classesOf = text =>
+  Array.from(text.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g), match => match[1]);
+
+// Whether a compound can only match .site or something inside it.
+const isAnchored = compound => {
+  const own = dropPseudo(compound, 'not|has');
+  const outside = dropPseudo(own, '[a-z-]+');
+  if (classesOf(outside).length || /#main(?![\w-])/.test(outside)) return true;
+  const list = own.match(/^:(is|where)\((.*)\)/i);
+  return Boolean(list) && postcss.list.comma(list[2]).every(isAnchored);
+};
+
+const prefixOf = id => `html[data-skin="${id}"]`;
+
+// The problems of one selector of a rule.
+const checkSelector = (selector, id) => {
+  const problems = [];
+  const prefix = prefixOf(id);
+  const rest = selector.slice(prefix.length);
+  if (!selector.startsWith(prefix) || !/^($|[\s>+~[:.#])/.test(rest)) {
+    problems.push(`does not start with ${prefix}`);
+  }
+
+  const { bare, attributes } = maskAttributes(selector);
+  const classes = classesOf(bare);
+  if (
+    classes.some(name => /^sc-|-sc-|Styled|^grommet/i.test(name)) ||
+    attributes.some(attribute => /^\[\s*class/i.test(attribute))
+  ) {
+    problems.push('names a Grommet or styled-components class');
+  }
+  if (/#__next(?![\w-])/.test(bare)) {
+    problems.push("selects Next's root element #__next");
+  } else if (
+    Array.from(bare.matchAll(/#([_a-zA-Z-][\w-]*)/g)).some(m => m[1] !== 'main')
+  ) {
+    problems.push('uses an id other than #main');
+  }
+  if (attributes.some(a => /^\[\s*id\b/i.test(a))) {
+    problems.push('selects by the id attribute');
+  }
+  if (
+    attributes.some(a =>
+      /role\s*[~|^$*]?=\s*["']?(alert)?dialog|^\[\s*(aria-modal|data-g-)/i.test(
+        a
+      )
+    )
+  ) {
+    problems.push('selects a modal or portal container');
+  }
+  if (bare.includes('*')) problems.push('uses the universal selector *');
+  if (/(^|[\s>+~(,|])div(?![\w-])/i.test(bare)) {
+    problems.push('uses the div element selector');
+  }
+
+  const compounds = splitCompounds(bare);
+  compounds.forEach((compound, index) => {
+    const before = compounds[index - 1];
+    if (!before) return;
+    const isBody = /^body(?![\w-])/i.test(before.text);
+    if (isBody && compound.combinator === '>') {
+      problems.push('uses a child combinator between body and .site');
+    }
+    if (
+      /[+~]/.test(compound.combinator) &&
+      (index === 1 || isBody || classesOf(before.text).includes('site'))
+    ) {
+      problems.push('reaches a sibling of the site root');
+    }
+  });
+  const inner = compounds.slice(1);
+  if (inner.length && /^body(?![\w-])/i.test(inner[0].text)) inner.shift();
+  if (inner.length && !isAnchored(inner[0].text)) {
+    problems.push('does not name .site or an element inside it');
+  }
+  return problems;
+};
+
+// What a selector styles: the page (html or body), or an element.
+const subjectOf = selector => {
+  const { bare, attributes } = maskAttributes(selector);
+  const compounds = splitCompounds(bare);
+  const last = compounds[compounds.length - 1];
+  if (!last || PSEUDO_ELEMENT.test(last.text)) return null;
+  const text = dropPseudo(last.text, 'not|has');
+  const classes = classesOf(text);
+  const type = (text.match(/^[a-z][a-z0-9-]*/i) || [''])[0].toLowerCase();
+  const own = Array.from(
+    text.matchAll(/\[(\d+)\]/g),
+    match => attributes[match[1]]
+  );
+  return {
+    isPage:
+      /^html(?![\w-])/i.test(compounds[0].text) &&
+      (compounds.length === 1 || (compounds.length === 2 && type === 'body')),
+    classes,
+    type,
+    navLink: own.some(a => /data-kind\s*=\s*["']?(nav|skin)/.test(a)),
+    onProjects:
+      classesOf(bare).includes('page--projects') ||
+      attributes.some(a => /data-page\s*=\s*["']?projects/.test(a)),
+  };
+};
+
+const checkHiding = (subject, property, value) => {
+  const hides =
+    (property === 'display' && value === 'none') ||
+    (property === 'visibility' && /^(hidden|collapse)$/.test(value)) ||
+    (property === 'content-visibility' && value === 'hidden');
+  const loses =
+    (property === 'opacity' && /^0*\.?0+%?$/.test(value)) ||
+    (property === 'pointer-events' && value === 'none');
+  if (!hides && !loses) return null;
+
+  const { classes, type, navLink, onProjects } = subject;
+  const control = classes.find(name => CONTROLS.includes(name));
+  const kept = classes.find(
+    name =>
+      KEPT.includes(name) ||
+      (!onProjects && KEPT_OUTSIDE_PROJECTS.includes(name))
+  );
+  const bareType = !classes.length && KEPT_TYPES.includes(type) && type;
+  let target = null;
+  if (control) target = `.${control}`;
+  else if (navLink) target = 'a navigation link';
+  else if (hides && kept) target = `.${kept}`;
+  else if (hides && bareType) target = `the ${bareType} elements`;
+  else if (loses && classes.includes('skip-link')) target = '.skip-link';
+  return target && `${property}: ${value} hides ${target}`;
+};
+
+const unquote = text => text.trim().replace(/^(["'])(.*)\1$/, '$2');
+
+// url() targets, and the plain strings of image-set().
+const urlsIn = value => {
+  const urls = Array.from(
+    value.matchAll(/url\(\s*("[^"]*"|'[^']*'|[^)]*)\s*\)/gi),
+    match => unquote(match[1])
+  );
+  if (/image-set\(/i.test(value)) {
+    const stripped = value.replace(/(url|type)\([^)]*\)/gi, '');
+    // Array.from: Jest compiles to ES5, where for-of skips an iterator.
+    const strings = Array.from(stripped.matchAll(/"([^"]*)"|'([^']*)'/g));
+    urls.push(...strings.map(match => match[1] ?? match[2]));
+  }
+  return urls;
+};
+
+const isAllowedUrl = (url, skinDir) => {
+  if (/^data:/i.test(url)) return true;
+  if (/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(url) || url.includes('\\')) {
+    return false;
+  }
+  let file = url.split(/[?#]/)[0];
+  try {
+    file = decodeURIComponent(file);
+  } catch (error) {
+    return false;
+  }
+  const assets = path.join(skinDir, 'assets') + path.sep;
+  return path.resolve(skinDir, file).startsWith(assets);
+};
+
+const ancestorsOf = node => {
+  const ancestors = [];
+  for (let up = node.parent; up && up.type !== 'root'; up = up.parent) {
+    ancestors.push(up);
+  }
+  return ancestors;
+};
+const isKeyframes = node =>
+  node.type === 'atrule' && /keyframes$/i.test(node.name);
+
+// Problems of one stylesheet, as { line, message }.
+const checkStylesheet = (css, id, skinDir) => {
+  const problems = [];
+  const report = (node, message) =>
+    problems.push({ line: node.source.start.line, message });
+  let root;
+  try {
+    root = postcss.parse(css);
+  } catch (error) {
+    return [{ line: error.line || 1, message: `CSS error: ${error.reason}` }];
+  }
+
+  root.walkAtRules(rule => {
+    const name = rule.name.toLowerCase();
+    if (!ALLOWED_AT_RULES.includes(name)) {
+      report(rule, `@${name} is not allowed`);
+      return;
+    }
+    if (isKeyframes(rule) && !unquote(rule.params).startsWith(`${id}-`)) {
+      report(rule, `@keyframes name must start with ${id}-`);
+    }
+    if (name === 'font-face') {
+      const family = (rule.nodes || []).find(
+        node => node.prop && node.prop.toLowerCase() === 'font-family'
+      );
+      if (!family || !unquote(family.value).startsWith(`${id}-`)) {
+        report(family || rule, `@font-face family must start with ${id}-`);
+      }
+    }
+    if (
+      name === 'layer' &&
+      postcss.list
+        .comma(rule.params)
+        .some(layer => layer && !layer.startsWith(`${id}-`))
+    ) {
+      report(rule, `@layer name must start with ${id}-`);
+    }
+    if (name === 'property' && !rule.params.startsWith('--s-')) {
+      report(rule, '@property name must start with --s-');
+    }
+  });
+
+  root.walkRules(rule => {
+    const ancestors = ancestorsOf(rule);
+    if (ancestors.some(isKeyframes)) return;
+    if (ancestors.some(node => node.type === 'rule')) {
+      report(rule, `"${rule.selector}": nested rules are not allowed`);
+      return;
+    }
+    rule.selectors.forEach(selector => {
+      checkSelector(selector, id).forEach(problem =>
+        report(rule, `"${selector.replace(/\s+/g, ' ')}" ${problem}`)
+      );
+    });
+  });
+
+  root.walkDecls(decl => {
+    urlsIn(decl.value)
+      .filter(url => !isAllowedUrl(url, skinDir))
+      .forEach(url =>
+        report(decl, `url(${url}) is outside the skin's assets/ folder`)
+      );
+    const ancestors = ancestorsOf(decl);
+    if (ancestors.some(isKeyframes)) return;
+    if (
+      decl.important &&
+      !ancestors.some(
+        node =>
+          node.name === 'media' &&
+          node.params.includes('prefers-reduced-motion')
+      )
+    ) {
+      report(decl, '!important is only allowed for prefers-reduced-motion');
+    }
+    const rule = ancestors.find(node => node.type === 'rule');
+    if (!rule) return;
+    const property = decl.prop.startsWith('--')
+      ? decl.prop
+      : decl.prop.toLowerCase();
+    const value = decl.value.trim().toLowerCase();
+    rule.selectors.forEach(selector => {
+      const subject = subjectOf(selector);
+      if (!subject) return;
+      if (subject.isPage) {
+        if (!PAGE_PROPERTIES.test(property)) {
+          report(decl, `${property} is not allowed on html or body`);
+        }
+        return;
+      }
+      const hidden = checkHiding(subject, property, value);
+      if (hidden) report(decl, hidden);
+    });
+  });
+
+  return problems.sort((a, b) => a.line - b.line);
+};
+
+// Checks every skins/<id>/skin.css under the root folder.
+const checkSkins = rootDir => {
+  const skinsDir = path.join(rootDir, 'skins');
+  const ids = fs.existsSync(skinsDir)
+    ? fs
+        .readdirSync(skinsDir, { withFileTypes: true })
+        .filter(entry => entry.isDirectory())
+        .map(entry => entry.name)
+        .sort()
+    : [];
+  const files = [];
+  const problems = [];
+  ids.forEach(id => {
+    const skinDir = path.join(skinsDir, id);
+    const file = path.join(skinDir, 'skin.css');
+    if (!fs.existsSync(file)) return;
+    files.push(file);
+    checkStylesheet(fs.readFileSync(file, 'utf8'), id, skinDir).forEach(
+      ({ line, message }) =>
+        problems.push(`${path.relative(rootDir, file)}:${line}: ${message}`)
+    );
+  });
+  return { count: files.length, problems };
+};
+
+const main = () => {
+  const rootDir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+  const { count, problems } = checkSkins(rootDir);
+  if (problems.length) {
+    problems.forEach(problem => console.error(problem));
+    process.exit(1);
+  }
+  console.log(`${count} skin stylesheets, all in scope`);
+};
+
+if (require.main === module) main();
+
+module.exports = { checkSkins };

@@ -1,0 +1,62 @@
+/*
+ * The base stylesheet of the skin contract (skins/CONTRACT.md, section 9).
+ * It loads on every page, before the skin. It has no look. Every rule sits in
+ * :where(), so its specificity is zero and any skin rule wins.
+ */
+
+:where(.site, .site *),
+:where(.site)::before,
+:where(.site)::after,
+:where(.site *)::before,
+:where(.site *)::after {
+  box-sizing: border-box;
+}
+
+:where(body) {
+  margin: 0;
+}
+
+:where(.site button) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+:where(.site img) {
+  max-width: 100%;
+  height: auto;
+}
+
+:where(.site [hidden]) {
+  display: none;
+}
+
+:where(.visually-hidden, .skip-link) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:where(.skip-link:focus) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: auto;
+  height: auto;
+  padding: 0.75rem 1rem;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+
+:where(.ornament) {
+  display: none;
+}

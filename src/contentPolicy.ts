@@ -17,3 +17,14 @@ export const isAllowedUrl = (value: string, protocols: string[]): boolean => {
     return false;
   }
 };
+
+// Relative paths and URLs with an allowed protocol pass. Anything else counts
+// as no URL.
+export const safeUrl = (
+  value: string | null | undefined,
+  protocols: string[] = HTTP_PROTOCOLS
+): string | undefined => {
+  if (!value) return undefined;
+  const isRelative = value.startsWith('/') && !value.startsWith('//');
+  return isRelative || isAllowedUrl(value, protocols) ? value : undefined;
+};

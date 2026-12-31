@@ -6,7 +6,6 @@ import React, {
   useEffect,
   useState,
 } from 'react';
-import { Grommet, ThemeType } from 'grommet';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -46,42 +45,45 @@ export const useThemeMode = (): ThemeModeValue => {
   return value;
 };
 
-type Props = { children: ReactNode; theme: ThemeType };
+type Props = { children: ReactNode };
 
 // The server always renders light, because it cannot know the visitor's
 // choice. The browser switches in an effect, so hydration matches.
-export const ThemeModeProvider = ({
-  children,
-  theme,
-}: Props): React.JSX.Element => {
+export const ThemeModeProvider = ({ children }: Props): React.JSX.Element => {
   const [mode, setMode] = useState<ThemeMode>('light');
 
+  // Skins read the mode from <html data-mode>, the editor from the state.
+  const applyMode = useCallback((next: ThemeMode) => {
+    document.documentElement.dataset.mode = next;
+    setMode(next);
+  }, []);
+
   useEffect(() => {
-    setMode(readOverride() || systemMode());
+    // The house skin is the only skin until the skin loader sets this.
+    const { dataset } = document.documentElement;
+    if (!dataset.skin) dataset.skin = 'house';
+
+    applyMode(readOverride() || systemMode());
 
     if (!window.matchMedia) return;
     const query = window.matchMedia(DARK_QUERY);
     const onChange = () => {
-      if (!readOverride()) setMode(systemMode());
+      if (!readOverride()) applyMode(systemMode());
     };
     // Safari before 14 has only addListener.
     query.addListener(onChange);
     return () => query.removeListener(onChange);
-  }, []);
+  }, [applyMode]);
 
   const toggle = useCallback(() => {
-    setMode(current => {
-      const next = current === 'dark' ? 'light' : 'dark';
-      writeOverride(next);
-      return next;
-    });
-  }, []);
+    const next = mode === 'dark' ? 'light' : 'dark';
+    writeOverride(next);
+    applyMode(next);
+  }, [applyMode, mode]);
 
   return (
     <ThemeModeContext.Provider value={{ mode, toggle }}>
-      <Grommet full theme={theme} themeMode={mode}>
-        {children}
-      </Grommet>
+      {children}
     </ThemeModeContext.Provider>
   );
 };

@@ -17,6 +17,8 @@ src/generated
 .git
 .github
 docs
+test/skins/results
+test/skins/screenshots
 
 # secrets
 .env

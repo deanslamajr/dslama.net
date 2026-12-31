@@ -27,6 +27,11 @@ export const formatDate = (epochDate?: number | null): string => {
   } ${date.getUTCFullYear()}`;
 };
 
+// The same calendar date as YYYY-MM-DD, for the datetime attribute.
+export const isoDate = (epochDate?: number | null): string =>
+  formatDate(epochDate) &&
+  new Date(epochDate as number).toISOString().slice(0, 10);
+
 // DateInput shows local dates, so hand it local midnight of the stored UTC calendar date.
 export const transformGqlDateForDateInput = (gqlDate: number): string => {
   const date = new Date(gqlDate);

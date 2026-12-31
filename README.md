@@ -31,6 +31,7 @@ You need Node 22.23.4 (see `.nvmrc`), nvm, and Docker.
 | Production build | `npm run build` |
 | Check the built pages against the Content Security Policy | `npm run check:csp` |
 | Start the built server against the test database and check that pages hold data | `npm run smoke:server` |
+| Screenshot and accessibility tests of the skins, in Docker (after a build) | `npm run test:skins` |
 | Serve the production build on port 8080 | `npm start` |
 | Prisma Studio on port 5555 | `npm run studio` |
 | Drop the local database and replay all migrations | `npm run migrate` |
@@ -39,9 +40,19 @@ You need Node 22.23.4 (see `.nvmrc`), nvm, and Docker.
 
 `npm run migrate` deletes all data. If `DATABASE_URL_LOCAL_USE_ONLY` does not point at the local database on port 5433, it refuses to run.
 
+## Skin tests
+
+`npm run test:skins` (`scripts/test-skins.js`) takes screenshots of the four pages and the 404 page, at 1280 and 390 pixels wide and at most 3000 pixels high, in each mode that a skin declares. It compares them with the references in `test/skins/screenshots/<skin>/<mode>/`, and it runs axe on each page at 1280. `npm run test:skins -- <skin-id>` tests one skin. Run `npm run build` first. The script empties `dslama_test`, seeds it with `test/fixtures/live-content.json`, starts a copy of the standalone build on port 8082, and runs Playwright in the official Docker image of the pinned `@playwright/test` version, so fonts render the same on every machine. The command takes no lock. If several agents share the machine, wrap it in the machine's browser lock and the database lock.
+
+The suite reads `id`, `modes`, and `status` from each `skins/*/skin.json`. A `frozen` skin fails on a screenshot difference, on a page that shows another skin or mode, and on a serious or critical axe violation. A `draft` skin never fails, and the run only lists its findings. While `skins/` holds no skin, the suite tests the plain site as `reference-today`, whose axe violations are only listed. The HTML report, the difference images, and the axe results are in `test/skins/results/` (gitignored).
+
+To update the references after an intended change, run `npm run test:skins -- --update [skin-id]`, look at the changed images, and commit them. `node scripts/compare-skin-screenshots.js <skinA> <skinB>` compares the references of two skins and writes difference images to `test/skins/results/diff/`.
+
+`test/skins/remote-image.png` replaces every image from another host, and the browser clock is fixed, so a run does not depend on the network or the date.
+
 ## Night mode
 
-The site follows the system light or dark setting. The sun or moon button in the navbar switches the mode and stores the choice in the browser. The server always renders light, so a visitor in dark mode sees the light page for a moment before it switches.
+The site follows the system light or dark setting. The mode button in the navbar switches the mode and stores the choice in the browser. The server always renders light, so a visitor in dark mode sees the light page for a moment before it switches.
 
 ## Skins
 

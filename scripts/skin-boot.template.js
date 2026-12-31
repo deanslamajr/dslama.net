@@ -56,7 +56,7 @@
   link.rel = 'stylesheet';
   link.href = skin.stylesheet;
   link.setAttribute('data-skin-css', skin.id);
-  // A browser need not wait for a stylesheet that a script adds. This asks it to.
+  // Chromium paints before a stylesheet that a script adds. This makes it wait.
   link.setAttribute('blocking', 'render');
   document.head.appendChild(link);
 })();

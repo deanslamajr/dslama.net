@@ -39,9 +39,8 @@ html[data-skin="broadsheet"] .site {
   color: var(--s-ink);
   font-family: var(--s-text);
   font-size: 1rem;
-  font-variant-numeric: oldstyle-nums;
   line-height: 1.45;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 html[data-skin="broadsheet"] .site a {
@@ -82,6 +81,7 @@ html[data-skin="broadsheet"] .about-links,
 html[data-skin="broadsheet"] .page-action,
 html[data-skin="broadsheet"] .skin-picker::before {
   font-variant-caps: all-small-caps;
+  font-variant-numeric: oldstyle-nums;
   letter-spacing: 0.06em;
 }
 
@@ -297,6 +297,7 @@ html[data-skin="broadsheet"] .item-title::after {
 }
 
 html[data-skin="broadsheet"] .site .item-link {
+  display: inline-block;
   text-decoration: none;
 }
 
@@ -388,6 +389,7 @@ html[data-skin="broadsheet"] .item-text {
   margin: 0;
   font-size: 0.9375rem;
   hyphens: auto;
+  text-wrap: pretty;
 }
 
 html[data-skin="broadsheet"] .item-quote p {
@@ -478,6 +480,7 @@ html[data-skin="broadsheet"] .about-picture-img {
 html[data-skin="broadsheet"] .about-bio {
   font-size: 1.125rem;
   hyphens: auto;
+  text-wrap: pretty;
 }
 
 html[data-skin="broadsheet"] .about-bio p {
@@ -731,8 +734,10 @@ html[data-skin="broadsheet"] .skin-picker-link[aria-current] {
     font-size: 1.25rem;
   }
 
+  /* Not justified: a long URL in a summary would tear holes in the lines. */
   html[data-skin="broadsheet"] .page--projects .item-text {
     font-size: 1.0625rem;
+    text-align: left;
   }
 
   html[data-skin="broadsheet"] .page--projects .item:nth-child(n + 3) {

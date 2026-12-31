@@ -46,6 +46,8 @@ test.each([
       [6, '.site-logout'],
       [7, '.page-title'],
       [8, '.item-meta'],
+      [9, '.skin-picker-button'],
+      [10, '.skin-picker-panel'],
     ],
   ],
   ['import', [[1, '@import is not allowed']]],

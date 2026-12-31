@@ -6,3 +6,5 @@ html[data-skin="demo"] .mode-toggle { visibility: hidden; }
 html[data-skin="demo"] .site-logout { display: none !important; }
 html[data-skin="demo"] .page-title { display: none; }
 html[data-skin="demo"] .item-meta { display: none; }
+html[data-skin="demo"] .skin-picker-button { opacity: 0; }
+html[data-skin="demo"] .skin-picker-panel { display: none; }

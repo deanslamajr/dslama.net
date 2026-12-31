@@ -61,6 +61,62 @@ test.each([
       [5, 'div element'],
     ],
   ],
+  [
+    'page-box',
+    [
+      [1, 'generates a box on html or body'],
+      [2, 'generates a box on html or body'],
+      [3, 'generates a box on html or body'],
+      [4, 'color is not allowed on html or body'],
+    ],
+  ],
+  ['z-index', [1, 2, 3, 4].map(line => [line, 'cover the edit modal'])],
+  [
+    'hidden-descendant',
+    [
+      [1, 'the ul elements'],
+      [2, 'the li elements'],
+      [3, 'the li elements'],
+      [4, 'without a class'],
+      [5, 'without a class'],
+      [6, 'universal selector'],
+      [6, 'without a class'],
+      [7, '.site-nav-list'],
+      [8, '.site-head'],
+      [9, '.site'],
+      [10, '.site-head'],
+      [11, '.site-nav-item'],
+      [12, '.page--posts'],
+      [13, '.site-nav-link'],
+    ],
+  ],
+  [
+    'hidden-view',
+    [
+      [1, '.site-title'],
+      [2, '.site-title'],
+      [3, '.site-title'],
+      [4, '.site-title'],
+      [5, '.site-title'],
+      [6, '.site-nav'],
+      [7, 'the ul elements'],
+      [8, '.site-logout'],
+      [9, '.mode-toggle'],
+      [10, '.site-nav-link'],
+      [11, '.item-link'],
+      [12, '.skip-link'],
+      [13, '.page-title'],
+    ],
+  ],
+  [
+    'escape',
+    [
+      [1, 'backslash escape'],
+      [2, 'backslash escape'],
+      [3, 'uses a backslash escape'],
+    ],
+  ],
+  ['unknown-class', [[1, 'names .banner, not a contract class']]],
 ] as [string, [number, string][]][])('rejects %s', (name, expected) => {
   const found = problems(name);
   expected.forEach(([line, text]) => {
@@ -69,6 +125,10 @@ test.each([
     ).not.toHaveLength(0);
   });
   expect(found).toHaveLength(expected.length);
+});
+
+test('accepts the hiding and layering that the contract allows', () => {
+  expect(problems('allowed')).toEqual([]);
 });
 
 test('the script exits 1 with one line per problem', () => {

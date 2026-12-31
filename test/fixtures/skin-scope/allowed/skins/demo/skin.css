@@ -1,0 +1,14 @@
+html[data-skin="demo"] .page-title,
+html[data-skin="demo"] .mode-toggle-label,
+html[data-skin="demo"] .page-status-text,
+html[data-skin="demo"] .skip-link { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+html[data-skin="demo"] .skip-link:focus { position: fixed; width: auto; height: auto; z-index: 1000; clip-path: none; }
+html[data-skin="demo"] .ornament--site-top { display: block; position: fixed; inset: 0; z-index: 19; pointer-events: none; }
+html[data-skin="demo"] .site-busy { position: fixed; inset: 0; pointer-events: none; }
+html[data-skin="demo"] .about-picture-img,
+html[data-skin="demo"] .item-sep,
+html[data-skin="demo"] .item-found,
+html[data-skin="demo"] .page--projects .item-meta { display: none; }
+html[data-skin="demo"] .site-title { margin-top: -0.12em; clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%); transform: rotate(-2deg); }
+html[data-skin="demo"] .site-nav-link::before { display: none; }
+html[data-skin="demo"] body { background: #000; color-scheme: dark; }

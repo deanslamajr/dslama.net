@@ -85,6 +85,34 @@
   anchor-name: --site-foot;
 }
 
+/* The picker is one row at every width. If there is no room, the name of the
+   skin gets shorter. */
+:where(.skin-picker) {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+:where(.skin-picker-button) {
+  display: flex;
+  gap: 0.5ch;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+:where(.skin-picker-current) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:where(.skin-picker-step) {
+  flex: none;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+}
+
 /* A skin sets these two properties to the heights of its bars. */
 :where(html) {
   scroll-padding-top: var(--s-head-height, 6rem);
@@ -93,7 +121,12 @@
 
 /* Without this, the page jumps when a control in a bar takes the focus: the
    browser tries to move the control out of the scroll padding. */
-:where(.site-head a, .site-head button, .skin-picker-button) {
+:where(
+  .site-head a,
+  .site-head button,
+  .skin-picker-button,
+  .skin-picker-step
+) {
   scroll-margin: calc(-1 * var(--s-head-height, 6rem)) 0
     calc(-1 * var(--s-foot-height, 3.5rem));
 }

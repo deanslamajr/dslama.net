@@ -3,7 +3,7 @@ import Head from 'next/head';
 import { GetStaticProps } from 'next';
 import styled from 'styled-components';
 
-import { houseFirst } from '../components/site/skinList';
+import { orderSkins } from '../components/site/skinList';
 import {
   readShownMode,
   storeMode,
@@ -136,7 +136,7 @@ const SkinLab = (): React.JSX.Element => {
               <select
                 value={skin.id}
                 onChange={event => chooseSkin(event.target.value)}>
-                {houseFirst(skins).map(({ id, name }) => (
+                {orderSkins(skins).map(({ id, name }) => (
                   <option key={id} value={id}>
                     {name}
                   </option>

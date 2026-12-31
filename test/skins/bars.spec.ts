@@ -22,7 +22,8 @@ const TABS = 30;
 const ACTION_TIMEOUT_MS = 5000;
 const RESULTS = path.join(__dirname, 'results/bars');
 
-const CONTROLS = '.site-nav-link, .mode-toggle, .skin-picker-button';
+const CONTROLS =
+  '.site-nav-link, .mode-toggle, .skin-picker-button, .skin-picker-step';
 
 const scrollTo = async (page: Page, part: number) => {
   await page.evaluate(share => {
@@ -162,7 +163,10 @@ const findOpenPanelProblems = async (page: Page) => {
   await page.locator('.skin-picker-button').press('Enter');
   const panel = page.locator(PANEL);
   if (!(await panel.isVisible())) return ['the panel does not open'];
-  return findUnreachable(page, `${PANEL}, .skin-picker-item:first-child a`);
+  return findUnreachable(
+    page,
+    `${PANEL}, .skin-picker-group:first-child .skin-picker-link`
+  );
 };
 
 // Escape, and the choice of a skin. Both put the focus back on the button.
@@ -181,14 +185,62 @@ const findClosingProblems = async (page: Page, skinId: string) => {
   await button.focus();
   await page.keyboard.press('Enter');
   await page.locator(`${PANEL} [data-skin-id="${other}"]`).click();
-  await page.waitForFunction(
-    id => document.documentElement.dataset.skin === id,
-    other
-  );
+  await waitForSkin(page, other);
   if (await panel.isVisible()) problems.push('a choice leaves the panel open');
   if (!(await hasFocus())) problems.push('a choice does not focus the button');
   return problems;
 };
+
+const waitForSkin = (page: Page, id: string) =>
+  page.waitForFunction(
+    skinId => document.documentElement.dataset.skin === skinId,
+    id
+  );
+
+// The item in the middle of the screen.
+const findMiddleItem = (page: Page) =>
+  page.evaluate(() =>
+    Array.from(document.querySelectorAll('.item')).findIndex(
+      item => item.getBoundingClientRect().bottom > window.innerHeight / 2
+    )
+  );
+
+// One tap on each step button. The order comes from the panel. The other skins
+// decide where the item lands, so one item of difference is fine.
+const findStepProblems = async (page: Page, skinId: string) => {
+  const problems: string[] = [];
+  const order = await page
+    .locator('.skin-picker-link')
+    .evaluateAll(links =>
+      links.map(link => (link as HTMLElement).dataset.skinId as string)
+    );
+  const tap = async (kind: string) => {
+    await page.locator(`.skin-picker-step--${kind}`).click();
+    if (await page.locator(PANEL).isVisible()) {
+      problems.push(`${kind} opens the panel`);
+    }
+  };
+  const item = await findMiddleItem(page);
+  await tap('next');
+  await waitForSkin(page, order[(order.indexOf(skinId) + 1) % order.length]);
+  const moved = Math.abs((await findMiddleItem(page)) - item);
+  if (moved > 1) problems.push(`next moves the page by ${moved} items`);
+  await tap('previous');
+  await waitForSkin(page, skinId);
+  await tap('random');
+  await page.waitForFunction(
+    id => document.documentElement.dataset.skin !== id,
+    skinId
+  );
+  return problems;
+};
+
+// A tap cannot reach a control that is off screen. A draft skin reports that
+// and does not fail.
+const orStopped = (check: Promise<string[]>) =>
+  check.catch((error: Error) => [
+    `cannot use it: ${error.message.split('\n')[0]}`,
+  ]);
 
 for (const skin of loadSkins(process.env.SKIN_ID)) {
   for (const mode of skin.modes) {
@@ -264,14 +316,20 @@ for (const skin of loadSkins(process.env.SKIN_ID)) {
               await findAxeProblems(page, `${RESULTS}/${name}.json`)
             );
           }
-          add(
-            'panel',
-            // A click cannot reach a panel that is off screen. A draft skin
-            // reports that and does not fail.
-            await findClosingProblems(page, skin.id).catch((error: Error) => [
-              `cannot use it: ${error.message.split('\n')[0]}`,
-            ])
-          );
+          add('panel', await orStopped(findClosingProblems(page, skin.id)));
+        }
+
+        if (width === 390 && textSize === 100) {
+          await openPage(page, {
+            baseURL,
+            skin,
+            mode,
+            pagePath: PAGE_PATH,
+            width,
+            height,
+          });
+          await scrollTo(page, 0.5);
+          add('steps', await orStopped(findStepProblems(page, skin.id)));
         }
 
         expect(record(problems, skin.isStrict)).toEqual([]);

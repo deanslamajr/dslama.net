@@ -28,6 +28,7 @@ const CONTROLS = [
   'skin-picker',
   'skin-picker-button',
   'skin-picker-panel',
+  'skin-picker-step',
   'skin-picker-link',
 ];
 // The elements that a skin may remove (contract 5.4), with every ornament.
@@ -39,6 +40,7 @@ const HIDEABLE = [
   'about-picture',
   'about-picture-img',
   'mode-toggle-icon',
+  'skin-picker-step-icon',
   'page-status-detail',
   'site-busy',
 ];
@@ -65,6 +67,14 @@ const CONTRACT_CLASSES = [
   'site-nav-item',
   'site-foot',
   'skin-picker-current',
+  'skin-picker-step--previous',
+  'skin-picker-step--next',
+  'skin-picker-step--random',
+  'skin-picker-groups',
+  'skin-picker-group',
+  'skin-picker-era',
+  'skin-picker-name',
+  'skin-picker-year',
   'skin-picker-list',
   'skin-picker-item',
   'page',

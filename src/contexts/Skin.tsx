@@ -10,6 +10,7 @@ import React, {
 } from 'react';
 
 import manifest from '../generated/skins.json';
+import { keepPlace } from './keepPlace';
 import {
   readShownMode,
   readStoredMode,
@@ -146,10 +147,12 @@ export const SkinProvider = ({
     link.onload = () => {
       if (pendingLink.current !== link) return;
       pendingLink.current = null;
-      document.querySelectorAll(LINK_SELECTOR).forEach(other => {
-        if (other !== link) other.remove();
+      keepPlace(() => {
+        document.querySelectorAll(LINK_SELECTOR).forEach(other => {
+          if (other !== link) other.remove();
+        });
+        applySkin(next);
       });
-      applySkin(next);
       rememberSkin(next.id);
       setActiveSkin(next);
     };

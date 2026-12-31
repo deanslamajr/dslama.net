@@ -64,13 +64,28 @@ Rules for the HTML blocks in this file:
         <span class="ornament ornament--foot" aria-hidden="true" data-title="dean slama"></span>
         <nav class="skin-picker" aria-label="skins">
           <!-- the picker slot. It is empty while the picker is off. -->
+          <!-- the three step buttons render only if the build holds more than one skin -->
+          <button type="button" class="skin-picker-step skin-picker-step--previous" aria-label="previous skin"><span class="skin-picker-step-icon" aria-hidden="true">←</span></button>
           <button type="button" class="skin-picker-button" popovertarget="skin-picker-panel"><span class="skin-picker-label">skin</span> <span class="skin-picker-current">House</span></button>
+          <button type="button" class="skin-picker-step skin-picker-step--next" aria-label="next skin"><span class="skin-picker-step-icon" aria-hidden="true">→</span></button>
+          <button type="button" class="skin-picker-step skin-picker-step--random" aria-label="random skin"><span class="skin-picker-step-icon" aria-hidden="true">⇄</span></button>
           <div class="skin-picker-panel" id="skin-picker-panel" popover="auto">
-            <ul class="skin-picker-list" data-count="3" style="--n:3">
-              <li class="skin-picker-item" data-era="House" data-year="2026" style="--i:0"><a class="skin-picker-link" href="?skin=house" data-kind="skin" data-skin-id="house" aria-current="true">House</a></li>
-              <li class="skin-picker-item" data-era="Before the web" data-year="1983" style="--i:1"><a class="skin-picker-link" href="?skin=terminal" data-kind="skin" data-skin-id="terminal">Green phosphor terminal</a></li>
+            <!-- the place for a later filter field -->
+            <div class="skin-picker-groups">
+              <!-- the house skin: a group without a heading -->
+              <div class="skin-picker-group">
+                <ul class="skin-picker-list" data-count="1" style="--n:1">
+                  <li class="skin-picker-item" data-era="House" data-year="2026" style="--i:0"><a class="skin-picker-link" href="?skin=house" data-kind="skin" data-skin-id="house" aria-current="true"><span class="skin-picker-name">House</span> <span class="skin-picker-year">2026</span></a></li>
+                </ul>
+              </div>
+              <div class="skin-picker-group" data-era="Before the web">
+                <p class="skin-picker-era" id="skin-picker-era-1">Before the web</p>
+                <ul class="skin-picker-list" data-count="1" aria-labelledby="skin-picker-era-1" style="--n:1">
+                  <li class="skin-picker-item" data-era="Before the web" data-year="1983" style="--i:0"><a class="skin-picker-link" href="?skin=terminal" data-kind="skin" data-skin-id="terminal"><span class="skin-picker-name">Green phosphor terminal</span> <span class="skin-picker-year">1983</span></a></li>
+                </ul>
+              </div>
               …
-            </ul>
+            </div>
           </div>
         </nav>
       </footer>
@@ -97,14 +112,14 @@ Notes on the shell:
 - The link of the current page has `aria-current="page"`. No other class marks it.
 - The DOM order in the head is title, logout, mode toggle, nav, ornament. This is the tab order.
 - `.site-foot` always renders. While the picker is off, `nav.skin-picker` renders with no children, and the footer holds only its ornament. The footer is then not a bar (section 2.1).
-- In the picker, the link of the active skin has `aria-current="true"`. The link text is the `name` from `skin.json`.
+- In the picker, the link of the active skin has `aria-current="true"`. The link text is the `name` and the `year` from `skin.json`.
 - The `/login` page does not render `.site`. Skins do not apply to it.
 
 ### 2.1 The two bars
 
 The head and the footer stay on screen while the page scrolls, in every skin, also where that is not authentic for the era. A visitor must never scroll to the end of a long page to reach the footer.
 
-- At every scroll position and at every width from 320 px, these controls are on screen and nothing covers them: the four nav links, the mode toggle (if the skin has two modes) and the picker button.
+- At every scroll position and at every width from 320 px, these controls are on screen and nothing covers them: the four nav links, the mode toggle (if the skin has two modes), the picker button and the three step buttons.
 - `base.css` makes both bars sticky: `.site-head` with `top: 0` and `.site-foot` with `bottom: 0`, both with `z-index: 5`. A skin that sets another `position` on one of them, or `overflow` other than `visible` or `clip` on `.site` or `body`, breaks this. If an element in the head needs a positioned parent, `sticky` is one.
 - A sticky element stays inside the box of its parent, and in a grid inside its grid area. Both bars are thus full rows of `.site`, not cells next to the page.
 - A bar has an opaque background of its own, because the page scrolls under it. `base.css` blurs what is behind a bar only as a fallback.
@@ -119,9 +134,15 @@ The head and the footer stay on screen while the page scrolls, in every skin, al
 - `button.skin-picker-button` shows the name of the active skin and opens the panel. `.skin-picker-label` holds the word `skin`, and `.skin-picker-current` holds the name.
 - `.skin-picker-panel` holds the list. It is a native popover and closed by default. The button, Escape and a click outside the panel work without script. The choice of a skin closes the panel and puts the focus back on the button. The panel also closes when the focus leaves the picker.
 - The open panel is in the top layer of the browser, above every `z-index`. `base.css` puts it on top of the footer bar, limits its height to the space between the two bars, and lets it scroll inside. A skin sets its width, side, colors and border. It lays out the list for up to 99 skins.
+- The panel groups the skins by `era`. The house skin is pinned at the top, in a group without a heading and without `data-era`. The other eras follow in time order, by the lowest `year` of their skins. Inside an era, the order is by `year`, then by name. Each group is a labelled `ul`: the heading is a `p`, not an `h2`, so that the footer adds nothing to the outline of the page.
+- `.skin-picker-groups` holds all groups. A skin lays out the groups there, for example as columns. The panel itself stays free for a filter field above the groups, which comes when the list is longer.
+- `button.skin-picker-step` is one of three buttons: `--previous`, `--next` and `--random`. Previous and next walk the order of the panel and wrap around. Random never picks the active skin. They do not open the panel, and they need JavaScript: without it they are on the page and do nothing. The list in the panel works without JavaScript. If the build holds one skin, they do not render.
+- `.skin-picker-step-icon` holds a plain text sign (`←`, `→`, `⇄`). A skin can hide it and draw its own sign on the button or on its pseudo-elements. The name of the button is its `aria-label`.
+- A change of the skin keeps the reader at the same text: the item in the middle of the screen stays there.
+- The picker is one row at every width. `base.css` makes `.skin-picker` a flex row, and `.skin-picker-current` gets shorter with an ellipsis before anything wraps. A skin that sets another `display` on `.skin-picker` or on the button keeps both properties. A sign after the name goes on `.skin-picker-button::after`, because the ellipsis cuts off `.skin-picker-current::after`.
 - To style the open state, use `.skin-picker-panel:popover-open`. For the button in the open state, use `.skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-button`.
 - A skin can set `display` on the panel. `base.css` keeps the closed panel hidden with `!important`.
-- `data-era` and `data-year` on each item come from `skin.json`. The list has the house skin first, then the others by year. A later version can add groups or a filter to the panel, so a skin styles the list by its class names and not as the only child of the panel.
+- `data-era` and `data-year` on each item come from `skin.json`.
 
 ## 3. The pages
 
@@ -380,11 +401,12 @@ On the 404 page and the error page, no nav link has `aria-current`.
 | Element | Restyle | Hide from view, keep for screen readers | `display:none` |
 | --- | --- | --- | --- |
 | `.site-title`, `.site-logout`, `.mode-toggle` | yes | no | no |
-| `.site-nav` and its links, `.skin-picker`, its button, its panel and its links | yes | no | no |
+| `.site-nav` and its links, `.skin-picker`, its buttons, its panel and its links | yes | no | no |
 | `.skip-link` | yes | yes, until it has focus | no |
 | `h1.page-title` | yes | yes | no |
 | `.mode-toggle-label`, `.page-status-text` | yes | yes, but the skin must then draw a sign in its place | no |
 | `.skin-picker-label` | yes | yes | no |
+| `.skin-picker-step-icon` | yes | yes | yes, but the skin must then draw a sign in its place |
 | `.item-title`, `.item-link`, `.item-text`, `.item-lede`, `.item-author`, `.item-publication`, `.page-summary`, `.about-links`, `.about-bio`, `.link`, `.page-status`, `.page-action` | yes | no | no |
 | `time.item-date` on posts and readings | yes | no | no |
 | `.item-meta` on projects, `.item-found`, `.item-sep`, `.about-picture`, `.about-picture-img` | yes | yes | yes |
@@ -407,7 +429,11 @@ The names are flat. A modifier uses two hyphens. No name depends on a skin.
 | `site-nav`, `site-nav-list`, `site-nav-item`, `site-nav-link` | `nav`, `ul`, `li`, `a` | head | The four page links |
 | `site-foot` | `footer` | shell | The footer |
 | `skin-picker-button`, `skin-picker-label`, `skin-picker-current` | `button`, `span`, `span` | footer | Opens the picker panel and names the active skin |
+| `skin-picker-step`, `skin-picker-step--previous`, `skin-picker-step--next`, `skin-picker-step--random` | `button` | footer | Goes to another skin with one tap |
+| `skin-picker-step-icon` | `span` | footer | The text sign of a step button |
 | `skin-picker-panel` | `div` | footer | The popover that holds the list of skins |
+| `skin-picker-groups`, `skin-picker-group`, `skin-picker-era` | `div`, `div`, `p` | footer | All groups, the skins of one era, the name of the era |
+| `skin-picker-name`, `skin-picker-year` | `span` | footer | The name and the year in a picker link |
 | `skin-picker`, `skin-picker-list`, `skin-picker-item`, `skin-picker-link` | `nav`, `ul`, `li`, `a` | footer | The skin picker |
 | `site-busy` | `div` | shell | Route change in progress |
 | `page`, `page--about`, `page--posts`, `page--projects`, `page--readings`, `page--not-found`, `page--error` | `main` | page | The page and its kind |
@@ -452,6 +478,7 @@ The names are flat. A modifier uses two hyphens. No name depends on a skin.
 | `data-latest` | `ol.items` | The newest item date of the list, in the visible date format. If no item has a date, the attribute is absent |
 | `data-year` | `li.item` | The four-digit year of the item date |
 | `data-era`, `data-year` | `li.skin-picker-item` | The `era` and the `year` from the `skin.json` of the listed skin |
+| `data-era` | `div.skin-picker-group` | The era of the group. Absent on the group of the house skin |
 | `data-month` | `li.item` | The month of the item date, `01` to `12` |
 | `data-first-of-year` | `li.item` | A flag with no value. The first item of the list has it. An item whose year differs from the year of the item before it has it too |
 | `data-length` | `li.item` | `short`, `medium` or `long`, from the length of the main text |
@@ -535,8 +562,9 @@ It contains only this:
 5. The two bars: `position: sticky`, `z-index: 5` and `backdrop-filter: blur(1rem)` on `.site-head` (with `top: 0`) and on `.site-foot:has(.skin-picker-button)` (with `bottom: 0`).
 6. `scroll-padding-top: var(--s-head-height, 6rem)` and `scroll-padding-bottom: var(--s-foot-height, 3.5rem)` on `html`. The controls in the bars get the opposite `scroll-margin`, so that the page does not jump when one of them takes the focus.
 7. The place and the size limits of `.skin-picker-panel`. The panel is anchored to the top of the footer bar (`anchor-name: --site-foot`). A browser without popovers shows the panel all the time, so there it stays in the flow of the footer and is low.
-8. `.skin-picker-panel:not(:popover-open) { display: none !important }`. This rule wins over a skin, so that a skin that sets `display` does not show the closed panel.
-9. `html[data-modes="1"] .mode-toggle { display: none !important }`. This rule wins over a skin, because a skin with one mode has no working toggle.
+8. The one-row layout of the picker: `display: flex` on `.skin-picker` and on its button, the ellipsis on `.skin-picker-current`, and a size of 1.75rem by 1.75rem or more on a step button.
+9. `.skin-picker-panel:not(:popover-open) { display: none !important }`. This rule wins over a skin, so that a skin that sets `display` does not show the closed panel.
+10. `html[data-modes="1"] .mode-toggle { display: none !important }`. This rule wins over a skin, because a skin with one mode has no working toggle.
 
 Apart from the bars and the panel, it does not set fonts, colors, list styles, link styles, heading sizes or layout. With `base.css` and no skin, the pages look like plain browser HTML. That is correct.
 
@@ -701,6 +729,7 @@ If a design session meets one of them, it goes to the ceiling log.
 | 1 | 2026-12-31 | Added `data-modes` on `html`, and a rule in `base.css` that hides the mode toggle while it is `1` | A skin with one mode showed a toggle that did nothing until the app started | `house`: no change |
 | 1 | 2026-12-31 | Section 10.1 now states two rules that `scripts/check-skin-scope.js` enforces: no `::before` or `::after` on `html` or `body`, and a `z-index` of at most 19 outside the skip link | A skin could cover the edit modal and the login modal | `house`: no change |
 | 1 | 2026-12-31 | Section 2.1: the head and the footer stay on screen in every skin. `base.css` makes both sticky, sets the scroll padding from `--s-head-height` and `--s-foot-height`, and leaves the footer in the flow while the picker is off | The owner asked for it: on a long page, a visitor had to scroll to the end to reach the footer | `house`: changed on purpose, new references |
-| 1 | 2026-12-31 | Section 2.2: the picker has a button and a panel. Added `skin-picker-button`, `skin-picker-label`, `skin-picker-current`, `skin-picker-panel`, and `data-era` and `data-year` on `li.skin-picker-item`. `ul.skin-picker-list` keeps its class, attributes and items, and moved from the `nav` into the panel | The owner asked for a list that stays hidden until a visitor asks for it, and that can hold up to 99 skins | `house`: changed on purpose, new references |
+| 1 | 2026-12-31 | Section 2.2: the picker has a button and a panel. Added `skin-picker-button`, `skin-picker-label`, `skin-picker-current`, `skin-picker-panel`, and `data-era` and `data-year` on `li.skin-picker-item`. `ul.skin-picker-list` keeps its class and attributes, and moved from the `nav` into the panel | The owner asked for a list that stays hidden until a visitor asks for it, and that can hold up to 99 skins | `house`: changed on purpose, new references |
+| 1 | 2026-12-31 | Section 2.2: the panel groups the skins by era, and the footer has three step buttons. Added `skin-picker-groups`, `skin-picker-group`, `skin-picker-era`, `skin-picker-name`, `skin-picker-year`, `skin-picker-step` with its three modifiers, and `skin-picker-step-icon`. There is now one `ul.skin-picker-list` per group | The owner chose this design for the open list, and wants to flip through the skins with one tap | `house`: changed on purpose, new references |
 
 These entries keep version 1, because version 1 was not yet on the live site.

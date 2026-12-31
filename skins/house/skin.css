@@ -12,6 +12,7 @@ html[data-skin="house"] {
   --s-bar: #151910;
   --s-bar-text: #eeeeee;
   --s-bar-link: #6fffb0;
+  --s-bar-hover: #2a3220;
   --s-bar-icon: #f8f8f8;
   --s-bar-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   --s-item-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -36,6 +37,7 @@ html[data-skin="house"][data-mode="dark"] {
   --s-bar: #e7eeed;
   --s-bar-text: #2a3220;
   --s-bar-link: #151910;
+  --s-bar-hover: #d3dedc;
   --s-bar-icon: #666666;
   --s-bar-shadow: 0 6px 8px rgba(255, 255, 255, 0.4);
   --s-item-shadow: 0 4px 4px rgba(255, 255, 255, 0.4);
@@ -132,7 +134,8 @@ html[data-skin="house"][data-mode="dark"] .mode-toggle-icon {
 
 /* A forced palette would paint over the icon. */
 @media (forced-colors: active) {
-  html[data-skin="house"] .mode-toggle-icon {
+  html[data-skin="house"] .mode-toggle-icon,
+  html[data-skin="house"] .skin-picker-step--random .skin-picker-step-icon {
     background: ButtonText;
     forced-color-adjust: none;
   }
@@ -192,13 +195,17 @@ html[data-skin="house"] .site-foot:has(.skin-picker-button) {
   width: 100%;
   max-width: 1280px;
   margin-top: 2.5rem;
-  text-align: center;
   background: var(--s-bar);
 }
 
-html[data-skin="house"] .skin-picker-button {
+html[data-skin="house"] .skin-picker {
+  justify-content: center;
+}
+
+html[data-skin="house"] .skin-picker-button,
+html[data-skin="house"] .skin-picker-step {
   min-height: 2.25rem;
-  padding: 0 1rem;
+  padding: 0 0.75rem;
   font-size: 0.8125rem;
   color: var(--s-bar-text);
   background: none;
@@ -206,8 +213,34 @@ html[data-skin="house"] .skin-picker-button {
   cursor: pointer;
 }
 
-html[data-skin="house"] .site .skin-picker-button:focus-visible {
+html[data-skin="house"] .site .skin-picker-button:focus-visible,
+html[data-skin="house"] .site .skin-picker-step:focus-visible {
   outline-offset: -4px;
+}
+
+html[data-skin="house"] .skin-picker-step {
+  /* Narrower with large text, so that the name of the skin keeps some room. */
+  min-width: min(2.75rem, 12vw);
+  padding: 0;
+  font-size: 1rem;
+  color: var(--s-bar-link);
+}
+
+/* Two arrows that cross. The text sign is tiny in some fonts. */
+html[data-skin="house"] .skin-picker-step--random .skin-picker-step-icon {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  margin: 0 auto;
+  font-size: 0;
+  background: var(--s-bar-link);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 4h3l6 8h5M1 12h3l1.5-2M8.5 6 10 4h5M12.5 1.5 15 4l-2.5 2.5M12.5 9.5 15 12l-2.5 2.5'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+html[data-skin="house"] .skin-picker-step:hover,
+html[data-skin="house"] .skin-picker-button:hover {
+  background: var(--s-bar-hover);
 }
 
 html[data-skin="house"] .skin-picker-current {
@@ -216,19 +249,19 @@ html[data-skin="house"] .skin-picker-current {
 }
 
 /* A triangle that points up, to where the panel opens. */
-html[data-skin="house"] .skin-picker-current::after {
+html[data-skin="house"] .skin-picker-button::after {
   content: '';
-  display: inline-block;
-  margin-left: 0.5rem;
+  flex: none;
+  margin-left: 0.125rem;
+  color: var(--s-bar-link);
   border: 0.3125rem solid transparent;
   border-top-width: 0;
   border-bottom-color: currentcolor;
-  vertical-align: 0.0625rem;
 }
 
 html[data-skin="house"]
   .skin-picker:has(.skin-picker-panel:popover-open)
-  .skin-picker-current::after {
+  .skin-picker-button::after {
   rotate: 180deg;
 }
 
@@ -236,7 +269,6 @@ html[data-skin="house"]
 html[data-skin="house"] .skin-picker-panel {
   width: min(100%, 45rem);
   padding: 0.625rem;
-  text-align: left;
   color: var(--s-bar-text);
   background: var(--s-bar);
   border: 0;
@@ -245,19 +277,42 @@ html[data-skin="house"] .skin-picker-panel {
 }
 
 /* As many columns as fit, for a long list. */
-html[data-skin="house"] .skin-picker-list {
+html[data-skin="house"] .skin-picker-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.5rem 0.75rem;
+}
+
+/* The house skin has the first row for itself. */
+html[data-skin="house"] .skin-picker-group:not([data-era]) {
+  grid-column: 1 / -1;
+}
+
+html[data-skin="house"] .skin-picker-era {
+  padding: 0 0.625rem;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+html[data-skin="house"] .skin-picker-list {
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
 html[data-skin="house"] .skin-picker-link {
-  display: block;
-  padding: 0.625rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  padding: 0.375rem 0.625rem;
   color: var(--s-bar-link);
   text-decoration: none;
+}
+
+html[data-skin="house"] .skin-picker-year {
+  font-weight: normal;
+  color: var(--s-bar-text);
 }
 
 html[data-skin="house"] .site .skin-picker-link:focus-visible {

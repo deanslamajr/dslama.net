@@ -48,6 +48,7 @@ test.each([
       [8, '.item-meta'],
       [9, '.skin-picker-button'],
       [10, '.skin-picker-panel'],
+      [11, '.skin-picker-step--random'],
     ],
   ],
   ['import', [[1, '@import is not allowed']]],

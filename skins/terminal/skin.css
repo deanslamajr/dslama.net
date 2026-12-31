@@ -233,13 +233,37 @@ html[data-skin="terminal"] .ornament--foot::before {
   content: attr(data-title) ' -- READY' / '';
 }
 
-html[data-skin="terminal"] .site .skin-picker-button {
-  min-height: 1.75rem;
+html[data-skin="terminal"] .skin-picker {
+  flex: 0 1 auto;
   margin-left: -0.5ch;
+}
+
+html[data-skin="terminal"] .site .skin-picker-button,
+html[data-skin="terminal"] .site .skin-picker-step {
+  min-height: 1.75rem;
   padding: 0 0.5ch;
   color: var(--s-bg);
-  text-align: left;
   text-shadow: none;
+}
+
+/* Keys in brackets, like the menu line. */
+html[data-skin="terminal"] .skin-picker-step-icon {
+  display: none;
+}
+
+html[data-skin="terminal"] .skin-picker-step--previous::before {
+  content: '[<]';
+  content: '[<]' / '';
+}
+
+html[data-skin="terminal"] .skin-picker-step--next::before {
+  content: '[>]';
+  content: '[>]' / '';
+}
+
+html[data-skin="terminal"] .skin-picker-step--random::before {
+  content: '[*]';
+  content: '[*]' / '';
 }
 
 html[data-skin="terminal"] .skin-picker-label {
@@ -251,26 +275,29 @@ html[data-skin="terminal"] .skin-picker-label::after {
   content: ':' / '';
 }
 
-html[data-skin="terminal"] .skin-picker-current::after {
-  content: ' [+]';
-  content: ' [+]' / '';
+html[data-skin="terminal"] .skin-picker-button::after {
+  content: '+';
+  content: '+' / '';
 }
 
 html[data-skin="terminal"]
   .skin-picker:has(.skin-picker-panel:popover-open)
-  .skin-picker-current::after {
-  content: ' [-]';
-  content: ' [-]' / '';
+  .skin-picker-button::after {
+  content: '-';
+  content: '-' / '';
 }
 
-/* The button is on the bright line, so its states are the dark inverse. */
+/* The buttons are on the bright line, so their states are the dark inverse. */
 html[data-skin="terminal"] .site .skin-picker-button:hover,
-html[data-skin="terminal"] .site .skin-picker-button:focus-visible {
+html[data-skin="terminal"] .site .skin-picker-button:focus-visible,
+html[data-skin="terminal"] .site .skin-picker-step:hover,
+html[data-skin="terminal"] .site .skin-picker-step:focus-visible {
   background: var(--s-bg);
   color: var(--s-fg);
 }
 
-html[data-skin="terminal"] .site .skin-picker-button:focus-visible {
+html[data-skin="terminal"] .site .skin-picker-button:focus-visible,
+html[data-skin="terminal"] .site .skin-picker-step:focus-visible {
   outline-offset: -2px;
 }
 
@@ -284,14 +311,33 @@ html[data-skin="terminal"] .skin-picker-panel {
   color: var(--s-fg);
 }
 
-html[data-skin="terminal"] .skin-picker-list {
+html[data-skin="terminal"] .skin-picker-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 32ch), 1fr));
-  gap: 0 2ch;
-  margin: 0 0 0 -0.5ch;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 36ch), 1fr));
+  gap: 0.5rem 2ch;
+  margin: 0 -0.5ch;
+  counter-reset: terminal-skin;
+}
+
+html[data-skin="terminal"] .skin-picker-group:not([data-era]) {
+  grid-column: 1 / -1;
+}
+
+html[data-skin="terminal"] .skin-picker-era {
+  margin: 0;
+  padding: 0 0.5ch;
+  color: var(--s-dim);
+}
+
+html[data-skin="terminal"] .skin-picker-era::before {
+  content: '--- ';
+  content: '--- ' / '';
+}
+
+html[data-skin="terminal"] .skin-picker-list {
+  margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: terminal-skin;
 }
 
 html[data-skin="terminal"] .skin-picker-item {
@@ -299,14 +345,21 @@ html[data-skin="terminal"] .skin-picker-item {
 }
 
 html[data-skin="terminal"] .skin-picker-link {
-  display: block;
-  padding: 0.25rem 0.5ch;
+  display: flex;
+  gap: 1ch;
+  padding: 0.125rem 0.5ch;
+}
+
+html[data-skin="terminal"] .skin-picker-year {
+  flex: none;
+  margin-left: auto;
 }
 
 /* Numbers, not letters: the list can grow past 26. */
 html[data-skin="terminal"] .skin-picker-link::before {
-  content: '[' counter(terminal-skin, decimal-leading-zero) '] ';
-  content: '[' counter(terminal-skin, decimal-leading-zero) '] ' / '';
+  content: '[' counter(terminal-skin, decimal-leading-zero) ']';
+  content: '[' counter(terminal-skin, decimal-leading-zero) ']' / '';
+  flex: none;
 }
 
 /* 5. The screen: scan lines and tube corners */
@@ -773,6 +826,26 @@ html[data-skin="terminal"] .ornament--busy::before {
     display: none;
   }
 
+  html[data-skin="terminal"] .skin-picker {
+    flex: 1 1 auto;
+    margin-right: -0.5ch;
+  }
+
+  /* No room for the word, but a screen reader still reads it. */
+  html[data-skin="terminal"] .skin-picker-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  html[data-skin="terminal"] .skin-picker-step--next {
+    margin-left: auto;
+  }
+
   html[data-skin="terminal"] .site-nav {
     flex: 1 0 100%;
   }
@@ -803,7 +876,6 @@ html[data-skin="terminal"] .ornament--busy::before {
 @media (max-width: 24em) {
   html[data-skin="terminal"] {
     --s-head-height: 4.5rem;
-    --s-foot-height: 3rem;
   }
 
   html[data-skin="terminal"] .site-nav-item {

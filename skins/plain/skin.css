@@ -73,6 +73,12 @@ html[data-skin="plain"] .about-bio hr {
   border-color: var(--s-rule-dark) var(--s-rule-light) var(--s-rule-light) var(--s-rule-dark);
 }
 
+/* With the picker off, the page rule already closes the page. */
+
+html[data-skin="plain"] .site-foot .ornament--foot:has(+ .skin-picker:empty) {
+  display: none;
+}
+
 /* Head */
 
 html[data-skin="plain"] .site-title {
@@ -264,12 +270,12 @@ html[data-skin="plain"] .item-found {
   font-style: italic;
 }
 
-html[data-skin="plain"] .item-meta .item-date::before {
-  content: " " / "";
+html[data-skin="plain"] .item-publication::after {
+  content: "," / "";
 }
 
-html[data-skin="plain"] .page--readings .item-publication + .item-date::before {
-  content: ", " / "";
+html[data-skin="plain"] .item + .item {
+  margin-top: 1.25em;
 }
 
 html[data-skin="plain"] .item-links .link {

@@ -12,3 +12,8 @@ src/graphql/generated
 .env
 # typescript incremental build info
 *.tsbuildinfo
+
+# skin tests
+test/skins/results/
+playwright-report/
+test-results/

@@ -638,7 +638,8 @@ html[data-skin="brutal"] .site .skin-picker-link[aria-current="true"] {
     column-gap: 2rem;
   }
 
-  html[data-skin="brutal"] .page--about > * {
+  html[data-skin="brutal"] .page--about .about-bio,
+  html[data-skin="brutal"] .page--about .page-status {
     grid-column: 1 / -1;
   }
 

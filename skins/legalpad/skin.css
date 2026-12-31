@@ -92,6 +92,10 @@ html[data-skin="legalpad"] {
   --s-hand: "legalpad-hand", "Noteworthy", "Segoe Print", "Comic Sans MS", "Comic Neue", "DejaVu Sans", cursive;
   --s-marker-face: "legalpad-marker", "Marker Felt", "Segoe Print", "Comic Sans MS", "Comic Neue", "DejaVu Sans", fantasy;
   --s-mono: "legalpad-mono", "Courier New", Courier, "Liberation Mono", monospace;
+  --s-wood: repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 9px);
+  /* The bars: on a phone only the index tabs of the header stay. */
+  --s-head-height: 3.25rem;
+  --s-foot-height: 3.5rem;
   background: var(--s-desk);
 }
 
@@ -110,9 +114,13 @@ html[data-skin="legalpad"] .site {
   --s-margin: 3.5rem;
   --s-pad-left: 4.5rem;
   --s-pad-right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
   max-width: 46rem;
   margin: 0 auto;
-  padding: 1.5rem 0 3rem;
+  padding: 1.5rem 0 0;
   font-family: var(--s-hand);
   font-size: 1.0625rem;
   line-height: var(--s-line);
@@ -153,6 +161,9 @@ html[data-skin="legalpad"] .site-head {
   align-items: flex-end;
   column-gap: 0.75rem;
   row-gap: 0.75rem;
+  padding-top: 0.5rem;
+  background: var(--s-desk) var(--s-wood);
+  backdrop-filter: none;
 }
 
 html[data-skin="legalpad"] .site-title {
@@ -186,8 +197,7 @@ html[data-skin="legalpad"] .site-logout {
 
 html[data-skin="legalpad"] .site .site-title:focus-visible,
 html[data-skin="legalpad"] .site .site-logout:focus-visible,
-html[data-skin="legalpad"] .site .site-nav-link:focus-visible,
-html[data-skin="legalpad"] .site .skin-picker-link:focus-visible {
+html[data-skin="legalpad"] .site .site-nav-link:focus-visible {
   outline-color: var(--s-paper);
 }
 
@@ -197,6 +207,7 @@ html[data-skin="legalpad"] .site-nav {
 
 html[data-skin="legalpad"] .site-nav-list {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   gap: 0.25rem;
   margin: 0;
@@ -238,6 +249,7 @@ html[data-skin="legalpad"] .site .site-nav-link[aria-current="page"] {
 html[data-skin="legalpad"] main.page {
   display: flow-root;
   position: relative;
+  margin-bottom: 1.5rem;
   min-height: calc(var(--s-line) * 16);
   padding: 0 var(--s-pad-right) calc(var(--s-line) * 2) var(--s-pad-left);
   overflow-wrap: anywhere;
@@ -622,44 +634,164 @@ html[data-skin="legalpad"] .ornament--busy::before {
   content: "\2026" / "";
 }
 
-/* Footer: sticky notes on the desk */
+/* Footer: sticky notes on the desk, and an index card for the skins */
 
 html[data-skin="legalpad"] .site-foot {
-  padding: 1.75rem 0.75rem 0;
+  margin-top: auto;
   color: var(--s-paper);
 }
 
+html[data-skin="legalpad"] .site-foot:has(.skin-picker-button) {
+  padding: 0.5rem 0.5rem 0.625rem;
+  background: var(--s-desk) var(--s-wood);
+  box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.35);
+  backdrop-filter: none;
+}
+
+html[data-skin="legalpad"] .skin-picker {
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+html[data-skin="legalpad"] .site .skin-picker-button,
+html[data-skin="legalpad"] .site .skin-picker-step {
+  min-height: 2.25rem;
+  border: 0;
+  color: var(--s-ink);
+  background: var(--s-paper);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+  line-height: var(--s-line);
+  cursor: pointer;
+}
+
+html[data-skin="legalpad"] .site .skin-picker-step {
+  min-width: 2.25rem;
+  padding: 0 0.5rem;
+  transform: rotate(1.2deg);
+}
+
+html[data-skin="legalpad"] .site .skin-picker-step--previous,
+html[data-skin="legalpad"] .site .skin-picker-step--random {
+  transform: rotate(-1.2deg);
+}
+
+html[data-skin="legalpad"] .site .skin-picker-button {
+  flex: 0 1 18rem;
+  justify-content: center;
+  padding: 0 0.75rem;
+  background: #ffffff;
+  box-shadow: inset 0 4px 0 var(--s-pink), 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+html[data-skin="legalpad"] .skin-picker-label {
+  color: var(--s-red);
+  font-family: var(--s-marker-face);
+}
+
+html[data-skin="legalpad"] .skin-picker-label::after {
+  content: ":" / "";
+}
+
+html[data-skin="legalpad"] .site .skin-picker-button:focus-visible,
+html[data-skin="legalpad"] .site .skin-picker-step:focus-visible {
+  outline-color: var(--s-paper);
+}
+
+/* With large text the word "skin" gives its room to the name. */
+html[data-skin="legalpad"] .skin-picker-label {
+  flex: 0 100 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+html[data-skin="legalpad"] .site .skin-picker-step {
+  min-width: min(2.25rem, 11vw);
+  padding: 0;
+}
+
+html[data-skin="legalpad"] .site .skin-picker-button {
+  padding: 0 min(0.75rem, 2vw);
+}
+
+/* The index card: a red head rule and blue lines. */
+html[data-skin="legalpad"] .site .skin-picker-panel {
+  width: min(100% - 1.5rem, 24rem);
+  padding: 0 1rem 1rem;
+  border: 1px solid #cfcfcf;
+  border-radius: 0.375rem 0.375rem 0 0;
+  background: #ffffff;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.5);
+  color: var(--s-ink);
+}
+
+html[data-skin="legalpad"] .skin-picker-panel::before {
+  content: "other pads" / "";
+  display: block;
+  margin: 0 -1rem 0.5rem;
+  padding: 0.5rem 1rem 0.25rem;
+  border-bottom: 2px solid #d9534f;
+  font-family: var(--s-marker-face);
+  font-size: 1.1875rem;
+  color: var(--s-marker);
+}
+
+html[data-skin="legalpad"] .skin-picker-era {
+  margin: 0.5rem 0 0;
+  color: var(--s-red);
+  font-family: var(--s-marker-face);
+  font-size: 0.875rem;
+}
+
 html[data-skin="legalpad"] .skin-picker-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.625rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-html[data-skin="legalpad"] .skin-picker-list::before {
-  content: "other pads:" / "";
-}
-
 html[data-skin="legalpad"] .site .skin-picker-link {
-  display: inline-block;
-  min-width: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
   min-height: 1.75rem;
-  padding: 0.25rem 0.625rem;
+  padding: 0.125rem 0.375rem;
+  border-bottom: 1px solid #9cc3d8;
   color: var(--s-ink);
-  background: var(--s-paper);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
-  transform: rotate(0.8deg);
+  text-decoration: none;
 }
 
-html[data-skin="legalpad"] .skin-picker-item:nth-child(even) .skin-picker-link {
-  transform: rotate(-0.8deg);
+html[data-skin="legalpad"] .skin-picker-name {
+  min-width: 0;
+}
+
+html[data-skin="legalpad"] .skin-picker-year {
+  flex: none;
+  color: var(--s-pencil);
+  font-size: 0.875rem;
+}
+
+html[data-skin="legalpad"] .site .skin-picker-link:hover {
+  background: var(--s-paper);
 }
 
 html[data-skin="legalpad"] .site .skin-picker-link[aria-current="true"] {
   background: var(--s-pink);
+  font-weight: 700;
+}
+
+html[data-skin="legalpad"] .skin-picker-link[aria-current="true"] .skin-picker-year {
+  color: var(--s-ink);
+}
+
+html[data-skin="legalpad"] .site .skin-picker-link:focus-visible {
+  outline-color: var(--s-red);
+  outline-offset: -2px;
+}
+
+@media (min-width: 48em) {
+  html[data-skin="legalpad"] {
+    --s-head-height: 4.25rem;
+  }
 }
 
 /* Motion */
@@ -693,17 +825,34 @@ html[data-skin="legalpad"] .site .skin-picker-link[aria-current="true"] {
     --s-margin: 2rem;
     --s-pad-left: 2.75rem;
     --s-pad-right: 1rem;
-    padding: 0.75rem 0 2rem;
+    padding: 0.75rem 0 0;
   }
 
+  /* The name label scrolls away. The index tabs stay on the pad. */
   html[data-skin="legalpad"] .site-head {
+    top: -3.625rem;
     justify-content: center;
-    padding-top: 0.25rem;
+  }
+
+  /* Back in view for the keyboard. */
+  html[data-skin="legalpad"]
+    .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+    top: 0;
   }
 
   html[data-skin="legalpad"] .site-title,
   html[data-skin="legalpad"] .site-logout {
+    height: 2.75rem;
     margin-bottom: 0;
+  }
+
+  html[data-skin="legalpad"] .site-title {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: min(1.75rem, 10vw);
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   html[data-skin="legalpad"] .site-nav {

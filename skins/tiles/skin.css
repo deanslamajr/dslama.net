@@ -19,6 +19,11 @@ html[data-skin="tiles"] {
   --s-steel: #486860;
   --s-on-tile: #ffffff;
   --s-mono: Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  /* The bars: the whole header and the footer row. */
+  --s-head-height: 6.75rem;
+  --s-foot-height: 3.5rem;
+  --s-side: 3rem;
+  --s-panel: #f2f2f2;
   background: var(--s-ground);
   color-scheme: light;
 }
@@ -29,6 +34,7 @@ html[data-skin="tiles"][data-mode="dark"] {
   --s-muted: #b0b0b0;
   --s-link: #7fb2ff;
   --s-visited: #c9a6ff;
+  --s-panel: #1b1b1b;
   color-scheme: dark;
 }
 
@@ -39,9 +45,12 @@ html[data-skin="tiles"] body {
 /* Shell */
 
 html[data-skin="tiles"] .site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   max-width: 72rem;
   margin: 0;
-  padding: 2rem 3rem;
+  padding: 0 var(--s-side);
   font-family: "Segoe UI", "Helvetica Neue", "Noto Sans", "Open Sans", "Liberation Sans", Arial, sans-serif;
   font-size: 0.9375rem;
   font-weight: 400;
@@ -90,7 +99,10 @@ html[data-skin="tiles"] .site-head {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
-  margin-bottom: 2.5rem;
+  margin: 0 calc(-1 * var(--s-side)) 1.5rem;
+  padding: 1rem var(--s-side) 0.5rem;
+  background: var(--s-ground);
+  backdrop-filter: none;
 }
 
 html[data-skin="tiles"] .site-title,
@@ -192,6 +204,10 @@ html[data-skin="tiles"] .page-summary {
   color: var(--s-muted);
   font-size: 1.125rem;
   font-weight: 300;
+}
+
+html[data-skin="tiles"] .site > .page {
+  margin-bottom: 2rem;
 }
 
 /* The grid of items */
@@ -560,13 +576,89 @@ html[data-skin="tiles"] .ornament--busy::before {
   background-size: 0.25rem 0.25rem;
 }
 
-/* Footer: the picker is a row of small tiles */
+/* Footer: a row of small tiles, and a tile menu for the skins */
 
 html[data-skin="tiles"] .site-foot {
-  margin-top: 4rem;
+  margin: auto calc(-1 * var(--s-side)) 0;
+  padding-top: 2rem;
 }
 
-html[data-skin="tiles"] .skin-picker:not(:empty)::before {
+html[data-skin="tiles"] .site-foot:has(.skin-picker-button) {
+  padding: 0.5rem var(--s-side);
+  background: var(--s-ground);
+  backdrop-filter: none;
+}
+
+html[data-skin="tiles"] .skin-picker {
+  gap: 0.25rem;
+}
+
+html[data-skin="tiles"] .site .skin-picker-button,
+html[data-skin="tiles"] .site .skin-picker-step {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--s-cobalt);
+  color: var(--s-on-tile);
+  cursor: pointer;
+}
+
+html[data-skin="tiles"] .site .skin-picker-button {
+  flex: 0 1 18rem;
+}
+
+html[data-skin="tiles"] .site .skin-picker-step--previous {
+  background: var(--s-teal);
+}
+
+html[data-skin="tiles"] .site .skin-picker-step--next {
+  background: var(--s-magenta);
+}
+
+html[data-skin="tiles"] .site .skin-picker-step--random {
+  background: var(--s-green);
+}
+
+html[data-skin="tiles"] .skin-picker-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-skin="tiles"] .site .skin-picker-button:focus-visible,
+html[data-skin="tiles"] .site .skin-picker-step:focus-visible {
+  outline: 3px solid var(--s-on-tile);
+  outline-offset: -6px;
+}
+
+/* With large text the word "skin" gives its room to the name. */
+html[data-skin="tiles"] .skin-picker-label {
+  flex: 0 100 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+html[data-skin="tiles"] .site .skin-picker-step {
+  min-width: min(2.25rem, 11vw);
+  padding: 0;
+}
+
+html[data-skin="tiles"] .site .skin-picker-button {
+  padding: 0 min(0.75rem, 2vw);
+}
+
+html[data-skin="tiles"] .site .skin-picker-panel {
+  width: min(100%, 42rem);
+  margin: 0;
+  padding: 0.75rem var(--s-side) 1rem;
+  border: 0;
+  background: var(--s-panel);
+  color: var(--s-text);
+}
+
+html[data-skin="tiles"] .skin-picker-panel::before {
   content: "skins" / "";
   display: block;
   margin-bottom: 0.75rem;
@@ -575,40 +667,67 @@ html[data-skin="tiles"] .skin-picker:not(:empty)::before {
   line-height: 1;
 }
 
+/* One column for each era, in the color of the era. */
+html[data-skin="tiles"] .skin-picker-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  gap: 0.75rem 0.5rem;
+}
+
+html[data-skin="tiles"] .skin-picker-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  --s-tile: var(--s-cobalt);
+}
+
+html[data-skin="tiles"] .skin-picker-group:nth-child(8n+2) { --s-tile: var(--s-teal); }
+html[data-skin="tiles"] .skin-picker-group:nth-child(8n+3) { --s-tile: var(--s-magenta); }
+html[data-skin="tiles"] .skin-picker-group:nth-child(8n+4) { --s-tile: var(--s-green); }
+html[data-skin="tiles"] .skin-picker-group:nth-child(8n+5) { --s-tile: var(--s-orange); }
+html[data-skin="tiles"] .skin-picker-group:nth-child(8n+6) { --s-tile: var(--s-purple); }
+html[data-skin="tiles"] .skin-picker-group:nth-child(8n+7) { --s-tile: var(--s-crimson); }
+html[data-skin="tiles"] .skin-picker-group:nth-child(8n) { --s-tile: var(--s-steel); }
+
+html[data-skin="tiles"] .skin-picker-group:not([data-era]) {
+  grid-column: 1 / -1;
+}
+
+html[data-skin="tiles"] .skin-picker-era {
+  margin: 0 0 0.25rem;
+  color: var(--s-muted);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 html[data-skin="tiles"] .skin-picker-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 0.5rem;
-  margin: 0;
+  margin: auto 0 0;
   padding: 0;
   list-style: none;
 }
 
-html[data-skin="tiles"] .skin-picker-item {
-  display: flex;
-  background: var(--s-cobalt);
-}
-
-html[data-skin="tiles"] .skin-picker-item:nth-child(8n+2) { background: var(--s-teal); }
-html[data-skin="tiles"] .skin-picker-item:nth-child(8n+3) { background: var(--s-magenta); }
-html[data-skin="tiles"] .skin-picker-item:nth-child(8n+4) { background: var(--s-green); }
-html[data-skin="tiles"] .skin-picker-item:nth-child(8n+5) { background: var(--s-orange); }
-html[data-skin="tiles"] .skin-picker-item:nth-child(8n+6) { background: var(--s-purple); }
-html[data-skin="tiles"] .skin-picker-item:nth-child(8n+7) { background: var(--s-crimson); }
-html[data-skin="tiles"] .skin-picker-item:nth-child(8n) { background: var(--s-steel); }
-
 html[data-skin="tiles"] .site .skin-picker .skin-picker-link {
   display: flex;
-  flex: 1 1 auto;
-  align-items: flex-end;
-  width: 9rem;
-  min-width: 7.5rem;
-  min-height: 3.75rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-height: 4rem;
   padding: 0.5rem;
+  background: var(--s-tile);
   color: var(--s-on-tile);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.25;
   text-decoration: none;
+}
+
+html[data-skin="tiles"] .skin-picker-year {
+  order: -1;
+  font-size: 0.75rem;
 }
 
 html[data-skin="tiles"] .site .skin-picker .skin-picker-link:hover {
@@ -650,12 +769,19 @@ html[data-skin="tiles"] .site .skin-picker .skin-picker-link:focus-visible {
 }
 
 @media (max-width: 39.99em) {
-  html[data-skin="tiles"] .site {
-    padding: 1rem;
+  html[data-skin="tiles"] {
+    --s-head-height: 5.75rem;
+    --s-side: 1rem;
+  }
+
+  html[data-skin="tiles"] .site-title {
+    font-size: min(1.5rem, 7vw);
   }
 
   html[data-skin="tiles"] .site-head {
-    margin-bottom: 1.5rem;
+    row-gap: 0.25rem;
+    margin-bottom: 1rem;
+    padding-top: 0.5rem;
   }
 
   html[data-skin="tiles"] .site-nav-list {
@@ -695,13 +821,6 @@ html[data-skin="tiles"] .site .skin-picker .skin-picker-link:focus-visible {
     font-size: 1.75rem;
   }
 
-  html[data-skin="tiles"] .skin-picker-item {
-    flex: 1 1 40%;
-  }
-
-  html[data-skin="tiles"] .site .skin-picker .skin-picker-link {
-    width: auto;
-  }
 }
 
 /* Motion */

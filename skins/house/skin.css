@@ -1,0 +1,604 @@
+/*
+ * The house skin: the look that the site had before it had skins.
+ * The colors and sizes come from src/defaultTheme.ts and Grommet's defaults.
+ */
+
+/* Colors */
+
+html[data-skin="house"] {
+  --s-page: #f3f7f6;
+  --s-text: #2a3220;
+  --s-text-strong: #151910;
+  --s-bar: #151910;
+  --s-bar-text: #eeeeee;
+  --s-bar-link: #6fffb0;
+  --s-bar-icon: #f8f8f8;
+  --s-bar-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  --s-item-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --s-picture-back: #e7eeed;
+  --s-bio: #ffffff;
+  --s-link: #0000ee;
+  --s-link-visited: #551a8b;
+  --s-spinner: #151910;
+  --s-spinner-track: #e7efed;
+  --s-focus: #1d84b5;
+  --s-bar-focus: #6fffb0;
+  background: var(--s-page);
+}
+
+html[data-skin="house"][data-mode="dark"] {
+  --s-page: #004741;
+  --s-text: #eeeeee;
+  --s-text-strong: #ffffff;
+  --s-bar: #e7eeed;
+  --s-bar-text: #2a3220;
+  --s-bar-link: #151910;
+  --s-bar-icon: #666666;
+  --s-bar-shadow: 0 6px 8px rgba(255, 255, 255, 0.4);
+  --s-item-shadow: 0 4px 4px rgba(255, 255, 255, 0.4);
+  --s-picture-back: #004741;
+  --s-bio: #111111;
+  /* The browser's default blue is not readable on the dark page. */
+  --s-link: #6fffb0;
+  --s-link-visited: #6fffb0;
+  --s-spinner: #e7eeed;
+  --s-spinner-track: #26635e;
+  --s-focus: #6fffb0;
+  --s-bar-focus: #1d84b5;
+}
+
+/* Shell */
+
+html[data-skin="house"] .site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  color: var(--s-text);
+}
+
+html[data-skin="house"] .site a:focus-visible,
+html[data-skin="house"] .site button:focus-visible {
+  outline: 2px solid var(--s-focus);
+  outline-offset: 2px;
+}
+
+html[data-skin="house"] .site .skip-link:focus {
+  color: var(--s-bar-link);
+  background: var(--s-bar);
+  outline-color: var(--s-bar-focus);
+  outline-offset: -4px;
+}
+
+html[data-skin="house"] .site-head {
+  --s-focus: var(--s-bar-focus);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: center;
+  width: 100%;
+  max-width: 1280px;
+  padding: 0.625rem;
+  color: var(--s-bar-text);
+  background: var(--s-bar);
+  box-shadow: var(--s-bar-shadow);
+}
+
+html[data-skin="house"] .site-title,
+html[data-skin="house"] .site-logout,
+html[data-skin="house"] .mode-toggle {
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+html[data-skin="house"] .site-title {
+  margin-right: 0.625rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 1.8125rem;
+}
+
+html[data-skin="house"] .site-logout {
+  min-height: 1.5rem;
+}
+
+html[data-skin="house"] .mode-toggle {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.625rem;
+  margin-left: auto;
+}
+
+/* The moon and the sun of grommet-icons, which the site used before. */
+html[data-skin="house"] .mode-toggle-icon {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--s-bar-icon);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M9.874 5.008c2.728-1.68 6.604-1.014 8.25.197-2.955.84-5.11 3.267-5.242 6.415-.18 4.28 3.006 6.588 5.24 7.152-1.964 1.343-4.36 1.293-5.235 1.172-3.568-.492-6.902-3.433-7.007-7.711-.106-4.278 2.573-6.35 3.994-7.225z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+html[data-skin="house"][data-mode="dark"] .mode-toggle-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4V2m0 20v-2m8-8h2M2 12h2m13.657-5.657L19.07 4.93M4.93 19.07l1.414-1.414m0-11.314L4.93 4.93m14.14 14.14-1.414-1.414M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z'/%3E%3C/svg%3E");
+}
+
+/* A forced palette would paint over the icon. */
+@media (forced-colors: active) {
+  html[data-skin="house"] .mode-toggle-icon {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+}
+
+/* Hidden from view, but still read by screen readers. */
+html[data-skin="house"] .mode-toggle-label,
+html[data-skin="house"] .page--about .page-title,
+html[data-skin="house"] .page--posts .page-title,
+html[data-skin="house"] .page--projects .page-title,
+html[data-skin="house"] .page--readings .page-title,
+html[data-skin="house"] .page[data-state="loading"] .page-status-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+html[data-skin="house"] .site-nav-list,
+html[data-skin="house"] .skin-picker-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+html[data-skin="house"] .site-nav-link,
+html[data-skin="house"] .skin-picker-link {
+  display: block;
+  padding: 0.125rem 0;
+  text-decoration: none;
+}
+
+html[data-skin="house"] .site-nav-link {
+  color: var(--s-bar-link);
+}
+
+html[data-skin="house"] .site-nav-link:hover,
+html[data-skin="house"] .skin-picker-link:hover {
+  text-decoration: underline;
+}
+
+html[data-skin="house"] .site-nav-link[aria-current],
+html[data-skin="house"] .skin-picker-link[aria-current] {
+  font-weight: bold;
+}
+
+/* The footer takes no space while the picker is empty. */
+html[data-skin="house"] .skin-picker-list {
+  justify-content: center;
+  padding: 2.5rem 1.25rem 1.25rem;
+}
+
+html[data-skin="house"] .skin-picker-link {
+  color: var(--s-text-strong);
+}
+
+/* Pages */
+
+html[data-skin="house"] .page {
+  flex: 1 0 auto;
+  align-self: center;
+  width: 100%;
+  max-width: 1280px;
+  scroll-margin-top: 4rem;
+}
+
+html[data-skin="house"] .page-head {
+  position: relative;
+}
+
+html[data-skin="house"] .page-title,
+html[data-skin="house"] .page-summary {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: normal;
+  text-align: center;
+}
+
+html[data-skin="house"] .page--about[data-state="ready"] .page-head,
+html[data-skin="house"] .page--not-found .page-head,
+html[data-skin="house"] .page--error .page-head {
+  margin: 3rem 2rem 2rem;
+}
+
+html[data-skin="house"] .page .link {
+  color: var(--s-link);
+}
+
+html[data-skin="house"] .page .link:visited {
+  color: var(--s-link-visited);
+}
+
+/* The 404 page and the error page: the link starts at the left edge of a
+   centered box that is as wide as the heading and its margins. */
+html[data-skin="house"] .page--not-found,
+html[data-skin="house"] .page--error {
+  width: fit-content;
+  max-width: 100%;
+}
+
+html[data-skin="house"] .page-action {
+  margin: 0;
+}
+
+/* "Error 500: There was an error…" on one line, as before. */
+html[data-skin="house"] .page--error .page-head {
+  text-align: center;
+}
+
+html[data-skin="house"] .page--error .page-title,
+html[data-skin="house"] .page--error .page-summary {
+  display: inline;
+}
+
+html[data-skin="house"] .page--error .page-title::after {
+  content: ': ' / '';
+}
+
+/* About */
+
+html[data-skin="house"] .about-picture {
+  height: 15rem;
+  margin: 0 1.5rem;
+  background-color: var(--s-picture-back);
+  background-image: var(--picture), var(--picture);
+  background-repeat: no-repeat;
+  background-position:
+    24rem -20rem,
+    -3rem -5rem;
+  background-size: 70rem, 30rem;
+  background-blend-mode: color-burn;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.16);
+}
+
+html[data-skin="house"] .about-picture-img {
+  display: none;
+}
+
+html[data-skin="house"] .about-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  font-size: 1.25rem;
+  list-style: none;
+}
+
+html[data-skin="house"] .about-link {
+  margin: 2rem;
+}
+
+html[data-skin="house"] .page .about-link .link {
+  color: var(--s-text-strong);
+}
+
+html[data-skin="house"] .about-bio {
+  padding: 1.25rem;
+  margin: 0 1.5rem;
+  font-size: 1.15rem;
+  text-align: justify;
+  overflow-wrap: break-word;
+  background: var(--s-bio);
+  border-radius: 2px;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.16);
+}
+
+html[data-skin="house"] .about-bio a {
+  color: var(--s-link);
+}
+
+html[data-skin="house"] .about-bio a:visited {
+  color: var(--s-link-visited);
+}
+
+html[data-skin="house"] .about-bio pre {
+  overflow-x: auto;
+}
+
+/* Lists */
+
+html[data-skin="house"] .page--posts[data-state="ready"] .page-head,
+html[data-skin="house"] .page--projects[data-state="ready"] .page-head,
+html[data-skin="house"] .page--readings[data-state="ready"] .page-head {
+  min-height: 10rem;
+  padding: 5rem 7.5rem 0;
+}
+
+html[data-skin="house"] .page--posts .page-summary,
+html[data-skin="house"] .page--projects .page-summary,
+html[data-skin="house"] .page--readings .page-summary {
+  font-size: 1.25rem;
+  line-height: 1.5625rem;
+}
+
+html[data-skin="house"] .items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: 0;
+  margin: 0 2.5rem;
+  list-style: none;
+}
+
+/* An item is a light card in both modes. */
+html[data-skin="house"] .item {
+  --s-focus: #1d84b5;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  color: #2a3220;
+  background: #f8f8f8;
+  border-radius: 10px;
+  box-shadow: var(--s-item-shadow);
+}
+
+html[data-skin="house"] .item-title {
+  padding: 2.5rem;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.8125rem;
+  color: #151910;
+  text-align: center;
+}
+
+html[data-skin="house"] .item-link,
+html[data-skin="house"] .page .item-links .link {
+  color: #151910;
+  text-decoration: none;
+}
+
+html[data-skin="house"] .item-link:hover,
+html[data-skin="house"] .page .item-links .link:hover {
+  text-decoration: underline;
+}
+
+html[data-skin="house"] .item-text {
+  padding: 1.25rem;
+  margin: 0;
+  text-align: justify;
+}
+
+html[data-skin="house"] .item-quote p {
+  margin: 0;
+}
+
+html[data-skin="house"] .item-meta {
+  display: flow-root;
+  padding: 0 0.625rem;
+  margin: 0;
+  background: #f2f2f2;
+}
+
+html[data-skin="house"] .page--readings .item-date {
+  float: right;
+  margin-left: 0.625rem;
+}
+
+html[data-skin="house"] .item-found {
+  display: none;
+}
+
+/* A project: the title and the source link share the first row. */
+html[data-skin="house"] .page--projects .item {
+  display: grid;
+  grid-template-columns: 1fr auto auto 1fr;
+}
+
+html[data-skin="house"] .page--projects .item-title {
+  grid-row: 1;
+  grid-column: 2;
+  min-width: 0;
+  padding: 2.5rem 0 0.625rem;
+}
+
+html[data-skin="house"] .item-links {
+  grid-row: 1;
+  grid-column: 3;
+  align-self: center;
+  padding: 2.5rem 0 0.625rem;
+  margin: 0 0 0 1.875rem;
+  font-weight: 600;
+}
+
+html[data-skin="house"] .item-lede,
+html[data-skin="house"] .page--projects .item-text {
+  grid-column: 1 / -1;
+}
+
+html[data-skin="house"] .item-lede {
+  padding: 1.25rem 1.25rem 0;
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+  line-height: 1.5625rem;
+  text-align: center;
+}
+
+html[data-skin="house"] .page--projects .item-meta {
+  display: none;
+}
+
+/* Loading and errors */
+
+html[data-skin="house"] .page-status {
+  margin: 1.25rem;
+  text-align: center;
+}
+
+html[data-skin="house"] .ornament--status,
+html[data-skin="house"] .ornament--busy {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0 auto;
+  border: 1px solid var(--s-spinner-track);
+  border-top-color: var(--s-spinner);
+  border-radius: 50%;
+}
+
+html[data-skin="house"] .page-status--error .ornament--status {
+  display: none;
+}
+
+html[data-skin="house"] .site-busy {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+html[data-skin="house"] .ornament--busy {
+  width: 6rem;
+  height: 6rem;
+  margin: 0;
+  border-width: 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin="house"] .ornament--status,
+  html[data-skin="house"] .ornament--busy {
+    animation: house-spin 1s linear infinite;
+  }
+}
+
+@keyframes house-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smaller windows. The about page and the rest had different breakpoints. */
+
+@media (max-width: 899px) {
+  html[data-skin="house"] .about-picture {
+    height: 14rem;
+    background-position:
+      16rem -11rem,
+      -3rem 0;
+    background-size: 45rem, 22rem;
+  }
+
+  html[data-skin="house"] .about-links {
+    margin-top: 2rem;
+  }
+
+  html[data-skin="house"] .about-link {
+    margin: 0 1.5rem;
+  }
+
+  html[data-skin="house"] .about-bio {
+    margin: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  html[data-skin="house"] .site-head {
+    min-height: 2.75rem;
+    padding: 0.3125rem;
+  }
+
+  /* All four links and the title fit one row from 360px. Below that, or with
+     larger text, the links wrap to a second row. */
+  html[data-skin="house"] .site-title {
+    margin-right: 0.3125rem;
+  }
+
+  html[data-skin="house"] .mode-toggle {
+    margin-right: 0.375rem;
+  }
+
+  html[data-skin="house"] .site-nav-list {
+    gap: 0 clamp(0.4375rem, 10vw - 1.8125rem, 0.625rem);
+    font-size: 0.8125rem;
+  }
+
+  html[data-skin="house"] .page--posts[data-state="ready"] .page-head,
+  html[data-skin="house"] .page--projects[data-state="ready"] .page-head,
+  html[data-skin="house"] .page--readings[data-state="ready"] .page-head {
+    padding: 2.5rem 3.75rem 1.25rem;
+  }
+
+  html[data-skin="house"] .items {
+    margin: 0 1.25rem;
+  }
+
+  html[data-skin="house"] .item {
+    border-radius: 5px;
+  }
+
+  html[data-skin="house"] .item-title {
+    padding: 1.25rem;
+  }
+
+  html[data-skin="house"] .item-text {
+    padding: 0.625rem;
+  }
+
+  html[data-skin="house"] .item-meta {
+    padding: 0 0.3125rem;
+  }
+
+  html[data-skin="house"] .page--projects .item-title,
+  html[data-skin="house"] .item-links {
+    padding: 1.25rem 0 0.3125rem;
+  }
+
+  html[data-skin="house"] .item-links {
+    margin-left: 1.25rem;
+  }
+
+  html[data-skin="house"] .item-lede {
+    padding: 0.625rem 0.625rem 0;
+    margin-bottom: 1.875rem;
+  }
+}
+
+@media (max-width: 599px) {
+  html[data-skin="house"] .about-picture {
+    margin: 0 0.75rem;
+    background-position: 0 50%;
+    background-size: 125%;
+    background-blend-mode: color-burn, lighten;
+  }
+
+  html[data-skin="house"] .about-links {
+    justify-content: space-around;
+  }
+
+  html[data-skin="house"] .about-link {
+    margin: 0.5rem;
+  }
+
+  html[data-skin="house"] .about-bio {
+    padding: 0.5rem;
+    margin: 2rem 0.75rem;
+    font-size: 1.2rem;
+  }
+}

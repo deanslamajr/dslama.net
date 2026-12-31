@@ -51,7 +51,7 @@ To update the references after an intended change, run `npm run test:skins -- --
 
 ## Night mode
 
-The site follows the system light or dark setting. The sun or moon button in the navbar switches the mode and stores the choice in the browser. The server always renders light, so a visitor in dark mode sees the light page for a moment before it switches.
+The site follows the system light or dark setting. The mode button in the navbar switches the mode and stores the choice in the browser. The server always renders light, so a visitor in dark mode sees the light page for a moment before it switches.
 
 ## Edit mode
 

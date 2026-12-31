@@ -2,39 +2,56 @@
  * @jest-environment jsdom
  */
 import React from 'react';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing';
-import { NextRouter } from 'next/router';
-import { RouterContext } from 'next/dist/shared/lib/router-context.shared-runtime';
 
-import { Provider as EditModeProvider } from '../../contexts/EditModeState';
+import {
+  Provider as EditModeProvider,
+  useState as useEditModeState,
+} from '../../contexts/EditModeState';
 import { ThemeModeProvider } from '../../contexts/ThemeMode';
-import defaultTheme from '../../defaultTheme';
 import { FetchViewerDocument } from '../../graphql/generated/ops';
 import { Navbar } from '.';
 
-const router = { pathname: '/', query: {} } as unknown as NextRouter;
+const Probe: React.FC = () => {
+  const [{ showModal }] = useEditModeState();
+  return <output>{showModal ? 'open' : 'closed'}</output>;
+};
 
 const renderNavbar = (viewer: { id: string; username: string } | null) =>
   render(
-    <RouterContext.Provider value={router}>
-      <MockedProvider
-        mocks={[
-          {
-            request: { query: FetchViewerDocument },
-            result: {
-              data: { viewer: viewer && { __typename: 'Viewer', ...viewer } },
-            },
+    <MockedProvider
+      mocks={[
+        {
+          request: { query: FetchViewerDocument },
+          result: {
+            data: { viewer: viewer && { __typename: 'Viewer', ...viewer } },
           },
-        ]}>
-        <ThemeModeProvider theme={defaultTheme}>
-          <EditModeProvider>
-            <Navbar />
-          </EditModeProvider>
-        </ThemeModeProvider>
-      </MockedProvider>
-    </RouterContext.Provider>
+        },
+      ]}>
+      <ThemeModeProvider>
+        <EditModeProvider>
+          <Navbar pageName="posts" />
+          <Probe />
+        </EditModeProvider>
+      </ThemeModeProvider>
+    </MockedProvider>
   );
+
+// jsdom does not turn a key press on a button into a click, so this does what
+// a browser does: Enter clicks on keydown and Space clicks on keyup, unless a
+// handler prevents the default.
+const press = (element: HTMLElement, key: 'Enter' | ' ') => {
+  const down = fireEvent.keyDown(element, { key });
+  if (down && key === 'Enter') fireEvent.click(element);
+  const up = fireEvent.keyUp(element, { key });
+  if (down && up && key === ' ') fireEvent.click(element);
+};
+
+const answerViewer = () =>
+  act(() => new Promise(resolve => setTimeout(resolve, 0)));
+
+beforeEach(() => window.localStorage.clear());
 
 it('shows logout to a logged-in account without ?edit', async () => {
   renderNavbar({ id: '1', username: 'owner' });
@@ -46,7 +63,47 @@ it('shows no logout to a visitor', async () => {
   renderNavbar(null);
 
   // Let the viewer query answer before checking.
-  await act(() => new Promise(resolve => setTimeout(resolve, 0)));
+  await answerViewer();
   expect(screen.queryByText('logout')).toBeNull();
   expect(screen.getByText('dean slama')).toBeTruthy();
+});
+
+it.each([
+  ['a click', (title: HTMLElement) => fireEvent.click(title)],
+  ['Enter', (title: HTMLElement) => press(title, 'Enter')],
+  ['Space', (title: HTMLElement) => press(title, ' ')],
+])('toggles edit mode with %s on the title', async (_name, activate) => {
+  const { container } = renderNavbar(null);
+  await answerViewer();
+  const title = screen.getByRole('button', { name: 'dean slama' });
+  const state = container.querySelector('output');
+
+  expect(title.tagName).toBe('BUTTON');
+  activate(title);
+  expect(state?.textContent).toBe('open');
+  activate(title);
+  expect(state?.textContent).toBe('closed');
+});
+
+it('marks only the link of the current page', async () => {
+  const { container } = renderNavbar(null);
+  await answerViewer();
+
+  const current = container.querySelectorAll('[aria-current]');
+  expect(current).toHaveLength(1);
+  expect(current[0].getAttribute('aria-current')).toBe('page');
+  expect(current[0].getAttribute('href')).toBe('/posts');
+});
+
+it('shows the mode that the toggle switches to', async () => {
+  renderNavbar(null);
+  await answerViewer();
+  const toggle = screen.getByRole('button', { name: 'switch to dark mode' });
+  expect(toggle.dataset.target).toBe('dark');
+
+  fireEvent.click(toggle);
+
+  expect(toggle.dataset.target).toBe('light');
+  expect(toggle.getAttribute('aria-label')).toBe('switch to light mode');
+  expect(document.documentElement.dataset.mode).toBe('dark');
 });

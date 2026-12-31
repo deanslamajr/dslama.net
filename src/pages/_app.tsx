@@ -8,9 +8,11 @@ import { createGlobalStyle } from 'styled-components';
 import { useApollo } from '../graphql/useApollo';
 import { Provider as EditModeProvider } from '../contexts/EditModeState';
 import { ThemeModeProvider } from '../contexts/ThemeMode';
-import { MainLayout } from '../components/MainLayout';
+import { EditorRoot } from '../components/EditorRoot';
+import { SiteShell } from '../components/site/SiteShell';
+import { SitePage } from '../components/site/types';
 
-import defaultTheme from '../defaultTheme';
+import '../../skins/base.css';
 
 const ReducedMotion = createGlobalStyle`
   @media (prefers-reduced-motion: reduce) {
@@ -30,6 +32,7 @@ type PageProps = { initialApolloState?: NormalizedCacheObject | null };
 const MyApp: React.FC<AppProps<PageProps>> = ({ Component, pageProps }) => {
   const apolloClient = useApollo(pageProps.initialApolloState);
   const [isChangingRoute, setIsChangingRoute] = React.useState(false);
+  const { pageName } = Component as SitePage;
 
   React.useEffect(() => {
     Router.events.on('routeChangeStart', () => setIsChangingRoute(true));
@@ -58,13 +61,19 @@ const MyApp: React.FC<AppProps<PageProps>> = ({ Component, pageProps }) => {
           href="/api/feeds/readings"
         />
       </Head>
-      <ThemeModeProvider theme={defaultTheme}>
+      <ThemeModeProvider>
         <ReducedMotion />
         <ApolloProvider client={apolloClient}>
           <EditModeProvider>
-            <MainLayout isChangingRoute={isChangingRoute}>
-              <Component {...pageProps} />
-            </MainLayout>
+            {pageName ? (
+              <SiteShell pageName={pageName} isChangingRoute={isChangingRoute}>
+                <Component {...pageProps} />
+              </SiteShell>
+            ) : (
+              <EditorRoot full>
+                <Component {...pageProps} />
+              </EditorRoot>
+            )}
           </EditModeProvider>
         </ApolloProvider>
       </ThemeModeProvider>

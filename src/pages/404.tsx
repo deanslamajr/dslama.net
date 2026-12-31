@@ -1,11 +1,8 @@
-import { NextPage } from 'next';
-import Link from 'next/link';
-
-import { Header } from '../components/header';
 import { SeoHead } from '../components/SeoHead';
-import { Container } from '../components/About.styles';
+import { HomeLink, Page } from '../components/site/Page';
+import { SitePage } from '../components/site/types';
 
-const ErrorComponent: NextPage = () => (
+const NotFound: SitePage = () => (
   <>
     <SeoHead
       title="dslama.net - page not found"
@@ -13,11 +10,12 @@ const ErrorComponent: NextPage = () => (
       path="/404"
       noIndex
     />
-    <Container>
-      <Header summary="Page not found" />
-      <Link href="/">Go to the home page</Link>
-    </Container>
+    <Page name="not-found" title="Page not found">
+      <HomeLink />
+    </Page>
   </>
 );
 
-export default ErrorComponent;
+NotFound.pageName = 'not-found';
+
+export default NotFound;

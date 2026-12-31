@@ -98,6 +98,7 @@ html[data-skin="legalpad"] {
 html[data-skin="legalpad"] body {
   background: var(--s-desk)
     repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 9px);
+  min-height: 100vh;
   color-scheme: light;
 }
 
@@ -541,10 +542,15 @@ html[data-skin="legalpad"] .item-found {
   display: none;
 }
 
-html[data-skin="legalpad"] .item-author + .item-publication::before,
-html[data-skin="legalpad"] .item-author + .item-date::before,
-html[data-skin="legalpad"] .item-publication + .item-date::before {
+html[data-skin="legalpad"] .item-author ~ .item-publication::before {
   content: ", " / "";
+}
+
+/* The markup has a space before the date, so the comma goes after the name. */
+
+html[data-skin="legalpad"] .item-publication:has(~ .item-date)::after,
+html[data-skin="legalpad"] .item-author:has(+ .item-date)::after {
+  content: "," / "";
 }
 
 html[data-skin="legalpad"] .item-links {

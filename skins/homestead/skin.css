@@ -470,8 +470,6 @@ html[data-skin="homestead"] .item-links .link {
 html[data-skin="homestead"] .page--readings .items > .item {
   padding: 1rem 0;
   border-top: 1px dashed #6666cc;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 22rem;
 }
 
 /* The first item, and each item after a rainbow bar, needs no dashed line. */
@@ -609,6 +607,13 @@ html[data-skin="homestead"] .ornament--busy {
 
 /* ---------- Foot: the skin picker and two plates ---------- */
 
+html[data-skin="homestead"] .skin-picker:empty::before {
+  content: "~ thanks for stopping by ~";
+  content: "~ thanks for stopping by ~" / "";
+  color: var(--s-head);
+  font-style: italic;
+}
+
 html[data-skin="homestead"] .skin-picker:not(:empty)::before {
   content: "~ pick a look ~";
   content: "~ pick a look ~" / "";
@@ -677,8 +682,9 @@ html[data-skin="homestead"] .ornament--site-bottom::before {
 }
 
 html[data-skin="homestead"] .ornament--site-bottom::after {
-  content: "best viewed with any browser";
-  content: "best viewed with any browser" / "";
+  content: "best viewed with\a any browser";
+  content: "best viewed with\a any browser" / "";
+  white-space: pre;
   color: var(--s-head);
   background: #000000;
 }
@@ -725,6 +731,15 @@ html[data-skin="homestead"] .ornament--site-bottom::after {
     font-size: 0.9375rem;
   }
 
+  /* The long titles leave no room for the marks beside them. */
+  html[data-skin="homestead"] .page--not-found .page-title::before,
+  html[data-skin="homestead"] .page--not-found .page-title::after,
+  html[data-skin="homestead"] .page--error .page-title::before,
+  html[data-skin="homestead"] .page--error .page-title::after {
+    display: block;
+    font-size: 1.5rem;
+  }
+
   html[data-skin="homestead"] .about-bio,
   html[data-skin="homestead"] .item-text {
     padding: 0.5rem;
@@ -752,6 +767,14 @@ html[data-skin="homestead"] .ornament--site-bottom::after {
   html[data-skin="homestead"] .ornament--status,
   html[data-skin="homestead"] .ornament--busy {
     animation: homestead-spin 4s linear infinite;
+  }
+
+  /* 81 turning stars are too many. Only the first of each five turns. */
+  html[data-skin="homestead"]
+    .page--readings
+    .item:not(:nth-child(5n + 1))
+    .ornament--item-top {
+    animation: none;
   }
 }
 

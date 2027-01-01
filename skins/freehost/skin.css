@@ -1463,6 +1463,7 @@ html[data-skin="freehost"] .skin-picker-panel {
   color: var(--s-text);
   background: var(--s-panel);
   border: 4px outset var(--s-face);
+  box-shadow: 0 0 0 1px #000000, 0 0 1.5rem rgba(0, 0, 0, 0.6);
   font-family: var(--s-body-font);
   text-align: center;
 }

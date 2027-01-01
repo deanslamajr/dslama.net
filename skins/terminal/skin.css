@@ -1,46 +1,127 @@
 /*
- * Green phosphor terminal, 1983. Dark only.
- * One color on black, one monospace size, text in a left column.
- * Weight never changes: brightness and inverse video carry the hierarchy.
+ * Green phosphor terminal, 1983. One color on a black tube, one size of one
+ * bitmap font, in a screen of 80 columns. Each page is the output of a command.
+ * Brightness and inverse video carry the hierarchy, never weight or size.
+ *
+ * Every content has two lines. The second has an empty text for screen readers,
+ * and a browser that does not know that form uses the first.
  */
 
-/* 1. Page and tokens */
+/* 1. Font. License: assets/vt323-OFL.txt */
+
+@font-face {
+  font-family: "terminal-vt323";
+  src: url("assets/vt323.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  /* The file has two sets of metrics, and each system reads another one. */
+  ascent-override: 85%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+/* A system font at the width of the real one, so that no line moves when the
+   font arrives. */
+@font-face {
+  font-family: "terminal-fallback";
+  src:
+    local("Menlo"), local("Consolas"), local("DejaVu Sans Mono"),
+    local("Liberation Mono"), local("Courier New");
+  size-adjust: 67%;
+}
+
+/* 2. Tokens */
 
 html[data-skin="terminal"] {
   --s-bg: #030a05;
   --s-fg: #3dff7a;
-  --s-dim: #25b85a;
-  --s-bright: #c8ffd8;
-  --s-line: 1.5rem;
-  --s-gutter: 4ch;
-  --s-glow: 0 0 0.35em rgba(61, 255, 122, 0.45);
-  /* The space at the sides of the screen. */
-  --s-side: 2rem;
-  /* The heights of the menu line and the status line. */
-  --s-head-height: 2.75rem;
-  --s-foot-height: 1.75rem;
+  --s-dim: #2bc463;
+  --s-bright: #d2ffdf;
+  --s-tint: rgba(61, 255, 122, 0.13);
+  --s-halo: rgba(61, 255, 122, 0.5);
+  --s-stripe: rgba(61, 255, 122, 0.05);
+  --s-photo: brightness(0.5) sepia(1) hue-rotate(84deg) saturate(3.5)
+    brightness(1.5);
+  /* The color that the mode toggle switches to. */
+  --s-other: #ffb000;
+  --s-other-name: "amber";
 
-  background: #030a05;
+  /* The dots of the font are square at 1.25rem: a cell of 0.5rem by 1.5rem. */
+  --s-line: 1.5rem;
+  --s-side: 0.75rem;
+  --s-glow: 0 0 0.5em var(--s-halo);
+  --s-rule: 1px solid var(--s-dim);
+  /* The columns of a listing: the date, then the host. */
+  --s-date: 12ch;
+  --s-host: 20ch;
+  /* The width of the screen and the distance to the edge of the window. */
+  --s-screen: 100%;
+  --s-bezel: 0rem;
+  --s-head-height: 2.5rem;
+  --s-foot-height: 2rem;
+
+  background: var(--s-bg);
   color-scheme: dark;
-  scrollbar-color: #25b85a #030a05;
+  scrollbar-color: var(--s-dim) var(--s-bg);
+}
+
+/*
+ * A screen is dark in both modes, so "light" and "dark" do not name the color
+ * here. Green is the mode of the system setting, whichever it is, so that a
+ * visitor who never used the toggle sees green. Amber is the other one.
+ */
+@media (prefers-color-scheme: light) {
+  html[data-skin="terminal"][data-mode="dark"] {
+    --s-bg: #0b0600;
+    --s-fg: #ffb000;
+    --s-dim: #cf8c00;
+    --s-bright: #ffe7b0;
+    --s-tint: rgba(255, 176, 0, 0.13);
+    --s-halo: rgba(255, 140, 0, 0.5);
+    --s-stripe: rgba(255, 176, 0, 0.05);
+    --s-photo: brightness(0.6) sepia(1) hue-rotate(-28deg) saturate(7)
+      brightness(1.4);
+    --s-other: #3dff7a;
+    --s-other-name: "green";
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-skin="terminal"][data-mode="light"] {
+    --s-bg: #0b0600;
+    --s-fg: #ffb000;
+    --s-dim: #cf8c00;
+    --s-bright: #ffe7b0;
+    --s-tint: rgba(255, 176, 0, 0.13);
+    --s-halo: rgba(255, 140, 0, 0.5);
+    --s-stripe: rgba(255, 176, 0, 0.05);
+    --s-photo: brightness(0.6) sepia(1) hue-rotate(-28deg) saturate(7)
+      brightness(1.4);
+    --s-other: #3dff7a;
+    --s-other-name: "green";
+  }
 }
 
 html[data-skin="terminal"] body {
-  background: #030a05;
-  color-scheme: dark;
+  background: var(--s-bg);
 }
 
 html[data-skin="terminal"] .site {
+  position: relative;
   display: flex;
   flex-direction: column;
+  width: var(--s-screen);
   min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--s-bezel) 0;
+  background: var(--s-bg);
   color: var(--s-fg);
-  font-family:
-    Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New',
-    monospace;
-  font-size: 1rem;
+  counter-reset: terminal-count;
+  font-family: "terminal-vt323", "terminal-fallback", monospace;
+  font-size: 1.25rem;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--s-line);
   text-align: left;
   text-shadow: var(--s-glow);
   overflow-wrap: anywhere;
@@ -52,17 +133,24 @@ html[data-skin="terminal"] .site ::selection {
   text-shadow: none;
 }
 
-/* 2. Links, buttons and focus */
+/* 3. Links, buttons and focus */
 
 html[data-skin="terminal"] .site a {
-  color: var(--s-fg);
+  color: var(--s-bright);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 html[data-skin="terminal"] .page a:visited {
-  color: var(--s-dim);
+  color: var(--s-fg);
+}
+
+html[data-skin="terminal"] .site button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 html[data-skin="terminal"] .site a:hover,
@@ -80,13 +168,6 @@ html[data-skin="terminal"] .site button:focus-visible {
   outline-offset: 2px;
 }
 
-html[data-skin="terminal"] .site button {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
 html[data-skin="terminal"] .skip-link:focus {
   background: var(--s-fg);
   color: var(--s-bg);
@@ -99,80 +180,73 @@ html[data-skin="terminal"] .page:focus {
 
 html[data-skin="terminal"] .page:focus-visible {
   outline: 2px solid var(--s-bright);
-  outline-offset: 0.5rem;
+  outline-offset: -4px;
 }
 
-/* 3. Head: the menu line at the top of the screen */
+/* 4. Head: the menu line. On a phone the name has its own line, which scrolls
+   away, and the menu stays. */
 
 html[data-skin="terminal"] .site-head {
-  display: flex;
-  flex-wrap: wrap;
+  top: -1.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  /* The row gap keeps the focus outline of the title clear of the menu. */
-  gap: 0.375rem 3ch;
-  padding: 0.5rem var(--s-side);
+  column-gap: 1ch;
+  padding: 0 var(--s-side);
   background: var(--s-bg);
-  border-bottom: 1px dashed var(--s-dim);
+  border-bottom: var(--s-rule);
   backdrop-filter: none;
 }
 
+/* Back in view for the keyboard. */
+html[data-skin="terminal"]
+  .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+  top: 0;
+}
+
 html[data-skin="terminal"] .site-title {
+  justify-self: start;
   min-height: 1.75rem;
   padding: 0.125rem 0;
   color: var(--s-bright);
   text-align: left;
 }
 
-html[data-skin="terminal"] .site-title::before {
-  content: '> ';
-  content: '> ' / '';
-}
-
-/* The block cursor */
-html[data-skin="terminal"] .site-title::after {
-  content: '';
-  display: inline-block;
-  width: 0.6em;
-  height: 1.1em;
-  margin-left: 0.4ch;
-  background: var(--s-fg);
-  box-shadow: var(--s-glow);
-  vertical-align: text-bottom;
-}
-
-html[data-skin="terminal"] .site-title:hover::after,
-html[data-skin="terminal"] .site-title:focus-visible::after {
-  background: var(--s-bg);
-  box-shadow: none;
-}
-
+/* Not a column of its own: it would push the menu onto two lines. */
 html[data-skin="terminal"] .site-logout {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  justify-self: end;
   min-height: 1.75rem;
   padding: 0.125rem 0;
 }
 
-html[data-skin="terminal"] .site-logout::before {
-  content: '[';
-  content: '[' / '';
+html[data-skin="terminal"] .site-logout::before,
+html[data-skin="terminal"] .mode-toggle::before {
+  content: "[";
+  content: "[" / "";
 }
 
-html[data-skin="terminal"] .site-logout::after {
-  content: ']';
-  content: ']' / '';
+html[data-skin="terminal"] .site-logout::after,
+html[data-skin="terminal"] .mode-toggle::after {
+  content: "]";
+  content: "]" / "";
+}
+
+html[data-skin="terminal"] .site-nav {
+  grid-row: 2;
+  grid-column: 1;
 }
 
 html[data-skin="terminal"] .site-nav-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 2ch;
-  /* The links have a padding of 0.5ch, so this lines up the first bracket. */
-  margin: 0 0 0 -0.5ch;
+  justify-content: space-between;
+  /* The links have a padding of 0.5ch, so this lines up the first letter. */
+  margin: 0 -0.5ch;
   padding: 0;
-  list-style: none;
-}
-
-html[data-skin="terminal"] .site-nav-list {
   counter-reset: terminal-nav;
+  list-style: none;
 }
 
 html[data-skin="terminal"] .site-nav-item {
@@ -180,29 +254,74 @@ html[data-skin="terminal"] .site-nav-item {
 }
 
 html[data-skin="terminal"] .site-nav-link {
-  display: inline-block;
-  min-height: 1.75rem;
-  padding: 0.125rem 0.5ch;
+  display: block;
+  padding: 0.5rem 0.5ch;
 }
 
 html[data-skin="terminal"] .site a.site-nav-link,
 html[data-skin="terminal"] .site a.skin-picker-link {
+  color: var(--s-fg);
   text-decoration: none;
 }
 
 html[data-skin="terminal"] .site-nav-link::before {
-  content: '[' counter(terminal-nav) '] ';
-  content: '[' counter(terminal-nav) '] ' / '';
+  content: counter(terminal-nav) ":";
+  content: counter(terminal-nav) ":" / "";
 }
 
-html[data-skin="terminal"] .site a.site-nav-link[aria-current='page'],
-html[data-skin="terminal"] .site a.skin-picker-link[aria-current='true'] {
+html[data-skin="terminal"] .site a.site-nav-link[aria-current="page"],
+html[data-skin="terminal"] .site a.skin-picker-link[aria-current="true"],
+html[data-skin="terminal"] .site a.site-nav-link:hover,
+html[data-skin="terminal"] .site a.site-nav-link:focus-visible,
+html[data-skin="terminal"] .site a.skin-picker-link:hover,
+html[data-skin="terminal"] .site a.skin-picker-link:focus-visible {
   background: var(--s-fg);
   color: var(--s-bg);
   text-shadow: none;
 }
 
-/* 4. Foot: the status line in inverse video, with the skin menu. It stays at
+html[data-skin="terminal"] .site-nav-link:focus-visible {
+  outline-offset: -2px;
+}
+
+/* A lamp in the color of the other phosphor. On a wide screen its name too. */
+html[data-skin="terminal"] .mode-toggle {
+  display: flex;
+  grid-row: 2;
+  grid-column: 2;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+}
+
+html[data-skin="terminal"] .mode-toggle-icon {
+  display: flex;
+  gap: 1ch;
+  align-items: center;
+}
+
+html[data-skin="terminal"] .mode-toggle-icon::before {
+  width: 1ch;
+  height: 0.8em;
+  background: var(--s-other);
+  box-shadow: 0 0 0.5em var(--s-other);
+  content: "";
+  content: "" / "";
+}
+
+html[data-skin="terminal"] .mode-toggle-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 5. Foot: the mode line in inverse video, with the skin picker. It stays at
    the bottom without the picker too, because it has its own text. */
 
 html[data-skin="terminal"] .site-foot {
@@ -210,10 +329,10 @@ html[data-skin="terminal"] .site-foot {
   bottom: 0;
   z-index: 5;
   display: flex;
+  gap: 1ch;
   align-items: center;
   justify-content: space-between;
-  gap: 0 2ch;
-  min-height: 1.75rem;
+  min-height: 2rem;
   margin-top: auto;
   padding: 0 var(--s-side);
   background: var(--s-fg);
@@ -222,30 +341,68 @@ html[data-skin="terminal"] .site-foot {
   text-shadow: none;
 }
 
+/* The name of the skin gives way first. With very large text, this does too. */
 html[data-skin="terminal"] .ornament--foot {
   display: block;
   flex: 0 1 auto;
-  order: 1;
+  min-width: 0;
   overflow: hidden;
-  white-space: nowrap;
+  white-space: pre;
 }
 
 html[data-skin="terminal"] .ornament--foot::before {
-  content: attr(data-title) ' -- READY';
-  content: attr(data-title) ' -- READY' / '';
+  content: "READY";
+  content: "READY" / "";
+}
+
+html[data-skin="terminal"] .site[data-page="about"] .ornament--foot::before {
+  content: "ABOUT " counter(terminal-count);
+  content: "ABOUT " counter(terminal-count) / "";
+}
+
+html[data-skin="terminal"] .site[data-page="posts"] .ornament--foot::before {
+  content: "POSTS " counter(terminal-count);
+  content: "POSTS " counter(terminal-count) / "";
+}
+
+html[data-skin="terminal"] .site[data-page="projects"] .ornament--foot::before {
+  content: "PROJECTS " counter(terminal-count);
+  content: "PROJECTS " counter(terminal-count) / "";
+}
+
+html[data-skin="terminal"] .site[data-page="readings"] .ornament--foot::before {
+  content: "READINGS " counter(terminal-count);
+  content: "READINGS " counter(terminal-count) / "";
+}
+
+html[data-skin="terminal"] .site[data-page="not-found"] .ornament--foot::before,
+html[data-skin="terminal"] .site[data-page="error"] .ornament--foot::before {
+  content: "ERROR";
+  content: "ERROR" / "";
+}
+
+/* Each entry of the page counts. The foot comes last, so it has the total. */
+html[data-skin="terminal"] .item,
+html[data-skin="terminal"] .about-link {
+  counter-increment: terminal-count;
 }
 
 html[data-skin="terminal"] .skin-picker {
-  flex: 0 1 auto;
-  margin-left: -0.5ch;
+  flex: 0 999 auto;
+  min-width: 20ch;
+  margin-right: -0.5ch;
 }
 
 html[data-skin="terminal"] .site .skin-picker-button,
 html[data-skin="terminal"] .site .skin-picker-step {
-  min-height: 1.75rem;
+  min-height: 2rem;
   padding: 0 0.5ch;
   color: var(--s-bg);
   text-shadow: none;
+}
+
+html[data-skin="terminal"] .skin-picker-button {
+  gap: 1ch;
 }
 
 /* Keys in brackets, like the menu line. */
@@ -254,39 +411,41 @@ html[data-skin="terminal"] .skin-picker-step-icon {
 }
 
 html[data-skin="terminal"] .skin-picker-step--previous::before {
-  content: '[<]';
-  content: '[<]' / '';
+  content: "[<]";
+  content: "[<]" / "";
 }
 
 html[data-skin="terminal"] .skin-picker-step--next::before {
-  content: '[>]';
-  content: '[>]' / '';
+  content: "[>]";
+  content: "[>]" / "";
 }
 
 html[data-skin="terminal"] .skin-picker-step--random::before {
-  content: '[*]';
-  content: '[*]' / '';
-}
-
-html[data-skin="terminal"] .skin-picker-label {
-  text-transform: uppercase;
-}
-
-html[data-skin="terminal"] .skin-picker-label::after {
-  content: ':';
-  content: ':' / '';
+  content: "[*]";
+  content: "[*]" / "";
 }
 
 html[data-skin="terminal"] .skin-picker-button::after {
-  content: '+';
-  content: '+' / '';
+  content: "+";
+  content: "+" / "";
 }
 
 html[data-skin="terminal"]
   .skin-picker:has(.skin-picker-panel:popover-open)
   .skin-picker-button::after {
-  content: '-';
-  content: '-' / '';
+  content: "-";
+  content: "-" / "";
+}
+
+/* No room for the word on a phone, but a screen reader still reads it. */
+html[data-skin="terminal"] .skin-picker-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* The buttons are on the bright line, so their states are the dark inverse. */
@@ -304,13 +463,13 @@ html[data-skin="terminal"] .site .skin-picker-step:focus-visible {
 }
 
 html[data-skin="terminal"] .skin-picker-panel {
-  width: min(100%, calc(80ch + 2 * var(--s-side)));
-  margin: 0;
+  width: var(--s-screen);
   padding: 0.75rem var(--s-side);
   background: var(--s-bg);
-  border: solid var(--s-fg);
-  border-width: 1px 1px 0 0;
+  border: solid var(--s-dim);
+  border-width: 1px 0 0;
   color: var(--s-fg);
+  text-shadow: var(--s-glow);
 }
 
 html[data-skin="terminal"] .skin-picker-groups {
@@ -332,8 +491,8 @@ html[data-skin="terminal"] .skin-picker-era {
 }
 
 html[data-skin="terminal"] .skin-picker-era::before {
-  content: '--- ';
-  content: '--- ' / '';
+  content: "--- ";
+  content: "--- " / "";
 }
 
 html[data-skin="terminal"] .skin-picker-list {
@@ -359,56 +518,46 @@ html[data-skin="terminal"] .skin-picker-year {
 
 /* Numbers, not letters: the list can grow past 26. */
 html[data-skin="terminal"] .skin-picker-link::before {
-  content: '[' counter(terminal-skin, decimal-leading-zero) ']';
-  content: '[' counter(terminal-skin, decimal-leading-zero) ']' / '';
   flex: none;
+  content: "[" counter(terminal-skin, decimal-leading-zero) "]";
+  content: "[" counter(terminal-skin, decimal-leading-zero) "]" / "";
 }
 
-/* 5. The screen: scan lines and tube corners */
+html[data-skin="terminal"] .page-keys-switch {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0 0;
+  border-top: 1px dashed var(--s-dim);
+}
+
+/* 6. The tube: scan lines and darker corners. The corners stay light enough for
+   the dim color: 4.5 to 1 or more at the very edge. */
 
 html[data-skin="terminal"] .ornament--site-top {
-  display: block;
   position: fixed;
-  inset: 0;
+  inset: var(--s-bezel) 0;
   z-index: 10;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 2px,
-    rgba(0, 0, 0, 0.22) 2px 3px
-  );
-  pointer-events: none;
-}
-
-/* A faint glow in the middle of the tube and darker corners. The corners stay
-   light enough for the dim color: 4.5 to 1 or more at the very edge. */
-html[data-skin="terminal"] .ornament--site-top::after {
-  content: '';
-  position: fixed;
-  inset: 0;
+  display: block;
+  width: var(--s-screen);
+  margin: 0 auto;
   background:
     radial-gradient(
       ellipse at center,
-      rgba(61, 255, 122, 0.05) 0%,
-      transparent 70%
+      transparent 65%,
+      rgba(0, 0, 0, 0.24) 100%
     ),
-    radial-gradient(
-      ellipse at center,
-      transparent 60%,
-      rgba(0, 0, 0, 0.22) 100%
+    repeating-linear-gradient(
+      to bottom,
+      var(--s-stripe) 0 1px,
+      transparent 1px 2px,
+      rgba(0, 0, 0, 0.14) 2px 3px
     );
   pointer-events: none;
 }
 
-/* 6. Page head */
+/* 7. The page: a command, its output, and the next prompt */
 
 html[data-skin="terminal"] .page {
-  width: 100%;
-  max-width: calc(80ch + 2 * var(--s-side));
-  padding: 1.5rem var(--s-side) 3rem;
-}
-
-html[data-skin="terminal"] .page-head {
-  margin-bottom: var(--s-line);
+  padding: 1rem var(--s-side) 2rem;
 }
 
 html[data-skin="terminal"] .page-title {
@@ -416,52 +565,76 @@ html[data-skin="terminal"] .page-title {
   color: var(--s-bright);
   font-size: 1em;
   font-weight: 400;
-  text-transform: uppercase;
 }
 
 html[data-skin="terminal"] .page-title::before {
-  content: '== ';
-  content: '== ' / '';
+  color: var(--s-fg);
+  content: "> ls ";
+  content: "> ls " / "";
 }
 
-html[data-skin="terminal"] .page-title::after {
-  content: ' ==';
-  content: ' ==' / '';
+html[data-skin="terminal"] .page--about .page-title::before {
+  content: "> cat ";
+  content: "> cat " / "";
 }
 
 html[data-skin="terminal"] .page-summary {
   margin: var(--s-line) 0 0;
 }
 
-/* 7. Lists: a number in the gutter, the text in the second column */
-
-html[data-skin="terminal"] .items {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-html[data-skin="terminal"] .item {
-  display: grid;
-  grid-template-columns: var(--s-gutter) minmax(0, 1fr);
-  align-items: start;
-}
-
-html[data-skin="terminal"] .item + .item {
+html[data-skin="terminal"] .ornament--page-bottom {
+  display: flex;
+  align-items: center;
   margin-top: var(--s-line);
 }
 
-html[data-skin="terminal"] .item::before {
-  counter-reset: terminal-item calc(var(--i) + 1);
-  content: counter(terminal-item, decimal-leading-zero);
-  content: counter(terminal-item, decimal-leading-zero) / '';
-  grid-row: 1;
-  grid-column: 1;
-  color: var(--s-dim);
+html[data-skin="terminal"] .ornament--page-bottom::before {
+  content: ">";
+  content: ">" / "";
 }
 
-html[data-skin="terminal"] .item > .item-title {
-  grid-row: 1;
+/* The cursor */
+html[data-skin="terminal"] .ornament--page-bottom::after {
+  width: 1ch;
+  height: 1em;
+  margin-left: 1ch;
+  background: var(--s-fg);
+  box-shadow: 0 0 0.5em var(--s-halo);
+  content: "";
+  content: "" / "";
+}
+
+/* 8. Lists: a directory. On a phone the date and the host are the first line
+   of an entry. From 43em they are columns before the title. */
+
+html[data-skin="terminal"] .items {
+  margin: var(--s-line) 0 0;
+  padding: 0;
+  counter-reset: terminal-total var(--n);
+  list-style: none;
+}
+
+html[data-skin="terminal"] .items::before {
+  display: block;
+  color: var(--s-dim);
+  content: "total " counter(terminal-total);
+  content: "total " counter(terminal-total) / "";
+}
+
+html[data-skin="terminal"] .items[data-latest]::before {
+  content: "total " counter(terminal-total) ", newest " attr(data-latest);
+  content: "total " counter(terminal-total) ", newest " attr(data-latest) / "";
+}
+
+html[data-skin="terminal"] .item {
+  /* The line of the date, from the top of the entry. */
+  --s-top: 0rem;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: var(--s-line);
+  padding-top: calc(var(--s-top) + var(--s-line));
 }
 
 html[data-skin="terminal"] .item-title,
@@ -470,7 +643,6 @@ html[data-skin="terminal"] .item-text,
 html[data-skin="terminal"] .item-meta,
 html[data-skin="terminal"] .item-found,
 html[data-skin="terminal"] .item-links {
-  grid-column: 2;
   margin: 0;
 }
 
@@ -480,34 +652,68 @@ html[data-skin="terminal"] .item-title {
   font-weight: 400;
 }
 
-html[data-skin="terminal"] .item-title .item-link {
-  color: var(--s-bright);
+html[data-skin="terminal"] .item-link::before {
+  position: absolute;
+  top: var(--s-top);
+  left: var(--s-date);
+  max-width: calc(100% - var(--s-date));
+  overflow: hidden;
+  color: var(--s-dim);
+  content: attr(data-host);
+  content: attr(data-host) / "";
+  text-overflow: ellipsis;
+  text-shadow: none;
+  white-space: nowrap;
 }
 
-html[data-skin="terminal"] .item-title .item-link:visited {
+/* The ISO date fills the box. The full date comes after it and is cut off, but
+   a screen reader still reads it. */
+html[data-skin="terminal"] .item-date,
+html[data-skin="terminal"] .item-found time {
+  display: inline-block;
+  width: 10ch;
+  height: var(--s-line);
+  overflow: hidden;
+  /* The box would cut the glow off too. */
+  text-shadow: none;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+html[data-skin="terminal"] .item-date::before,
+html[data-skin="terminal"] .item-found time::before {
+  margin-right: 1ch;
+  content: attr(datetime);
+  content: attr(datetime) / "";
+}
+
+html[data-skin="terminal"] .item-date {
+  position: absolute;
+  top: var(--s-top);
+  left: 0;
   color: var(--s-dim);
 }
+
+html[data-skin="terminal"] .item-lede,
+html[data-skin="terminal"] .item-text,
+html[data-skin="terminal"] .item-links,
+html[data-skin="terminal"] .page--readings .item-meta,
+html[data-skin="terminal"] .item-found {
+  padding-left: 2ch;
+}
+
+/* 9. Projects */
 
 html[data-skin="terminal"] .item-lede {
   color: var(--s-bright);
 }
 
-html[data-skin="terminal"] .item-meta,
-html[data-skin="terminal"] .item-found {
-  color: var(--s-dim);
-}
-
-html[data-skin="terminal"] .item-author + .item-date::before,
-html[data-skin="terminal"] .item-publication + .item-date::before {
-  content: ' | ';
-  content: ' | ' / '';
-}
-
-/* 8. Projects */
-
-html[data-skin="terminal"] .page--projects .item-text,
-html[data-skin="terminal"] .page--projects .item-meta {
+html[data-skin="terminal"] .page--projects .item-text {
   margin-top: 0.75rem;
+}
+
+html[data-skin="terminal"] .item-links {
+  margin-top: 0.5rem;
 }
 
 html[data-skin="terminal"] .item-links .link {
@@ -516,63 +722,68 @@ html[data-skin="terminal"] .item-links .link {
   padding: 0.125rem 0;
 }
 
-html[data-skin="terminal"] .site .item-links a.link {
-  text-decoration: none;
-}
-
 html[data-skin="terminal"] .item-links .link::before {
-  content: '[';
-  content: '[' / '';
+  display: inline-block;
+  content: "[";
+  content: "[" / "";
 }
 
 html[data-skin="terminal"] .item-links .link::after {
-  content: ']';
-  content: ']' / '';
+  display: inline-block;
+  content: "]";
+  content: "]" / "";
 }
 
-/* 9. Readings: 81 items */
+/* 10. Readings. The author comes before the quote, and each year is a
+   directory of its own. */
 
-html[data-skin="terminal"] .page--readings .item {
-  padding: 0.25rem 0;
+html[data-skin="terminal"] .page--readings .item-meta {
+  order: 1;
+  color: var(--s-fg);
 }
 
-html[data-skin="terminal"] .page--readings .item + .item {
-  margin-top: var(--s-line);
+html[data-skin="terminal"] .page--readings .item-text {
+  order: 2;
 }
 
-html[data-skin="terminal"] .page--readings .item[data-first-of-year] {
-  padding-top: var(--s-line);
-  border-top: 1px dashed var(--s-dim);
-}
-
-html[data-skin="terminal"] .page--readings .item[data-first-of-year]::before,
-html[data-skin="terminal"]
-  .page--readings
-  .item[data-first-of-year]
-  > .item-title {
-  grid-row: 2;
-}
-
-html[data-skin="terminal"] .page--readings .item[data-first-of-year]::after {
-  content: '--- ' attr(data-year) ' ---';
-  content: '--- ' attr(data-year) ' ---' / '';
-  grid-row: 1;
-  grid-column: 1 / -1;
-  margin-bottom: 0.75rem;
+html[data-skin="terminal"] .page--readings .item-found {
+  order: 3;
   color: var(--s-dim);
 }
 
 html[data-skin="terminal"] .item-quote {
-  margin: 0.75rem 0;
-  padding-left: 2ch;
-  border-left: 1px solid var(--s-dim);
+  margin: 0.5rem 0 0.5rem 2ch;
+  border-left: var(--s-rule);
 }
 
-/* 10. Rich text: the bio and the quotes hold HTML without classes */
+html[data-skin="terminal"] .page--readings .item[data-first-of-year] {
+  --s-top: calc(2 * var(--s-line));
 
-html[data-skin="terminal"] .about-bio p,
-html[data-skin="terminal"] .item-text p {
-  margin: 0 0 var(--s-line);
+  margin-top: calc(2 * var(--s-line));
+}
+
+html[data-skin="terminal"] .page--readings .item:first-child {
+  margin-top: var(--s-line);
+}
+
+html[data-skin="terminal"] .page--readings .item[data-first-of-year]::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-bottom: 1px dashed var(--s-dim);
+  color: var(--s-bright);
+  content: "./" attr(data-year) ":";
+  content: "./" attr(data-year) ":" / "";
+}
+
+/* 11. The blocks in an item text, and the bio from Markdown */
+
+html[data-skin="terminal"]
+  .about-bio
+  :is(p, h2, h3, h4, h5, h6, ul, ol, pre, blockquote, table),
+html[data-skin="terminal"] .item-text :is(p, pre) {
+  margin: 0 0 0.75rem;
 }
 
 html[data-skin="terminal"] .about-bio > :last-child,
@@ -581,67 +792,101 @@ html[data-skin="terminal"] .item-text > :last-child {
 }
 
 html[data-skin="terminal"] .about-bio :is(h2, h3, h4, h5, h6),
-html[data-skin="terminal"] .item-quote :is(h1, h2, h3, h4, h5, h6) {
-  margin: 0 0 var(--s-line);
+html[data-skin="terminal"] .item-text .item-subhead {
+  display: flex;
+  gap: 1ch;
+  margin-top: var(--s-line);
   color: var(--s-bright);
   font-size: 1em;
   font-weight: 400;
 }
 
-html[data-skin="terminal"] .about-bio :is(strong, b),
-html[data-skin="terminal"] .item-quote :is(strong, b) {
+html[data-skin="terminal"] .item-text > .item-subhead:first-child {
+  margin-top: 0;
+}
+
+html[data-skin="terminal"] .about-bio :is(h2, h3, h4, h5, h6)::before,
+html[data-skin="terminal"] .item-subhead::before {
+  flex: none;
+  color: var(--s-dim);
+  content: "==";
+  content: "==" / "";
+}
+
+html[data-skin="terminal"] .about-bio :is(h2, h3, h4, h5, h6)::after,
+html[data-skin="terminal"] .item-subhead::after {
+  flex: 1 1 0;
+  height: 0.25rem;
+  margin-top: calc(var(--s-line) / 2 - 0.125rem);
+  border: solid var(--s-dim);
+  border-width: 1px 0;
+  content: "";
+  content: "" / "";
+}
+
+html[data-skin="terminal"] .page :is(strong, b) {
   color: var(--s-bright);
   font-weight: 400;
 }
 
 /* A text screen has no italic: an underline would read as a link. */
-html[data-skin="terminal"] .about-bio :is(em, i),
-html[data-skin="terminal"] .item-quote :is(em, i) {
+html[data-skin="terminal"] .page :is(em, i) {
   color: var(--s-bright);
   font-style: normal;
 }
 
-html[data-skin="terminal"] .about-bio :is(ul, ol),
-html[data-skin="terminal"] .item-quote :is(ul, ol) {
-  margin: 0 0 var(--s-line);
-  padding-left: 4ch;
-}
-
-html[data-skin="terminal"] .about-bio ul,
-html[data-skin="terminal"] .item-quote ul {
-  list-style: '- ';
-}
-
-html[data-skin="terminal"] .about-bio :is(code, pre),
-html[data-skin="terminal"] .item-quote :is(code, pre) {
-  border: 1px solid var(--s-dim);
+html[data-skin="terminal"] .page :is(code, pre) {
+  color: var(--s-bright);
   font-family: inherit;
   font-size: 1em;
 }
 
-html[data-skin="terminal"] .about-bio code,
-html[data-skin="terminal"] .item-quote code {
+html[data-skin="terminal"] .page code {
   padding: 0 0.25ch;
+  background: var(--s-tint);
 }
 
-html[data-skin="terminal"] .about-bio pre,
-html[data-skin="terminal"] .item-quote pre {
-  margin: 0 0 var(--s-line);
-  padding: 0.75rem 1ch;
-  white-space: pre-wrap;
+/* A listing between two rules. The box cuts the dashes off at its edge. */
+html[data-skin="terminal"] .page pre {
+  color: var(--s-fg);
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
-html[data-skin="terminal"] .about-bio pre code,
-html[data-skin="terminal"] .item-quote pre code {
+html[data-skin="terminal"] .page pre::before,
+html[data-skin="terminal"] .page pre::after {
+  display: block;
+  overflow: hidden;
+  color: var(--s-dim);
+  content: "--- BEGIN LISTING --------------------------------------------------------------------------------";
+  content: "--- BEGIN LISTING --------------------------------------------------------------------------------" /
+    "";
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+html[data-skin="terminal"] .page pre::after {
+  content: "--- END LISTING --------------------------------------------------------------------------------";
+  content: "--- END LISTING --------------------------------------------------------------------------------" /
+    "";
+}
+
+html[data-skin="terminal"] .page pre code {
   padding: 0;
-  border: 0;
+  background: none;
+}
+
+html[data-skin="terminal"] .about-bio :is(ul, ol) {
+  padding-left: 4ch;
+}
+
+html[data-skin="terminal"] .about-bio ul {
+  list-style: "- ";
 }
 
 html[data-skin="terminal"] .about-bio blockquote {
-  margin: 0 0 var(--s-line);
   padding-left: 2ch;
-  border-left: 1px solid var(--s-dim);
+  border-left: var(--s-rule);
 }
 
 html[data-skin="terminal"] .about-bio hr {
@@ -650,34 +895,123 @@ html[data-skin="terminal"] .about-bio hr {
   border-top: 1px dashed var(--s-dim);
 }
 
-html[data-skin="terminal"] .about-bio img {
-  border: 1px solid var(--s-dim);
-}
-
 html[data-skin="terminal"] .about-bio table {
   max-width: 100%;
-  margin: 0 0 var(--s-line);
-  border: 1px solid var(--s-dim);
   border-collapse: collapse;
 }
 
 html[data-skin="terminal"] .about-bio :is(th, td) {
   padding: 0 1ch;
-  border: 1px solid var(--s-dim);
+  border: var(--s-rule);
   font-weight: 400;
   text-align: left;
 }
 
-/* 11. About */
+/* 12. About: what finger prints about a user, in a box. The ornament is the
+   box. It spans the rows of everything but the command and the next prompt. */
+
+html[data-skin="terminal"] .page--about[data-state="ready"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-skin="terminal"] .page--about .page-head {
+  display: contents;
+}
+
+html[data-skin="terminal"] .page--about .ornament--page-bottom {
+  grid-row: 6;
+  grid-column: 1 / -1;
+}
+
+html[data-skin="terminal"] .page--about .ornament--page-top {
+  position: relative;
+  display: block;
+  grid-row: 2 / 6;
+  grid-column: 1 / -1;
+  margin-top: var(--s-line);
+  border: 3px double var(--s-dim);
+}
+
+html[data-skin="terminal"]
+  .page--about[data-state="ready"]
+  .ornament--page-top::before {
+  position: absolute;
+  top: calc(var(--s-line) / -2 - 2px);
+  left: 1ch;
+  padding: 0 1ch;
+  background: var(--s-bg);
+  color: var(--s-bright);
+  content: "USER PROFILE";
+  content: "USER PROFILE" / "";
+}
+
+html[data-skin="terminal"]
+  .site[data-build-date]
+  .page--about
+  .ornament--page-top::after {
+  position: absolute;
+  right: 1ch;
+  bottom: calc(var(--s-line) / -2 - 2px);
+  padding: 0 1ch;
+  background: var(--s-bg);
+  color: var(--s-dim);
+  content: "built " var(--build-date);
+  content: "built " var(--build-date) / "";
+}
+
+html[data-skin="terminal"] .page--about .page-title {
+  grid-row: 1;
+}
+
+html[data-skin="terminal"] .page--about .page-summary,
+html[data-skin="terminal"] .about-picture,
+html[data-skin="terminal"] .about-links,
+html[data-skin="terminal"] .about-bio {
+  grid-column: 1;
+  margin: 0 2ch;
+}
 
 html[data-skin="terminal"] .about-picture {
-  display: none;
+  grid-row: 2;
+  margin-top: calc(2.25 * var(--s-line));
+}
+
+html[data-skin="terminal"] .page--about .page-summary {
+  grid-row: 3;
+  margin-top: var(--s-line);
 }
 
 html[data-skin="terminal"] .about-links {
-  margin: 0 0 var(--s-line);
+  grid-row: 4;
+  margin-top: var(--s-line);
   padding: 0;
   list-style: none;
+}
+
+html[data-skin="terminal"] .about-bio {
+  grid-row: 5;
+  margin-top: var(--s-line);
+  margin-bottom: calc(1.25 * var(--s-line));
+}
+
+html[data-skin="terminal"] .page--about .page-summary::before,
+html[data-skin="terminal"] .about-links::before,
+html[data-skin="terminal"] .about-bio::before {
+  display: block;
+  color: var(--s-dim);
+  content: "Plan:";
+  content: "Plan:" / "";
+}
+
+html[data-skin="terminal"] .about-links::before {
+  content: "Links:";
+  content: "Links:" / "";
+}
+
+html[data-skin="terminal"] .about-bio::before {
+  content: "Bio:";
+  content: "Bio:" / "";
 }
 
 html[data-skin="terminal"] .about-link .link {
@@ -687,19 +1021,12 @@ html[data-skin="terminal"] .about-link .link {
 }
 
 /* An inline block keeps the underline of the link off the generated text. */
-html[data-skin="terminal"] .about-link .link::before {
-  content: '-> ';
-  content: '-> ' / '';
-  display: inline-block;
-  white-space: pre;
-}
-
 html[data-skin="terminal"] .about-link .link::after {
-  content: ' (' attr(data-host) ')';
-  content: ' (' attr(data-host) ')' / '';
   display: inline-block;
+  padding-left: 2ch;
   color: var(--s-dim);
-  white-space: pre;
+  content: attr(data-host);
+  content: attr(data-host) / "";
 }
 
 html[data-skin="terminal"] .about-link .link:hover::after,
@@ -707,21 +1034,86 @@ html[data-skin="terminal"] .about-link .link:focus-visible::after {
   color: inherit;
 }
 
-/* 12. 404, error page, loading and error states */
-
-html[data-skin="terminal"] .page--not-found .page-title::before,
-html[data-skin="terminal"] .page--error .page-title::before {
-  content: '?? ';
-  content: '?? ' / '';
+/* The photo as dots of one color. Half photo and half dot pattern make a gray
+   value, the contrast turns it into black or white, and --s-photo turns white
+   into the color of the tube. */
+html[data-skin="terminal"] .about-picture {
+  position: relative;
+  justify-self: start;
+  width: 15rem;
+  max-width: calc(100% - 4ch);
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #000;
+  filter: contrast(9) var(--s-photo);
 }
 
-html[data-skin="terminal"] .page--not-found .page-title::after,
-html[data-skin="terminal"] .page--error .page-title::after {
+html[data-skin="terminal"] .about-picture-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: grayscale(1) contrast(1.15);
+  object-fit: cover;
+}
+
+html[data-skin="terminal"] .about-picture::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #fff, #000) 0 0 / 4px 4px;
+  content: "";
+  content: "" / "";
+  opacity: 0.5;
+}
+
+/* 13. 404, error page, loading and error states */
+
+html[data-skin="terminal"] .page--not-found .ornament--page-top,
+html[data-skin="terminal"] .page--error .ornament--page-top {
+  display: block;
+  margin-bottom: var(--s-line);
+}
+
+html[data-skin="terminal"] .page--not-found .ornament--page-top::before,
+html[data-skin="terminal"] .page--error .ornament--page-top::before {
+  display: block;
+  content: "> open page";
+  content: "> open page" / "";
+}
+
+html[data-skin="terminal"] .page--error .ornament--page-top::before {
+  content: "> run page";
+  content: "> run page" / "";
+}
+
+html[data-skin="terminal"] .page--not-found .ornament--page-top::after,
+html[data-skin="terminal"] .page--error .ornament--page-top::after {
+  display: table;
+  margin-top: var(--s-line);
+  padding: 0 1ch;
+  background: var(--s-fg);
+  color: var(--s-bg);
+  content: "?SYNTAX ERROR";
+  content: "?SYNTAX ERROR" / "";
+  text-shadow: none;
+}
+
+html[data-skin="terminal"] .page--error .ornament--page-top::after {
+  content: "?SYSTEM ERROR";
+  content: "?SYSTEM ERROR" / "";
+}
+
+html[data-skin="terminal"] .page--not-found .page-title::before {
+  display: block;
+  content: "Bad command or file name";
+  content: "Bad command or file name" / "";
+}
+
+html[data-skin="terminal"] .page--error .page-title::before {
   content: none;
 }
 
 html[data-skin="terminal"] .page-action {
-  margin: 0;
+  margin: var(--s-line) 0 0;
 }
 
 html[data-skin="terminal"] .page-action .link {
@@ -731,14 +1123,26 @@ html[data-skin="terminal"] .page-action .link {
 }
 
 html[data-skin="terminal"] .page-action .link::before {
-  content: '[0] ';
-  content: '[0] ' / '';
   display: inline-block;
-  white-space: pre;
+  padding-right: 1ch;
+  content: "[1]";
+  content: "[1]" / "";
+}
+
+html[data-skin="terminal"] .page-action::after {
+  display: block;
+  margin-top: var(--s-line);
+  content: "READY.";
+  content: "READY." / "";
+}
+
+html[data-skin="terminal"] .page--not-found .ornament--page-bottom,
+html[data-skin="terminal"] .page--error .ornament--page-bottom {
+  margin-top: 0;
 }
 
 html[data-skin="terminal"] .page-status {
-  margin: 0;
+  margin: var(--s-line) 0 0;
 }
 
 html[data-skin="terminal"] .ornament--status {
@@ -750,8 +1154,8 @@ html[data-skin="terminal"] .ornament--status {
 }
 
 html[data-skin="terminal"] .ornament--status::before {
-  content: '...';
-  content: '...' / '';
+  content: "...";
+  content: "..." / "";
 }
 
 html[data-skin="terminal"] .page-status--error {
@@ -762,8 +1166,8 @@ html[data-skin="terminal"] .page-status--error {
 }
 
 html[data-skin="terminal"] .page-status--error::before {
-  content: 'ERR: ';
-  content: 'ERR: ' / '';
+  content: "?ERROR: ";
+  content: "?ERROR: " / "";
 }
 
 html[data-skin="terminal"] .page-status--error .ornament--status {
@@ -780,130 +1184,251 @@ html[data-skin="terminal"] .page-status-detail {
 
 html[data-skin="terminal"] .site-busy {
   position: fixed;
-  top: 0;
+  top: var(--s-head-height);
   right: 0;
+  left: 0;
   z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  width: var(--s-screen);
+  margin: 0 auto;
+  pointer-events: none;
 }
 
 html[data-skin="terminal"] .ornament--busy {
-  display: inline-block;
+  display: block;
+  padding: 0 1ch;
   background: var(--s-fg);
   color: var(--s-bg);
   text-shadow: none;
-  white-space: pre;
 }
 
 html[data-skin="terminal"] .ornament--busy::before {
-  content: ' BUSY ';
-  content: ' BUSY ' / '';
+  content: "BUSY";
+  content: "BUSY" / "";
 }
 
-/* 13. Phone */
+/* 14. Narrow phones: no keys there, so the numbers go first */
 
-@media (max-width: 47.99em) {
-  html[data-skin="terminal"] {
-    --s-gutter: 3ch;
-    --s-side: 0.75rem;
-  }
-
-  /* The title line scrolls away. The menu line stays. */
-  html[data-skin="terminal"] .site-head {
-    top: -2.125rem;
-  }
-
-  /* Back in view for the keyboard. */
-  html[data-skin="terminal"]
-    .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
-    top: 0;
-  }
-
-  html[data-skin="terminal"] .site-title {
-    margin-right: auto;
-  }
-
-  /* The status line has no room for both texts. */
-  html[data-skin="terminal"]
-    .site-foot:has(.skin-picker-button)
-    .ornament--foot {
-    display: none;
-  }
-
-  html[data-skin="terminal"] .skin-picker {
-    flex: 1 1 auto;
-    margin-right: -0.5ch;
-  }
-
-  /* No room for the word, but a screen reader still reads it. */
-  html[data-skin="terminal"] .skin-picker-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  html[data-skin="terminal"] .skin-picker-step--next {
-    margin-left: auto;
-  }
-
-  html[data-skin="terminal"] .site-nav {
-    flex: 1 0 100%;
-  }
-
-  /* Short keys, so that the four links fit one line of 38 characters. */
-  html[data-skin="terminal"] .site-nav-list {
-    justify-content: space-between;
-    gap: 0;
-    margin-right: -0.5ch;
-  }
-
+@media (max-width: 23.99em) {
   html[data-skin="terminal"] .site-nav-link::before {
-    content: counter(terminal-nav) ':';
-    content: counter(terminal-nav) ':' / '';
-  }
-
-  /* The date gets its own line, so that it does not break in the middle. */
-  html[data-skin="terminal"] .page--readings .item-date {
-    display: block;
-  }
-
-  html[data-skin="terminal"] .page--readings .item-meta .item-date::before {
     content: none;
   }
 }
 
-/* Two lines of links */
-@media (max-width: 24em) {
+/* 15. From 43em, which is 80 columns: a listing in columns, and one line for
+   the whole menu */
+
+@media (min-width: 43em) {
   html[data-skin="terminal"] {
-    --s-head-height: 4.5rem;
+    --s-side: 1.5rem;
   }
 
-  html[data-skin="terminal"] .site-nav-item {
-    flex: 1 0 50%;
+  html[data-skin="terminal"] .site-head {
+    top: var(--s-bezel);
+    display: flex;
+    gap: 3ch;
+  }
+
+  html[data-skin="terminal"]
+    .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+    top: var(--s-bezel);
+  }
+
+  html[data-skin="terminal"] .site-nav-list {
+    gap: 0 1ch;
+    justify-content: flex-start;
+  }
+
+  /* A logged-in account has one more button in the line. */
+  html[data-skin="terminal"] .site-head:has(.site-logout) {
+    gap: 2ch;
+  }
+
+  html[data-skin="terminal"] .site-head:has(.site-logout) .site-nav-list {
+    gap: 0;
+  }
+
+  html[data-skin="terminal"] .site-nav-link::before {
+    content: "[" counter(terminal-nav) "] ";
+    content: "[" counter(terminal-nav) "] " / "";
+  }
+
+  html[data-skin="terminal"] .mode-toggle {
+    order: 1;
+    margin-left: auto;
+  }
+
+  html[data-skin="terminal"] .mode-toggle-icon::after {
+    content: var(--s-other-name);
+    content: var(--s-other-name) / "";
+  }
+
+  html[data-skin="terminal"] .ornament--foot::after {
+    content: " entries";
+    content: " entries" / "";
+  }
+
+  html[data-skin="terminal"] .site[data-page="about"] .ornament--foot::after {
+    content: " links";
+    content: " links" / "";
+  }
+
+  html[data-skin="terminal"]
+    .site[data-page="not-found"]
+    .ornament--foot::after,
+  html[data-skin="terminal"] .site[data-page="error"] .ornament--foot::after {
+    content: none;
+  }
+
+  html[data-skin="terminal"] .skin-picker-label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip-path: none;
+  }
+
+  html[data-skin="terminal"] .skin-picker-label::after {
+    content: ":";
+    content: ":" / "";
+  }
+
+  html[data-skin="terminal"] .item {
+    padding-top: var(--s-top);
+    padding-left: var(--s-date);
+  }
+
+  html[data-skin="terminal"] .item-title {
+    min-height: var(--s-line);
+    padding-left: var(--s-host);
+  }
+
+  html[data-skin="terminal"] .item-link::before {
+    max-width: calc(var(--s-host) - 2ch);
+  }
+
+  html[data-skin="terminal"] .item-lede,
+  html[data-skin="terminal"] .item-text,
+  html[data-skin="terminal"] .item-links,
+  html[data-skin="terminal"] .page--readings .item-meta,
+  html[data-skin="terminal"] .item-found {
+    padding-left: 0;
+  }
+
+  html[data-skin="terminal"] .item-quote {
+    margin-left: 0;
+    padding-left: 2ch;
+  }
+
+  /* The photo is the right column of the box. */
+  html[data-skin="terminal"] .page--about[data-state="ready"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  html[data-skin="terminal"] .page--about .page-summary {
+    grid-row: 2;
+    margin-top: calc(2.25 * var(--s-line));
+  }
+
+  html[data-skin="terminal"] .about-links {
+    grid-row: 3;
+  }
+
+  html[data-skin="terminal"] .about-bio {
+    grid-row: 4;
+  }
+
+  html[data-skin="terminal"] .page--about .ornament--page-top {
+    grid-row: 2 / 5;
+  }
+
+  html[data-skin="terminal"] .about-picture {
+    grid-row: 2 / 5;
+    grid-column: 2;
+    max-width: none;
+    margin-bottom: calc(1.25 * var(--s-line));
+    margin-left: 0;
   }
 }
 
-/* 14. Motion: a blink of one flash per second, and the loading dots */
+/* 16. From 50em: the screen sits in a monitor. The shadows of the fixed layer
+   are the case and the dark room, so that the page scrolls behind them. They
+   end just past the window, or they would hide a screenshot of the whole page. */
+
+@media (min-width: 50em) {
+  html[data-skin="terminal"] {
+    --s-screen: 43rem;
+    --s-bezel: 1.5rem;
+    --s-head-height: 4rem;
+    --s-foot-height: 3.5rem;
+    --s-room: #0b0d0c;
+
+    background: var(--s-room);
+    scrollbar-color: #3a403b var(--s-room);
+  }
+
+  html[data-skin="terminal"] body {
+    background: var(--s-room);
+  }
+
+  html[data-skin="terminal"] .site-foot {
+    bottom: var(--s-bezel);
+  }
+
+  html[data-skin="terminal"] .ornament--site-top {
+    border-radius: 1rem;
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.6),
+      inset 0 0 2rem rgba(0, 0, 0, 0.3),
+      0 0 0 2px #050605,
+      0 0 0 1.0625rem #222723,
+      0 0 0 1.125rem #3b423c,
+      0 0 0 1.75rem var(--s-room);
+  }
+
+  /* The power lamp */
+  html[data-skin="terminal"] .ornament--site-top::after {
+    position: absolute;
+    right: 1.5rem;
+    bottom: -0.75rem;
+    width: 0.75rem;
+    height: 0.25rem;
+    background: var(--s-fg);
+    box-shadow: 0 0 0.5rem var(--s-halo);
+    content: "";
+    content: "" / "";
+  }
+}
+
+/* 17. From 64em: a larger screen, with larger letters */
+
+@media (min-width: 64em) {
+  html[data-skin="terminal"] {
+    --s-screen: 51rem;
+    --s-line: 1.75rem;
+  }
+
+  html[data-skin="terminal"] .site {
+    font-size: 1.5rem;
+  }
+
+  html[data-skin="terminal"] .about-picture {
+    width: 18rem;
+  }
+}
+
+/* 18. Motion: a cursor of one blink per second, and the loading dots */
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-skin="terminal"] .site-title::after,
+  html[data-skin="terminal"] .ornament--page-bottom::after,
   html[data-skin="terminal"] .ornament--busy {
     animation: terminal-blink 1.06s steps(1, end) infinite;
   }
 
   html[data-skin="terminal"] .ornament--status {
     animation: terminal-dots 1.2s steps(4, end) infinite;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-skin="terminal"] .site-title::after,
-  html[data-skin="terminal"] .ornament--busy,
-  html[data-skin="terminal"] .ornament--status {
-    animation: none !important;
-    transition: none !important;
   }
 }
 
@@ -925,5 +1450,40 @@ html[data-skin="terminal"] .ornament--busy::before {
 
   to {
     width: 4ch;
+  }
+}
+
+/* 19. Visitors who ask for a calm or a clear screen */
+
+@media (prefers-contrast: more) {
+  html[data-skin="terminal"][data-mode] {
+    --s-dim: var(--s-fg);
+    --s-glow: none;
+  }
+
+  html[data-skin="terminal"] .ornament--site-top {
+    background: none;
+  }
+}
+
+@media (forced-colors: active) {
+  html[data-skin="terminal"] {
+    --s-glow: none;
+  }
+
+  html[data-skin="terminal"] .ornament--site-top {
+    display: none;
+  }
+
+  html[data-skin="terminal"] .site-foot {
+    border-top: 1px solid;
+  }
+
+  html[data-skin="terminal"] .site a[aria-current] {
+    text-decoration: underline;
+  }
+
+  html[data-skin="terminal"] .about-picture {
+    forced-color-adjust: none;
   }
 }

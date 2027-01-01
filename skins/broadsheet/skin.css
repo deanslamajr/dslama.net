@@ -1044,3 +1044,8 @@ html[data-skin="broadsheet"]
     transform: scaleX(1);
   }
 }
+
+/* A quote can hold several paragraphs and code blocks. */
+html[data-skin="broadsheet"] .item-quote > :not(:last-child) {
+  margin-bottom: 0.5em;
+}

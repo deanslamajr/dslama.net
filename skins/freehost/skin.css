@@ -533,8 +533,16 @@ html[data-skin="freehost"] .item-quote {
   line-height: 1.45;
 }
 
+html[data-skin="freehost"] .item-text p,
+html[data-skin="freehost"] .item-text pre {
+  margin: 0 0 0.75rem;
+}
+
+html[data-skin="freehost"] .item-text > :last-child {
+  margin-bottom: 0;
+}
+
 html[data-skin="freehost"] .item-quote p {
-  margin: 0;
   white-space: pre-wrap;
 }
 

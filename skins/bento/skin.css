@@ -604,11 +604,11 @@ html[data-skin="bento"] .item-found {
 
 /* A quote can hold any HTML of its source article. */
 
-html[data-skin="bento"] .item-quote :where(p, ul, ol, pre, h2, h3, h4) {
+html[data-skin="bento"] .item-text :where(p, ul, ol, pre, h2, h3, h4) {
   margin: 0 0 0.5rem;
 }
 
-html[data-skin="bento"] .item-quote > :last-child {
+html[data-skin="bento"] .item-text > :last-child {
   margin-bottom: 0;
 }
 

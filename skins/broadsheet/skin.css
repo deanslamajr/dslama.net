@@ -1,25 +1,35 @@
 /*
  * Newspaper broadsheet, about 1890. One ink on cream paper. Rules, type size
  * and columns do all the work. Small screens come first: one column, text
- * aligned left. From 48em the list has 2 columns, from 64em it has 3.
+ * aligned left. From 48em the stories run in 2 columns, from 64em in 3.
  */
+
+/* Only the nameplate uses it. License: assets/chomsky-OFL.txt */
+@font-face {
+  font-family: "broadsheet-chomsky";
+  src: url("assets/chomsky.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 html[data-skin="broadsheet"] {
   --s-paper: #f4efe1;
   --s-ink: #1b1a17;
-  --s-ink-2: #4a463d;
-  --s-mark: #8a1f11;
+  --s-sheet: radial-gradient(rgba(27, 26, 23, 0.035) 1px, transparent 1px) 0 0 /
+    3px 3px #f4efe1;
   --s-text:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
     "URW Palladio L", P052, Georgia, serif;
   --s-display:
     Didot, "Bodoni 72", "Bodoni MT", "Century Schoolbook",
     "Century Schoolbook L", C059, Georgia, serif;
+  --s-nameplate: "broadsheet-chomsky", "Old English Text MT", var(--s-display);
   --s-mono: "Courier New", Courier, "Nimbus Mono PS", monospace;
   --s-hair: 1px solid var(--s-ink);
   --s-double: 4px double var(--s-ink);
   /* The name stays on one line, so that the offset of the head is right. */
-  --s-title-size: min(clamp(2rem, 9vw, 7rem), 13vw);
+  --s-title-size: min(clamp(3rem, 13vw, 9.5rem), 18vw);
   /* The nav line and the footer bar. */
   --s-head-height: 3rem;
   --s-foot-height: 3.25rem;
@@ -28,8 +38,7 @@ html[data-skin="broadsheet"] {
 html[data-skin="broadsheet"],
 html[data-skin="broadsheet"] body {
   color-scheme: light;
-  background: radial-gradient(rgba(27, 26, 23, 0.035) 1px, transparent 1px) 0
-    0 / 3px 3px #f4efe1;
+  background: var(--s-sheet);
 }
 
 /* The sheet */
@@ -55,12 +64,6 @@ html[data-skin="broadsheet"] .site a {
   text-underline-offset: 0.15em;
 }
 
-html[data-skin="broadsheet"] .about-bio a:visited,
-html[data-skin="broadsheet"] .page .link:not([data-kind="home"]):visited,
-html[data-skin="broadsheet"] .page .item-link:visited {
-  color: var(--s-mark);
-}
-
 html[data-skin="broadsheet"] .site a:focus-visible,
 html[data-skin="broadsheet"] .site button:focus-visible,
 html[data-skin="broadsheet"] .page:focus-visible {
@@ -75,9 +78,13 @@ html[data-skin="broadsheet"] .skip-link:focus {
 
 /* One small-caps voice for the running head, the nav, datelines and labels. */
 html[data-skin="broadsheet"] .ornament--site-top,
+html[data-skin="broadsheet"] .site-head::before,
+html[data-skin="broadsheet"] .ornament--head,
 html[data-skin="broadsheet"] .site-logout,
 html[data-skin="broadsheet"] .site-nav-list,
 html[data-skin="broadsheet"] .page-title,
+html[data-skin="broadsheet"] .ornament--page-top,
+html[data-skin="broadsheet"] .about-links::before,
 html[data-skin="broadsheet"] .items::before,
 html[data-skin="broadsheet"] .item-date,
 html[data-skin="broadsheet"] .item-author,
@@ -99,7 +106,6 @@ html[data-skin="broadsheet"] .ornament--site-top {
   padding: 0.375rem 0 0.25rem;
   margin-bottom: 0.25rem;
   border-bottom: var(--s-hair);
-  color: var(--s-ink-2);
   font-size: 1.0625rem;
   line-height: 1.2;
 }
@@ -134,13 +140,26 @@ html[data-skin="broadsheet"]
 
 /* Masthead */
 
-/* The name of the paper scrolls away. The line of sections stays. */
+/* The line under the nameplate: volume and number, the day of the build and the
+   price. It shows only if the build has a day. */
+html[data-skin="broadsheet"] .site {
+  --s-edition-height: 0rem;
+}
+
+html[data-skin="broadsheet"] .site[data-build-date] {
+  --s-edition-height: 1.875rem;
+}
+
+/* The name of the paper and the edition line scroll away. The line of sections
+   stays. */
 html[data-skin="broadsheet"] .site-head {
-  top: calc(-4px - 1.25rem - var(--s-title-size));
+  top: calc(
+    -4px - 1.25rem - var(--s-title-size) - var(--s-edition-height)
+  );
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  background: var(--s-paper);
+  background: var(--s-sheet);
   border-top: var(--s-double);
   border-bottom: var(--s-double);
   backdrop-filter: none;
@@ -158,14 +177,60 @@ html[data-skin="broadsheet"] .site-title {
   background: none;
   border: 0;
   cursor: pointer;
-  font-family: var(--s-display);
+  font-family: var(--s-nameplate);
   font-size: var(--s-title-size);
   max-width: 100%;
-  font-weight: 900;
-  letter-spacing: 0.02em;
+  font-weight: 400;
+  letter-spacing: 0;
   line-height: 1;
   text-align: center;
-  text-transform: uppercase;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+/* The date is a box of the head, the volume and the price are on the ornament.
+   All three share one row. The size follows the width of the screen, so that
+   the row never wraps. */
+html[data-skin="broadsheet"] .site[data-build-date] .site-head::before,
+html[data-skin="broadsheet"] .site[data-build-date] .ornament--head {
+  grid-row: 2;
+  grid-column: 1;
+  height: var(--s-edition-height);
+  border-top: 1px solid transparent;
+  font-size: min(1.0625rem, 4vw);
+  letter-spacing: 0.04em;
+  line-height: 1.8125rem;
+  white-space: nowrap;
+}
+
+html[data-skin="broadsheet"] .site[data-build-date] .site-head::before {
+  justify-self: end;
+  content: var(--build-date) / "";
+}
+
+html[data-skin="broadsheet"] .site[data-build-date] .ornament--head {
+  display: flex;
+  justify-content: space-between;
+  justify-self: stretch;
+  border-color: var(--s-ink);
+}
+
+html[data-skin="broadsheet"]
+  .site[data-build-date]
+  .ornament--head::before {
+  content: "Vol. " var(--build-volume) " \00b7  No. " var(--build-number) / "";
+}
+
+html[data-skin="broadsheet"] .site-title {
+  grid-row: 1;
+}
+
+html[data-skin="broadsheet"] .site-logout {
+  grid-row: 3;
+}
+
+html[data-skin="broadsheet"] .site-nav {
+  grid-row: 4;
 }
 
 html[data-skin="broadsheet"] .site-logout {
@@ -212,7 +277,7 @@ html[data-skin="broadsheet"] .site .site-nav-link {
 }
 
 html[data-skin="broadsheet"] .site .site-nav-link:hover {
-  border-bottom-color: var(--s-ink-2);
+  border-bottom-color: var(--s-ink);
 }
 
 html[data-skin="broadsheet"] .site .site-nav-link[aria-current] {
@@ -276,7 +341,6 @@ html[data-skin="broadsheet"] .items[data-latest]::before {
   padding: 0.25rem 0;
   border-top: var(--s-hair);
   border-bottom: var(--s-hair);
-  color: var(--s-ink-2);
   font-size: 1.0625rem;
   line-height: 1.2;
   content: "Latest entry " attr(data-latest) " \00a0\00b7\00a0  "
@@ -344,7 +408,6 @@ html[data-skin="broadsheet"] .page--posts .item-link::after,
 html[data-skin="broadsheet"] .page--projects .item-link::after {
   display: block;
   margin-top: 0.25rem;
-  color: var(--s-ink-2);
   content: attr(data-host) / "";
   font-family: var(--s-text);
   font-size: 1rem;
@@ -366,7 +429,6 @@ html[data-skin="broadsheet"] .item-lede {
 html[data-skin="broadsheet"] .item-meta {
   order: 2;
   margin: 0 0 0.5rem;
-  color: var(--s-ink-2);
   font-size: 1rem;
   line-height: 1.25;
   text-align: center;
@@ -457,14 +519,21 @@ html[data-skin="broadsheet"] .about-bio > p:first-child::first-letter {
   line-height: 0.85;
 }
 
+html[data-skin="broadsheet"]
+  .page:not(.page--projects)
+  .item:first-child
+  .item-text::first-line,
+html[data-skin="broadsheet"] .about-bio > p:first-child::first-line {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+}
+
 /* About */
 
 html[data-skin="broadsheet"] .page--about[data-state="ready"] {
   display: grid;
   gap: 1rem;
   width: 100%;
-  max-width: 56rem;
-  margin: 0 auto;
 }
 
 html[data-skin="broadsheet"] .page--about .page-head {
@@ -481,9 +550,7 @@ html[data-skin="broadsheet"] .page--about .page-summary {
 }
 
 html[data-skin="broadsheet"] .about-picture {
-  justify-self: center;
-  width: 14rem;
-  max-width: 100%;
+  align-self: start;
   padding: 3px;
   border: var(--s-hair);
 }
@@ -491,6 +558,8 @@ html[data-skin="broadsheet"] .about-picture {
 html[data-skin="broadsheet"] .about-picture-img {
   display: block;
   width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
   filter: grayscale(1) contrast(1.15);
 }
 
@@ -541,31 +610,96 @@ html[data-skin="broadsheet"] .about-bio :is(th, td) {
   border: var(--s-hair);
 }
 
+/* The links are a boxed notice, as among the small ads. */
 html[data-skin="broadsheet"] .about-links {
-  display: flex;
-  flex-wrap: wrap;
   order: 1;
-  justify-content: center;
-  gap: 0 1.5rem;
   margin: 0;
-  padding: 0.25rem 0;
-  border-top: var(--s-hair);
-  border-bottom: var(--s-hair);
-  font-size: 1.0625rem;
+  padding: 0.5rem 0.875rem 0.375rem;
+  border: var(--s-double);
   list-style: none;
 }
 
-html[data-skin="broadsheet"] .about-links .link::after {
-  content: " \2014  " attr(data-host) / "";
+html[data-skin="broadsheet"] .about-links::before {
+  display: block;
+  padding-bottom: 0.25rem;
+  border-bottom: var(--s-hair);
+  content: "Directory" / "";
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  text-align: center;
 }
 
-/* 404 and error page */
+html[data-skin="broadsheet"] .about-link + .about-link {
+  border-top: var(--s-hair);
+}
+
+/* Name, a row of dots, the host. */
+html[data-skin="broadsheet"] .site .about-links .link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+html[data-skin="broadsheet"] .about-links .link::before {
+  flex: 1 1 1rem;
+  order: 1;
+  border-bottom: 1px dotted var(--s-ink);
+  content: "" / "";
+}
+
+html[data-skin="broadsheet"] .about-links .link::after {
+  order: 2;
+  content: attr(data-host) / "";
+  font-family: var(--s-text);
+  font-size: 1.0625rem;
+}
+
+/* The closing rule of a page: thick in the middle, thin at the ends. */
+html[data-skin="broadsheet"] .ornament--page-bottom {
+  display: block;
+  order: 2;
+  width: min(18rem, 60%);
+  height: 5px;
+  margin: 1.5rem auto 0;
+  background: var(--s-ink);
+  clip-path: polygon(0 45%, 50% 0, 100% 45%, 100% 55%, 50% 100%, 0 55%);
+}
+
+/* 404 and error page: a boxed correction in the middle of the sheet */
+
+html[data-skin="broadsheet"] .page--not-found,
+html[data-skin="broadsheet"] .page--error {
+  width: min(100%, 44rem);
+  margin: auto;
+  padding: 1rem 1.25rem 1.5rem;
+  border: var(--s-double);
+}
+
+html[data-skin="broadsheet"] .page--not-found .ornament--page-top,
+html[data-skin="broadsheet"] .page--error .ornament--page-top {
+  display: block;
+  padding-bottom: 0.25rem;
+  border-bottom: var(--s-hair);
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+html[data-skin="broadsheet"] .page--not-found .ornament--page-top::before,
+html[data-skin="broadsheet"] .page--error .ornament--page-top::before {
+  content: "Erratum" / "";
+}
 
 html[data-skin="broadsheet"] .page--not-found .page-title,
 html[data-skin="broadsheet"] .page--error .page-title {
   display: block;
-  padding: 2rem 0 1rem;
-  border-bottom: var(--s-double);
+  padding: 1.25rem 0 0;
   font-family: var(--s-display);
   font-size: clamp(2.25rem, 6vw, 3.5rem);
   font-variant-caps: normal;
@@ -582,8 +716,8 @@ html[data-skin="broadsheet"] .page--error .page-title::after {
 }
 
 html[data-skin="broadsheet"] .page-action {
-  margin: 1rem 0;
-  font-size: 1.125rem;
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
   text-align: center;
 }
 
@@ -602,7 +736,6 @@ html[data-skin="broadsheet"] .page-status--error {
 }
 
 html[data-skin="broadsheet"] .page-status--error::before {
-  color: var(--s-mark);
   content: "Erratum. " / "";
   font-style: normal;
   font-variant-caps: small-caps;
@@ -655,7 +788,7 @@ html[data-skin="broadsheet"] .ornament--foot::before {
 /* With the picker, the footer is a thin bar at the foot of the sheet. */
 html[data-skin="broadsheet"] .site-foot:has(.skin-picker-button) {
   padding: 0.25rem 0;
-  background: var(--s-paper);
+  background: var(--s-sheet);
   backdrop-filter: none;
 }
 
@@ -789,7 +922,7 @@ html[data-skin="broadsheet"] .site .skin-picker-link {
 html[data-skin="broadsheet"] .skin-picker-link::after {
   flex: 1 1 1rem;
   order: 1;
-  border-bottom: 1px dotted var(--s-ink-2);
+  border-bottom: 1px dotted var(--s-ink);
   content: "" / "";
 }
 
@@ -817,7 +950,9 @@ html[data-skin="broadsheet"] .skin-picker-link[aria-current] .skin-picker-name::
 
 /* Below 48em, the logout button has a row of its own, which scrolls away too. */
 html[data-skin="broadsheet"] .site-head:has(.site-logout) {
-  top: calc(-4px - 3rem - var(--s-title-size));
+  top: calc(
+    -4px - 3rem - var(--s-title-size) - var(--s-edition-height)
+  );
 }
 
 html[data-skin="broadsheet"]
@@ -840,7 +975,9 @@ html[data-skin="broadsheet"]
   }
 
   html[data-skin="broadsheet"] .site-head:has(.site-logout) {
-    top: calc(-4px - 1.25rem - var(--s-title-size));
+    top: calc(
+      -4px - 1.25rem - var(--s-title-size) - var(--s-edition-height)
+    );
   }
 
   html[data-skin="broadsheet"]
@@ -863,27 +1000,97 @@ html[data-skin="broadsheet"]
     padding: 0 1rem;
   }
 
+  html[data-skin="broadsheet"] .site[data-build-date] .site-head::before {
+    justify-self: center;
+  }
+
+  html[data-skin="broadsheet"] .site[data-build-date] .ornament--head::after {
+    content: "Price: free" / "";
+  }
+
+  /* The stories run down one column and then down the next. The columns touch,
+     so that the rules between the stories meet the rules between the columns. */
   html[data-skin="broadsheet"] .items {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: block;
+    columns: 2;
+    column-gap: 0;
+    column-rule: var(--s-hair);
+  }
+
+  html[data-skin="broadsheet"] .items::before {
+    display: block;
+    column-span: all;
   }
 
   html[data-skin="broadsheet"] .item {
-    padding: 1rem 0.875rem 1.25rem;
+    break-inside: avoid;
+    padding: 1rem 0.875rem 0;
   }
 
-  html[data-skin="broadsheet"] .item-text,
-  html[data-skin="broadsheet"] .about-bio p {
+  html[data-skin="broadsheet"] .item + .item {
+    border-top: 0;
+  }
+
+  /* The rule at the end of a story. */
+  html[data-skin="broadsheet"] .ornament--item-bottom {
+    display: block;
+    order: 5;
+    margin: 1.25rem -0.875rem 0;
+    border-top: var(--s-hair);
+  }
+
+  /* A reading of 6 lines or more may run on in the next column, as in a real
+     paper. This levels the columns. The headline, the dateline and 3 lines stay
+     together, and the part in the next column keeps its space at the top. */
+  html[data-skin="broadsheet"] .page--readings .item {
+    box-decoration-break: clone;
+    break-inside: auto;
+    orphans: 3;
+    widows: 3;
+  }
+
+  html[data-skin="broadsheet"] .item-title,
+  html[data-skin="broadsheet"] .item-meta {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  html[data-skin="broadsheet"] .item-text {
     text-align: justify;
   }
 
-  html[data-skin="broadsheet"] .page:not(.page--projects) .item:first-child {
-    grid-column: 1 / -1;
+  /* The lead story, and a new lead after each 11 stories. A lead closes the
+     columns above it, so a reader never has to scroll back a whole page. */
+  html[data-skin="broadsheet"]
+    .page:not(.page--projects)
+    .item:nth-child(12n + 1) {
+    column-span: all;
+  }
+
+  html[data-skin="broadsheet"]
+    .page:not(.page--projects)
+    .item:nth-child(12n + 13) {
+    margin-top: 1rem;
+    border-top: var(--s-double);
+  }
+
+  html[data-skin="broadsheet"]
+    .page:not(.page--projects)
+    .item:nth-child(12n + 13)
+    .item-title {
+    font-family: var(--s-display);
+    font-size: 2rem;
+    font-style: normal;
+    font-variant-caps: normal;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.1;
   }
 
   /* A short lead story is one block, a long one runs in columns. */
   html[data-skin="broadsheet"]
     .page:not(.page--projects)
-    .item:first-child
+    .item:nth-child(12n + 1)
     .item-text {
     align-self: center;
     max-width: 44rem;
@@ -891,8 +1098,8 @@ html[data-skin="broadsheet"]
   }
 
   html[data-skin="broadsheet"]
-    .page
-    .item:first-child[data-length="long"]
+    .page:not(.page--projects)
+    .item:nth-child(12n + 1)[data-length="long"]
     .item-text {
     align-self: stretch;
     max-width: none;
@@ -903,8 +1110,11 @@ html[data-skin="broadsheet"]
   }
 
   html[data-skin="broadsheet"] .page--projects .item {
-    border-top: 0;
-    padding: 1.25rem 1.25rem 1.5rem;
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  html[data-skin="broadsheet"] .page--projects .ornament--item-bottom {
+    margin: 1.5rem -1.25rem 0;
   }
 
   html[data-skin="broadsheet"] .page--projects .item-title {
@@ -921,83 +1131,56 @@ html[data-skin="broadsheet"]
     text-align: left;
   }
 
-  html[data-skin="broadsheet"] .page--projects .item:nth-child(n + 3) {
-    border-top: var(--s-hair);
-  }
-
-  html[data-skin="broadsheet"] .page--projects .item:nth-child(even) {
-    border-left: var(--s-hair);
-  }
-
   html[data-skin="broadsheet"] .page--about[data-state="ready"] {
-    grid-template-columns: 18rem minmax(0, 1fr);
-    column-gap: 1.75rem;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto auto 1fr auto;
+    gap: 1.25rem 2.5rem;
   }
 
   html[data-skin="broadsheet"] .page--about .page-head,
-  html[data-skin="broadsheet"] .page--about .about-links {
+  html[data-skin="broadsheet"] .page--about .ornament--page-bottom {
     grid-column: 1 / -1;
   }
 
   html[data-skin="broadsheet"] .about-picture {
+    grid-row: 2 / span 2;
     width: 100%;
   }
 
   html[data-skin="broadsheet"] .about-bio {
-    font-size: 1.3125rem;
+    font-size: 1.5rem;
+    line-height: 1.4;
   }
-}
 
-@media (min-width: 48em) and (max-width: 63.99em) {
-  html[data-skin="broadsheet"]
-    .page:not(.page--projects)
-    .item:nth-child(2n + 3) {
-    border-left: var(--s-hair);
+  html[data-skin="broadsheet"] .about-links {
+    align-self: end;
   }
 }
 
 @media (min-width: 64em) {
   html[data-skin="broadsheet"] .page:not(.page--projects) .items {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    columns: 3;
   }
 
   html[data-skin="broadsheet"]
     .page:not(.page--projects)
-    .item:nth-child(3n + 3),
-  html[data-skin="broadsheet"]
-    .page:not(.page--projects)
-    .item:nth-child(3n + 4) {
-    border-left: var(--s-hair);
-  }
-
-  html[data-skin="broadsheet"]
-    .page
-    .item:first-child[data-length="long"]
+    .item:nth-child(12n + 1)[data-length="long"]
     .item-text {
     columns: 3;
   }
 
-  /* A printer's ornament fills the cells that the last row leaves empty. */
-  html[data-skin="broadsheet"] .page:not(.page--projects) .items::after {
+  /* The posts are all about as long as each other. If the last row has room for
+     one more, a printer's ornament takes the place, so that the columns end
+     level. */
+  html[data-skin="broadsheet"]
+    .page--posts
+    .items:has(> .item:nth-child(3n):last-child)::after {
     display: grid;
     place-content: center;
-    border-top: var(--s-hair);
-    border-left: var(--s-hair);
+    height: 14rem;
+    break-inside: avoid;
     content: "\2766" / "";
-    font-size: 2.5rem;
-  }
-
-  html[data-skin="broadsheet"]
-    .page:not(.page--projects)
-    .items:has(> .item:nth-child(3n + 2):last-child)::after {
-    grid-column: span 2;
-  }
-
-  html[data-skin="broadsheet"]
-    .page:not(.page--projects)
-    .items:has(> .item:nth-child(3n + 1):last-child)::after,
-  html[data-skin="broadsheet"] .items[data-count="0"]::after {
-    display: none;
+    font-size: 3rem;
   }
 }
 

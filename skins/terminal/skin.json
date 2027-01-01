@@ -1,7 +1,7 @@
 {
   "contract": 1,
   "id": "terminal",
-  "name": "Green phosphor terminal",
+  "name": "Phosphor terminal",
   "era": "Before the web",
   "year": 1983,
   "modes": ["light", "dark"],

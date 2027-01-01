@@ -5,6 +5,7 @@
   "era": "Before the web",
   "year": 1983,
   "modes": ["light", "dark"],
+  "looks": ["green", "amber"],
   "status": "draft",
   "fonts": [
     {

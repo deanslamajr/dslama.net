@@ -39,6 +39,7 @@ beforeEach(() => {
   root.removeAttribute('data-skin');
   root.removeAttribute('data-mode');
   root.removeAttribute('data-modes');
+  root.removeAttribute('data-look');
   mockSystem('light');
 });
 
@@ -118,6 +119,47 @@ it('forces the mode of a one-mode skin and keeps the stored choice', () => {
 it('uses the first mode of the skin without a choice or a system setting', () => {
   mockSystem(null);
   expect(run().mode).toBe('light');
+});
+
+describe('the look', () => {
+  const look = (url?: string) => {
+    document.head.innerHTML = '';
+    run(url);
+    return root.dataset.look;
+  };
+
+  it.each(['light', 'dark'] as const)(
+    'is the default one in a %s system without a choice, and stores nothing',
+    system => {
+      mockSystem(system);
+      expect(look()).toBe('default');
+      expect(window.localStorage.getItem('look')).toBeNull();
+    }
+  );
+
+  it('keeps the stored look when the system setting changes', () => {
+    window.localStorage.setItem('themeMode', 'dark');
+    window.localStorage.setItem('look', 'alternate');
+    expect(look()).toBe('alternate');
+    mockSystem('dark');
+    expect(look()).toBe('alternate');
+    expect(look('/?skin=test-dark')).toBe('alternate');
+  });
+
+  it('comes from a mode that was stored before the look existed', () => {
+    window.localStorage.setItem('themeMode', 'dark');
+    expect(look()).toBe('alternate');
+    mockSystem('dark');
+    expect(look()).toBe('alternate');
+
+    window.localStorage.removeItem('look');
+    expect(look()).toBe('default');
+  });
+
+  it('ignores an unknown stored look', () => {
+    window.localStorage.setItem('look', 'amber');
+    expect(look()).toBe('default');
+  });
 });
 
 it('still works when storage throws', () => {

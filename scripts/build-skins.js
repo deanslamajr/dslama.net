@@ -59,14 +59,26 @@ const FIELD_RULES = {
     'must be plain text of 400 characters or fewer, without HTML',
   ],
 };
+// A skin can leave these out.
+const OPTIONAL_FIELD_RULES = {
+  looks: [
+    (value, skin) =>
+      Array.isArray(value) &&
+      value.length === 2 &&
+      value.every(name => isText(name) && name.length <= 20) &&
+      Array.isArray(skin.modes) &&
+      skin.modes.length === 2,
+    'must be two names of 1 to 20 characters, in a skin with two modes',
+  ],
+};
 const FONT_FIELDS = ['family', 'file', 'weight', 'style', 'license'];
 
-const checkFields = (value, fields, prefix) => [
+const checkFields = (value, fields, prefix, optional = []) => [
   ...fields
     .filter(field => !(field in value))
     .map(field => `${prefix}"${field}" is missing`),
   ...Object.keys(value)
-    .filter(field => !fields.includes(field))
+    .filter(field => !fields.includes(field) && !optional.includes(field))
     .map(field => `${prefix}"${field}" is not an allowed field`),
 ];
 
@@ -100,12 +112,19 @@ const readSkin = skinDir => {
   }
   if (!isObject(skin)) return { problems: ['skin.json must hold an object'] };
 
-  const problems = checkFields(skin, Object.keys(FIELD_RULES), '');
-  Object.entries(FIELD_RULES).forEach(([field, [isValid, rule]]) => {
-    if (field in skin && !isValid(skin[field])) {
-      problems.push(`"${field}" ${rule}`);
+  const problems = checkFields(
+    skin,
+    Object.keys(FIELD_RULES),
+    '',
+    Object.keys(OPTIONAL_FIELD_RULES)
+  );
+  Object.entries({ ...FIELD_RULES, ...OPTIONAL_FIELD_RULES }).forEach(
+    ([field, [isValid, rule]]) => {
+      if (field in skin && !isValid(skin[field], skin)) {
+        problems.push(`"${field}" ${rule}`);
+      }
     }
-  });
+  );
   if (isText(skin.id) && skin.id !== folder) {
     problems.push(`"id" is "${skin.id}" but the folder is "${folder}"`);
   }
@@ -186,12 +205,12 @@ const buildSkins = ({
             fs.readFileSync(path.join(source, file))
           )
         );
-      const { id, name, era, year, modes, status } = skin;
+      const { id, name, era, year, modes, looks, status } = skin;
       const stylesheet = versionedUrl(
         `/skins/${id}/skin.css`,
         outputs.get(path.join(folder, 'skin.css'))
       );
-      return { id, name, era, year, modes, status, stylesheet };
+      return { id, name, era, year, modes, looks, status, stylesheet };
     })
     .sort((a, b) => a.year - b.year || a.id.localeCompare(b.id));
 

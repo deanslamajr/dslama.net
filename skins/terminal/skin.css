@@ -1,6 +1,6 @@
 /*
- * Green phosphor terminal, 1983. One color on a black tube, one size of one
- * bitmap font, in a screen of 80 columns. Each page is the output of a command.
+ * Phosphor terminal, 1983. One color on a black tube, one size of one bitmap
+ * font, in a screen of 80 columns. Each page is the output of a command.
  * Brightness and inverse video carry the hierarchy, never weight or size.
  *
  * Every content has two lines. The second has an empty text for screen readers,
@@ -55,9 +55,8 @@ html[data-skin="terminal"] {
   /* The columns of a listing: the date, then the host. */
   --s-date: 12ch;
   --s-host: 20ch;
-  /* The width of the screen and the distance to the edge of the window. */
+  /* The width of the screen. */
   --s-screen: 100%;
-  --s-bezel: 0rem;
   --s-head-height: 2.5rem;
   --s-foot-height: 2rem;
 
@@ -114,7 +113,6 @@ html[data-skin="terminal"] .site {
   width: var(--s-screen);
   min-height: 100vh;
   margin: 0 auto;
-  padding: var(--s-bezel) 0;
   background: var(--s-bg);
   color: var(--s-fg);
   counter-reset: terminal-count;
@@ -534,7 +532,7 @@ html[data-skin="terminal"] .page-keys-switch {
 
 html[data-skin="terminal"] .ornament--site-top {
   position: fixed;
-  inset: var(--s-bezel) 0;
+  inset: 0;
   z-index: 10;
   display: block;
   width: var(--s-screen);
@@ -1221,18 +1219,19 @@ html[data-skin="terminal"] .ornament--busy::before {
 
 @media (min-width: 43em) {
   html[data-skin="terminal"] {
-    --s-side: 1.5rem;
+    /* The bars fill a window without a case, and the text keeps 80 columns. */
+    --s-side: max(1.5rem, 50% - 20rem);
   }
 
   html[data-skin="terminal"] .site-head {
-    top: var(--s-bezel);
+    top: 0;
     display: flex;
     gap: 3ch;
   }
 
   html[data-skin="terminal"]
     .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
-    top: var(--s-bezel);
+    top: 0;
   }
 
   html[data-skin="terminal"] .site-nav-list {
@@ -1353,17 +1352,44 @@ html[data-skin="terminal"] .ornament--busy::before {
   }
 }
 
-/* 16. From 50em: the screen sits in a monitor. The shadows of the fixed layer
-   are the case and the dark room, so that the page scrolls behind them. They
-   end just past the window, or they would hide a screenshot of the whole page. */
+/* 16. From 64em: larger letters */
 
-@media (min-width: 50em) {
+@media (min-width: 64em) {
+  html[data-skin="terminal"] {
+    --s-side: max(1.5rem, 50% - 24rem);
+    --s-line: 1.75rem;
+    --s-head-height: 3rem;
+  }
+
+  html[data-skin="terminal"] .site {
+    font-size: 1.5rem;
+  }
+
+  html[data-skin="terminal"] .about-picture {
+    width: 18rem;
+  }
+}
+
+/*
+ * 17. The screen sits in a monitor, if the window is wide and high enough. A
+ * phone on its side is at most about 440px high, and a tablet on its side is
+ * 650px or more.
+ *
+ * The case is part of what it covers: each bar holds its edge of the case, and
+ * the site holds the two sides. A fixed frame over the page does not work on a
+ * phone. While its toolbars move, a fixed layer is some frames late, and the
+ * page shows next to it.
+ */
+
+@media (min-width: 50em) and (min-height: 40em) {
   html[data-skin="terminal"] {
     --s-screen: 43rem;
-    --s-bezel: 1.5rem;
+    --s-side: 1.5rem;
     --s-head-height: 4rem;
     --s-foot-height: 3.5rem;
     --s-room: #0b0d0c;
+    --s-case: #222723;
+    --s-edge: #3b423c;
 
     background: var(--s-room);
     scrollbar-color: #3a403b var(--s-room);
@@ -1373,26 +1399,75 @@ html[data-skin="terminal"] .ornament--busy::before {
     background: var(--s-room);
   }
 
-  html[data-skin="terminal"] .site-foot {
-    bottom: var(--s-bezel);
+  /* The sides of the case, from the top to the end of the page */
+  html[data-skin="terminal"] .site::before {
+    position: absolute;
+    inset: 0 calc(-1.125rem - 1px);
+    background: linear-gradient(
+      to right,
+      var(--s-edge) 1px,
+      var(--s-case) 1px calc(1.125rem + 1px),
+      #050605 calc(1.125rem + 1px) calc(1.125rem + 3px),
+      transparent calc(1.125rem + 3px) calc(100% - 1.125rem - 3px),
+      #050605 calc(100% - 1.125rem - 3px) calc(100% - 1.125rem - 1px),
+      var(--s-case) calc(100% - 1.125rem - 1px) calc(100% - 1px),
+      var(--s-edge) calc(100% - 1px)
+    );
+    content: "";
+    content: "" / "";
+    pointer-events: none;
   }
 
-  html[data-skin="terminal"] .ornament--site-top {
-    border-radius: 1rem;
+  /* The shadows are copies of the bar. They cover the page where a phone shows
+     more of it than the bar knows of. */
+  html[data-skin="terminal"] .site-head {
+    padding-top: 1.5rem;
+    box-shadow: 0 -4rem var(--s-room);
+  }
+
+  html[data-skin="terminal"] .site-foot {
+    min-height: 3.5rem;
+    padding-bottom: 1.5rem;
     box-shadow:
-      inset 0 0 0 1px rgba(0, 0, 0, 0.6),
-      inset 0 0 2rem rgba(0, 0, 0, 0.3),
-      0 0 0 2px #050605,
-      0 0 0 1.0625rem #222723,
-      0 0 0 1.125rem #3b423c,
-      0 0 0 1.75rem var(--s-room);
+      0 3.5rem var(--s-room),
+      0 7rem var(--s-room);
+  }
+
+  /* One end of the case with its two corners. The shape goes on past the bar,
+     and the clip cuts it off at the edge of the bar. */
+  html[data-skin="terminal"] .site-head::before,
+  html[data-skin="terminal"] .site-foot::after {
+    position: absolute;
+    right: -1.125rem;
+    left: -1.125rem;
+    height: calc(100% + 2rem);
+    border: 1.125rem solid var(--s-case);
+    border-radius: 2.125rem;
+    box-shadow:
+      inset 0 0 0 2px #050605,
+      0 0 0 1px var(--s-edge),
+      0 0 0 2rem var(--s-room);
+    content: "";
+    content: "" / "";
+    pointer-events: none;
+  }
+
+  html[data-skin="terminal"] .site-head::before {
+    top: 0.375rem;
+    clip-path: inset(-0.375rem -2rem 2.375rem);
+  }
+
+  html[data-skin="terminal"] .site-foot::after {
+    bottom: 0.375rem;
+    clip-path: inset(2.375rem -2rem -0.375rem);
   }
 
   /* The power lamp */
-  html[data-skin="terminal"] .ornament--site-top::after {
+  html[data-skin="terminal"] .site-foot::before {
     position: absolute;
     right: 1.5rem;
-    bottom: -0.75rem;
+    bottom: 0.75rem;
+    z-index: 1;
     width: 0.75rem;
     height: 0.25rem;
     background: var(--s-fg);
@@ -1400,22 +1475,18 @@ html[data-skin="terminal"] .ornament--busy::before {
     content: "";
     content: "" / "";
   }
+
+  html[data-skin="terminal"] .ornament--site-top {
+    inset: 1.5rem 0;
+    border-radius: 1rem;
+    box-shadow: inset 0 0 2rem rgba(0, 0, 0, 0.3);
+  }
 }
 
-/* 17. From 64em: a larger screen, with larger letters */
-
-@media (min-width: 64em) {
+@media (min-width: 64em) and (min-height: 40em) {
   html[data-skin="terminal"] {
     --s-screen: 51rem;
-    --s-line: 1.75rem;
-  }
-
-  html[data-skin="terminal"] .site {
-    font-size: 1.5rem;
-  }
-
-  html[data-skin="terminal"] .about-picture {
-    width: 18rem;
+    --s-head-height: 4.5rem;
   }
 }
 

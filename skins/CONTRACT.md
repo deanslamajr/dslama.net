@@ -81,7 +81,7 @@ Rules for the HTML blocks in this file:
               <div class="skin-picker-group" data-era="Before the web">
                 <p class="skin-picker-era" id="skin-picker-era-1">Before the web</p>
                 <ul class="skin-picker-list" data-count="1" aria-labelledby="skin-picker-era-1" style="--n:1">
-                  <li class="skin-picker-item" data-era="Before the web" data-year="1983" style="--i:0"><a class="skin-picker-link" href="?skin=terminal" data-kind="skin" data-skin-id="terminal"><span class="skin-picker-name">Green phosphor terminal</span> <span class="skin-picker-year">1983</span></a></li>
+                  <li class="skin-picker-item" data-era="Before the web" data-year="1983" style="--i:0"><a class="skin-picker-link" href="?skin=terminal" data-kind="skin" data-skin-id="terminal"><span class="skin-picker-name">Phosphor terminal</span> <span class="skin-picker-year">1983</span></a></li>
                 </ul>
               </div>
               …
@@ -657,7 +657,7 @@ A skin is the folder `skins/<id>/` with three things: `skin.json`, `skin.css` an
 {
   "contract": 1,
   "id": "terminal",
-  "name": "Green phosphor terminal",
+  "name": "Phosphor terminal",
   "era": "Before the web",
   "year": 1984,
   "modes": ["dark"],
@@ -722,7 +722,7 @@ All nine fields are required. No other field is allowed in version 1.
 
 Four skins were checked on paper against this contract. Each entry says how the genre moves are reached with CSS only, and what is out of reach.
 
-### 13.1 Green phosphor terminal
+### 13.1 Phosphor terminal
 
 - One self-hosted monospace font on `.site`, one color on black. Both modes are dark: one is green and one is amber. With `prefers-color-scheme`, a skin can tell the mode of the system setting from the other one, so green can be the first color that every visitor sees.
 - An entry count in the footer: a counter that starts on `.site` and that each `.item` increments. The footer comes after `main`, so it holds the total.

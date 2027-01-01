@@ -1216,7 +1216,7 @@ html[data-skin="broadsheet"]
   }
 
   html[data-skin="broadsheet"] .item-text {
-    hyphenate-limit-chars: 7 3 3;
+    hyphenate-limit-chars: 6 2 3;
     hyphens: auto;
     text-align: justify;
   }

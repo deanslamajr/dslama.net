@@ -586,7 +586,7 @@ html[data-skin="plain"] .page--about .page-summary::before {
 }
 
 /* An image in eight colors and the dots between them. The ornament is an
-   ordered pattern of 4 by 4 dots, and the contrast makes each dot full or
+   ordered pattern of 4 by 4 dots, and the contrast makes most dots full or
    empty in red, green and blue. */
 html[data-skin="plain"] .about-picture {
   position: relative;
@@ -595,13 +595,13 @@ html[data-skin="plain"] .about-picture {
   max-width: 100%;
   overflow: hidden;
   border: 1px solid var(--s-text);
-  filter: contrast(4);
+  filter: contrast(3);
 }
 
 html[data-skin="plain"] .about-picture-img {
   display: block;
   width: 100%;
-  filter: brightness(1.25) saturate(1.25);
+  filter: brightness(1.4) saturate(2.2);
 }
 
 html[data-skin="plain"] .about-picture::after {

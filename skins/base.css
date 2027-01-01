@@ -173,6 +173,20 @@
   }
 }
 
+/* The switch for the page keys, at the end of the panel. The browser paints a
+   button light grey, which the color of a dark skin is not readable on. */
+:where(.page-keys-switch) {
+  display: block;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  background: none;
+  border: 0;
+  border-top: 1px solid;
+  cursor: pointer;
+  text-align: start;
+}
+
 /* An old browser shows the panel all the time. Keep it in the bar, and low. */
 @supports not selector(:popover-open) {
   :where(.skin-picker-panel) {

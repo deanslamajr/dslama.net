@@ -5,6 +5,7 @@ import { buildEdition } from '../../edition';
 import { Navbar } from '../navbar';
 import { cssVars } from './cssVars';
 import { Ornament } from './Ornament';
+import { PageKeys } from './PageKeys';
 import { SkinPicker } from './SkinPicker';
 import { PageName } from './types';
 
@@ -35,6 +36,7 @@ export const SiteShell: React.FC<SiteShellProps> = ({
     data-title={siteTitle}
     data-build-date={buildEdition?.date}
     style={editionVars}>
+    <PageKeys pageName={pageName} />
     <a className="skip-link" href="#main">
       Skip to content
     </a>

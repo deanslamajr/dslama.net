@@ -182,5 +182,7 @@ it('picks another skin at random', () => {
 it('has no step buttons for one skin', () => {
   useSkins('house', [SKINS[3]]);
   renderNav();
-  expect(screen.getAllByRole('button')).toEqual([button('skin House')]);
+  expect(
+    screen.queryByRole('button', { name: /(previous|next|random) skin/ })
+  ).toBeNull();
 });

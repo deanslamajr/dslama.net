@@ -28,7 +28,7 @@ Rules for the HTML blocks in this file:
 ## 2. The site shell
 
 ```html
-<html lang="en" data-skin="house" data-mode="light" data-modes="2">
+<html lang="en" data-skin="house" data-mode="light" data-modes="2" data-look="default">
   <head>…</head>
   <body>
     <!-- the Next.js root element is here. It is not part of the contract. -->
@@ -107,6 +107,7 @@ Rules for the HTML blocks in this file:
 Notes on the shell:
 
 - `data-skin` holds the id of the active skin. `data-mode` holds `light` or `dark`. `data-modes` holds the number of modes that the active skin declares. All three are present before the first paint. When the active skin declares one mode, `data-mode` holds that mode.
+- `data-look` holds `default` or `alternate`, and it is present before the first paint too. Section 5.2 says what it is for.
 - Next.js puts its root element between `body` and `.site`. A skin never selects it and never uses a child combinator (`>`) between `body` and `.site`.
 - `data-page` on `.site` repeats `data-page` of `main`, so that a skin can style the head and the footer per page.
 - `data-build-date` and the three `--build-` properties hold the day of the build as an edition of a newspaper (section 7.5).
@@ -424,6 +425,9 @@ On the 404 page and the error page, no nav link has `aria-current`.
 - `.mode-toggle-icon` is empty. A skin can draw an icon on it. A skin that draws an icon can hide `.mode-toggle-label` from view with the method in section 11.
 - If the active skin declares one mode, the app does not render the toggle. A skin does not handle that case. The HTML from the server holds the toggle until the app starts, so `base.css` hides it while `data-modes` is `1`.
 - A skin with both modes never hides the toggle.
+- `data-look` on `html` is for a skin whose two modes are not a light and a dark one, such as a green and an amber screen. It is `default` for a visitor who never used the toggle, in a light and in a dark system. Each use of the toggle changes it to the other value, in every skin, together with `data-mode`. Only the toggle changes it: a change of the system setting does not, and neither does a change of the skin. Such a skin styles `html[data-skin="<id>"][data-look="alternate"]` and does not read `data-mode`. A skin with a light and a dark mode ignores `data-look`.
+- The browser remembers the look apart from the mode. A visitor who chose a mode before the look existed gets `alternate` if that mode differs from the system setting at the next visit.
+- A skin can name its two looks with `looks` in `skin.json`. The toggle then has the accessible name `switch to <name>`, and `.mode-toggle-label` holds the name. Before the app starts, both hold the words for light and dark, so a skin that shows the name in the toggle draws it with `content`.
 
 ### 5.3 The logout button
 
@@ -515,6 +519,7 @@ The names are flat. A modifier uses two hyphens. No name depends on a skin.
 | --- | --- | --- |
 | `data-skin` | `html` | The id of the active skin |
 | `data-mode` | `html` | `light` or `dark` |
+| `data-look` | `html` | `default` or `alternate`: whether the visitor changed the look with the toggle (section 5.2) |
 | `data-modes` | `html` | `1` or `2`: the number of modes that the active skin declares |
 | `data-page` | `.site`, `main`, each `.site-nav-link` | `about`, `posts`, `projects`, `readings`, `not-found`, `error`. On a nav link, the page that the link opens |
 | `data-state` | `main` | `loading`, `error`, `ready` |
@@ -687,7 +692,13 @@ A skin is the folder `skins/<id>/` with three things: `skin.json`, `skin.css` an
 | `fonts` | array | One entry per font file in `assets/`, with `family`, `file`, `weight`, `style` and `license`. If the skin uses system fonts only, the array is empty |
 | `notes` | string | The liner notes: plain text, 400 characters or fewer, no HTML |
 
-All nine fields are required. No other field is allowed in version 1.
+All nine fields are required. One more field is optional:
+
+| Field | Type | Rule |
+| --- | --- | --- |
+| `looks` | array | Two names of 20 characters or fewer, for the default and the alternate look, for example `["green", "amber"]`. Only in a skin with two modes (section 5.2) |
+
+No other field is allowed in version 1.
 
 ## 11. Accessibility rules for every skin
 
@@ -724,14 +735,15 @@ Four skins were checked on paper against this contract. Each entry says how the 
 
 ### 13.1 Phosphor terminal
 
-- One self-hosted monospace font on `.site`, one color on black. Both modes are dark: one is green and one is amber. With `prefers-color-scheme`, a skin can tell the mode of the system setting from the other one, so green can be the first color that every visitor sees.
+- One self-hosted monospace font on `.site`, one color on black. Both modes are dark: one is green and one is amber. `data-look` tells them apart (section 5.2), so green is the first color that every visitor sees, and amber stays when the system setting changes.
 - An entry count in the footer: a counter that starts on `.site` and that each `.item` increments. The footer comes after `main`, so it holds the total.
 - Numbered menu keys: a counter on `.site-nav-item`, printed as `[1]` before each link. Items get line numbers the same way, or zero-padded with `counter(x, decimal-leading-zero)`.
 - Block cursor: `.site-title::after` or `ornament--head` as a solid block with a stepped blink, still under reduced motion. Prompts such as `> ` come from `::before` on `.page-title` and `.item-title`.
 - Scan lines and screen curve: `ornament--site-top` as a fixed overlay with a repeating gradient and `pointer-events: none`.
 - Dates in ISO form: `attr(datetime)` in a pseudo-element of `time`. Year separators: `li[data-first-of-year]::before` with `attr(data-year)`.
 - The numbers of the menu keys are true: the keys 1 to 4 open the pages (section 5.5).
-- Not reachable: text that types itself one character at a time for text of unknown length. A command line that accepts input. A real character grid for the Markdown bio (long words and images break it).
+- A page title that types itself out once: a stepped `clip-path` of whole `ch` units works for any short title in a font with one width.
+- Not reachable: text that types itself one character at a time for long text that wraps. A command line that accepts input. A real character grid for the Markdown bio (long words and images break it).
 
 ### 13.2 Free-host homepage, 1997
 
@@ -782,7 +794,7 @@ If a design session meets one of them, it goes to the ceiling log.
 1. Behavior: key shortcuts other than the page keys (section 5.5), typed input, a menu that opens, tabs, windows.
 2. Data that the pages do not have: visitor counts, today's date (only the day of the build), authors of posts, pictures per item, a "featured" flag.
 3. Moving an element to another branch of the tree, for example the newest posts in a sidebar on the about page.
-4. Per-character effects on text of unknown length.
+4. Per-character effects on text that wraps.
 5. The phone nav is four links in a row or a wrap. A drop-down menu, as the site has today on a phone, is not in the contract.
 
 ## 14. Changelog
@@ -798,5 +810,6 @@ If a design session meets one of them, it goes to the ceiling log.
 | 1 | 2027-01-01 | Section 7.5: added `data-build-date`, `--build-date`, `--build-volume` and `--build-number` on `.site` | The `broadsheet` skin needed an edition line under its nameplate, and no date of the paper itself was on the page | `house`: no change |
 | 1 | 2027-01-01 | Section 3.6: the summary of a project and the quote of a reading render as blocks. `.item-text` on a project is now a `div` that holds `p` elements (it was a `p`, which cannot hold a block). Inside `.item-text` there can be more than one `p`, and `br`, `a`, `code`, `pre`, `strong` and `em`. Added `item-subhead` and the value `text` of `data-kind`. `base.css` wraps code and drops the outer margins of the blocks | The stored texts hold HTML from an older version of the site, and every skin printed the tags | `house`: projects and readings changed on purpose, new references. About, posts and 404: no change |
 | 1 | 2027-01-01 | Section 5.5: the keys 1 to 4 open the four pages. Added `button.page-keys-switch` at the end of `.skin-picker-panel`, which turns the keys off, and its rule in `base.css` | The menu of the `terminal` skin has numbers, and they did nothing | `house`: no change |
+| 1 | 2027-01-01 | Section 5.2: added `data-look` on `html` and the optional field `looks` in `skin.json`, which names the two looks for the toggle | The `terminal` skin showed amber while the mode differed from the system setting, so a visitor who chose amber saw green after the system changed between light and dark. A screen reader heard "switch to dark mode" for a change from green to amber | `house` and `broadsheet`: no change |
 
 These entries keep version 1, because version 1 was not yet on the live site.

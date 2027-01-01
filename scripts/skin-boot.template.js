@@ -60,9 +60,26 @@
   var mode = stored === 'light' || stored === 'dark' ? stored : systemMode();
   if (skin.modes.indexOf(mode) === -1) mode = skin.modes[0];
 
+  // Only the toggle changes the look. A visitor who chose a mode before the
+  // look existed left the default look if that mode is not the system setting.
+  // Keep the answer, because the system setting can change before the next load.
+  var look = read('look');
+  if (look !== 'default' && look !== 'alternate') {
+    look = 'default';
+    if (stored === 'light' || stored === 'dark') {
+      if (stored !== systemMode()) look = 'alternate';
+      try {
+        window.localStorage.setItem('look', look);
+      } catch (error) {
+        // The next page load works it out again.
+      }
+    }
+  }
+
   root.setAttribute('data-skin', skin.id);
   root.setAttribute('data-mode', mode);
   root.setAttribute('data-modes', String(skin.modes.length));
+  root.setAttribute('data-look', look);
 
   var link = document.createElement('link');
   link.rel = 'stylesheet';

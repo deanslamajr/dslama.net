@@ -59,19 +59,20 @@ const LogoutButton: React.FC = () => {
 
 const ModeToggle: React.FC = () => {
   const { skin } = useSkin();
-  const { mode, toggle } = useThemeMode();
+  const { mode, look, toggle } = useThemeMode();
   if (!hasModeToggle(skin)) return null;
   const target = mode === 'dark' ? 'light' : 'dark';
+  const targetLook = skin.looks?.[look === 'default' ? 1 : 0];
 
   return (
     <button
       type="button"
       className="mode-toggle"
       data-target={target}
-      aria-label={`switch to ${target} mode`}
+      aria-label={`switch to ${targetLook ?? `${target} mode`}`}
       onClick={toggle}>
       <span className="mode-toggle-icon" aria-hidden="true" />
-      <span className="mode-toggle-label">{target}</span>
+      <span className="mode-toggle-label">{targetLook ?? target}</span>
     </button>
   );
 };

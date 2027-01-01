@@ -48,6 +48,11 @@ it('copies each skin and writes the same manifest for the site and the app', () 
   );
 });
 
+it('passes the names of the looks on to the app', () => {
+  changeSkin({ modes: ['light', 'dark'], looks: ['green', 'amber'] });
+  expect(buildSkins(dir.options).skins[0].looks).toEqual(['green', 'amber']);
+});
+
 it('works without base.css and copies it when it exists', () => {
   expect(buildSkins(dir.options).baseStylesheet).toBeNull();
 
@@ -107,6 +112,12 @@ describe('without drafts', () => {
 });
 
 it.each([
+  ['looks in a skin with one mode', { looks: ['a', 'b'] }, '"looks" must be'],
+  [
+    'one look',
+    { modes: ['light', 'dark'], looks: ['green'] },
+    '"looks" must be two names',
+  ],
   ['a folder that differs from the id', { id: 'other' }, '"id" is "other"'],
   ['an invalid id', { id: 'Test_Dark' }, '"id" must match'],
   ['an unknown mode', { modes: ['sepia'] }, '"modes" must be one of'],

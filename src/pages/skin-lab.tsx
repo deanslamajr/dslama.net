@@ -6,7 +6,9 @@ import styled from 'styled-components';
 import { orderSkins } from '../components/site/skinList';
 import {
   readShownMode,
+  storeLook,
   storeMode,
+  systemMode,
   ThemeMode,
 } from '../contexts/modePreference';
 import { useSkin } from '../contexts/Skin';
@@ -119,6 +121,7 @@ const SkinLab = (): React.JSX.Element => {
   // The frames read the stored mode when they load, so a change loads them again.
   const chooseMode = (next: ThemeMode) => {
     storeMode(next);
+    storeLook(next === systemMode() ? 'default' : 'alternate');
     setMode(next);
   };
 

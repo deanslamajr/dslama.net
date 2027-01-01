@@ -21,18 +21,19 @@ let changeSystem: (isDark: boolean) => void;
 
 const Probe = () => {
   setSkin = useSkin().setSkin;
-  const { mode, toggle } = useThemeMode();
+  const { mode, look, toggle } = useThemeMode();
   return (
-    <button type="button" onClick={toggle}>
+    <button type="button" data-probe-look={look} onClick={toggle}>
       {mode}
     </button>
   );
 };
 
 // The boot script sets the skin and the mode before React starts.
-const renderProbe = (skin: string, mode: string) => {
+const renderProbe = (skin: string, mode: string, look = 'default') => {
   dataset.skin = skin;
   dataset.mode = mode;
+  dataset.look = look;
   return render(
     <SkinProvider>
       <ThemeModeProvider>
@@ -109,6 +110,40 @@ it('follows a system change until the visitor chooses', () => {
   changeSystem(false);
   changeSystem(true);
   expectMode('light');
+});
+
+const expectLook = (look: string) => {
+  expect(screen.getByRole('button').dataset.probeLook).toBe(look);
+  expect(dataset.look).toBe(look);
+};
+
+it('changes the look with the toggle only', () => {
+  renderProbe('house', 'light');
+  changeSystem(true);
+  expectLook('default');
+  expect(window.localStorage.getItem('look')).toBeNull();
+
+  fireEvent.click(screen.getByRole('button'));
+  expectLook('alternate');
+  expect(window.localStorage.getItem('look')).toBe('alternate');
+
+  changeSystem(false);
+  changeSystem(true);
+  changeSkin('test-dark');
+  changeSkin('house');
+  expectLook('alternate');
+
+  fireEvent.click(screen.getByRole('button'));
+  expectLook('default');
+  expect(window.localStorage.getItem('look')).toBe('default');
+});
+
+it('keeps the look of the boot script, also where it equals the system setting', () => {
+  renderProbe('house', 'dark', 'alternate');
+  changeSystem(true);
+  expectLook('alternate');
+  fireEvent.click(screen.getByRole('button'));
+  expectLook('default');
 });
 
 it('keeps the mode of a one-mode skin and follows a skin change', () => {

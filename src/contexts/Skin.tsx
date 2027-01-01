@@ -25,6 +25,8 @@ export type Skin = {
   era: string;
   year: number;
   modes: ThemeMode[];
+  // The names of the default and the alternate look, if the skin has them.
+  looks?: string[];
   status: 'draft' | 'frozen';
   stylesheet: string;
 };

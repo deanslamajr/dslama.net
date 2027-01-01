@@ -19,6 +19,11 @@ jest.mock('../../generated/skins.json', () => ({
   skins: [
     { id: 'house', modes: ['light', 'dark'] },
     { id: 'test-dark', modes: ['dark'] },
+    {
+      id: 'test-looks',
+      modes: ['light', 'dark'],
+      looks: ['green', 'amber'],
+    },
   ],
 }));
 
@@ -66,6 +71,7 @@ beforeEach(() => {
   window.localStorage.clear();
   document.documentElement.dataset.skin = 'house';
   document.documentElement.dataset.mode = 'light';
+  document.documentElement.dataset.look = 'default';
 });
 
 it('shows logout to a logged-in account without ?edit', async () => {
@@ -121,6 +127,22 @@ it('shows the mode that the toggle switches to', async () => {
   expect(toggle.dataset.target).toBe('light');
   expect(toggle.getAttribute('aria-label')).toBe('switch to light mode');
   expect(document.documentElement.dataset.mode).toBe('dark');
+});
+
+it('names the look that the toggle switches to, whatever the mode is', async () => {
+  document.documentElement.dataset.skin = 'test-looks';
+  document.documentElement.dataset.mode = 'dark';
+  const { container } = renderNavbar(null);
+  await answerViewer();
+  const toggle = screen.getByRole('button', { name: 'switch to amber' });
+  const label = container.querySelector('.mode-toggle-label');
+  expect(label?.textContent).toBe('amber');
+
+  fireEvent.click(toggle);
+
+  expect(toggle.getAttribute('aria-label')).toBe('switch to green');
+  expect(label?.textContent).toBe('green');
+  expect(document.documentElement.dataset.look).toBe('alternate');
 });
 
 it('shows no mode toggle for a skin with one mode', async () => {

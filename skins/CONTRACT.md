@@ -32,7 +32,7 @@ Rules for the HTML blocks in this file:
   <head>…</head>
   <body>
     <!-- the Next.js root element is here. It is not part of the contract. -->
-    <div class="site" data-page="posts" data-title="dean slama">
+    <div class="site" data-page="posts" data-title="dean slama" data-build-date="2027-01-01" style='--build-date:"Friday, 1 January 2027";--build-volume:"XXVII";--build-number:"1"'>
       <a class="skip-link" href="#main">Skip to content</a>
       <span class="ornament ornament--site-top" aria-hidden="true" data-title="dean slama"></span>
 
@@ -108,6 +108,7 @@ Notes on the shell:
 - `data-skin` holds the id of the active skin. `data-mode` holds `light` or `dark`. `data-modes` holds the number of modes that the active skin declares. All three are present before the first paint. When the active skin declares one mode, `data-mode` holds that mode.
 - Next.js puts its root element between `body` and `.site`. A skin never selects it and never uses a child combinator (`>`) between `body` and `.site`.
 - `data-page` on `.site` repeats `data-page` of `main`, so that a skin can style the head and the footer per page.
+- `data-build-date` and the three `--build-` properties hold the day of the build as an edition of a newspaper (section 7.5).
 - The nav is always the same list of four links, at every width. There is no menu button, because a menu needs behavior. A skin lays the four links out so that they fit a 390 px screen.
 - The link of the current page has `aria-current="page"`. No other class marks it.
 - The DOM order in the head is title, logout, mode toggle, nav, ornament. This is the tab order.
@@ -474,6 +475,7 @@ The names are flat. A modifier uses two hyphens. No name depends on a skin.
 | `data-state` | `main` | `loading`, `error`, `ready` |
 | `data-status` | `main` of the error page | The HTTP status code |
 | `data-title` | `.site`, `.site-title`, the four shell ornaments | The site title text, for `content: attr(data-title)` |
+| `data-build-date` | `.site` | The day of the build as `YYYY-MM-DD` (section 7.5) |
 | `data-count` | `ol.items`, `ul.about-links`, `ul.site-nav-list`, `ul.skin-picker-list` | The number of children, as a decimal number |
 | `data-latest` | `ol.items` | The newest item date of the list, in the visible date format. If no item has a date, the attribute is absent |
 | `data-year` | `li.item` | The four-digit year of the item date |
@@ -498,10 +500,11 @@ The item date is `originalPublishDate` for a post and a project, and `publishDat
 | `--n` | every element that has `data-count` | The same number as `data-count`, as an integer |
 | `--i` | each child `li` of those lists | The index of the child, from 0 |
 | `--picture` | `.about-picture` | The picture URL as `url('…')` |
+| `--build-date`, `--build-volume`, `--build-number` | `.site` | The edition of section 7.5, each as a CSS string |
 
 `--i` and `--n` are plain integers, so `calc()` accepts them, for example `animation-delay: calc(var(--i) * 40ms)` or `hsl(calc(var(--i) / var(--n) * 360) 60% 50%)`. For a visible number, use a CSS counter. `counter-reset: x var(--n)` also works.
 
-These three names are reserved. A custom property that a skin defines starts with `--s-`.
+These six names are reserved. A custom property that a skin defines starts with `--s-`.
 
 Two properties go the other way. A skin sets `--s-head-height` and `--s-foot-height` on `html`, and `base.css` reads them (section 2.1).
 
@@ -517,7 +520,19 @@ Two properties go the other way. A skin sets `--s-head-height` and `--s-foot-hei
 
 - No `data-first-letter`. `::first-letter` already gives a drop cap.
 - No `data-index` for numbers. CSS counters number items and nav links.
-- No visitor count, no "last visit", no build date. The pages do not have this data.
+- No visitor count, no "last visit", no date of today. The pages do not have this data. The day of the build is in section 7.5.
+
+### 7.5 The edition
+
+The build writes its own day into the shell, so that a skin can show an edition line in the head of every page.
+
+- `data-build-date` on `.site` holds the day, for example `2027-01-01`. It is the UTC day on which `next build` or `next dev` started.
+- `--build-date` holds the same day as text with the weekday: `"Friday, 1 January 2027"`. The format after the comma is the one of section 7.3.
+- `--build-volume` holds the year minus 2000 in Roman numerals: `"XXVII"`. `--build-number` holds the day of the year, from `"1"` to `"366"`.
+- The three properties are strings, and every element in `.site` inherits them. A skin prints them with `content: "Vol. " var(--build-volume) / ""`. They cannot be used in `calc()`.
+- The values change only with a new build. They are not the date of the visit, and a skin does not call them "today".
+- If the date is missing, the attribute and the three properties are all absent. A skin that prints them puts `.site[data-build-date]` in the selector.
+- The variable `NEXT_PUBLIC_BUILD_DATE` sets another day for one build. `npm run test:skins` builds with `2026-01-01`, so that the screenshots do not change from day to day.
 
 ## 8. Ornaments
 
@@ -541,7 +556,7 @@ The set is fixed. There are ten slots.
 - The four shell ornaments carry `data-title`.
 - Each ornament gives three surfaces: the element, `::before` and `::after`. Every other contract element also has its own `::before` and `::after`.
 - A skin can take an ornament out of the flow (`position: fixed` or `absolute`) for an overlay such as scan lines. Such an overlay has `pointer-events: none`.
-- Text that a skin writes with `content` is decoration. It is a short fixed string, or it repeats text that the markup holds. Such text comes from `attr(data-title)`, `attr(datetime)`, `attr(data-year)`, `attr(data-host)`, `attr(data-latest)` or a counter. A skin gives decorative text an empty alternative where the browser supports it: `content: "***" / ""`.
+- Text that a skin writes with `content` is decoration. It is a short fixed string, or it repeats text that the markup holds. Such text comes from `attr(data-title)`, `attr(datetime)`, `attr(data-year)`, `attr(data-host)`, `attr(data-latest)`, the three `--build-` properties or a counter. A skin gives decorative text an empty alternative where the browser supports it: `content: "***" / ""`.
 - A skin never puts information that a visitor needs only in generated text.
 
 ## 9. The base stylesheet
@@ -687,7 +702,8 @@ Four skins were checked on paper against this contract. Each entry says how the 
 - Datelines: `time.item-date` in small caps before the text (the item is a grid, so the date moves above the text). `attr(data-host)` or `.item-publication` gives the source line. `.item-author` gives a byline on readings.
 - Lead story: `li[data-length="long"]` or `li:first-child` gets `column-span: all` and a larger headline. Drop caps come from `::first-letter`.
 - Edition line: `attr(data-latest)` on `ol.items::before`.
-- Not reachable: today's date in the masthead. A byline on posts and projects (no author data). Photos and captions per story (no image data). A story that continues on another page. An edition line on the about page, which has no list.
+- Edition line in the masthead: the day of the build with a volume and a number (section 7.5).
+- Not reachable: a byline on posts and projects (no author data). Photos and captions per story (no image data). A story that continues on another page.
 
 ### 13.4 Bento grid, 2024
 
@@ -716,7 +732,7 @@ The check found gaps that a small additive hook closes. These hooks are already 
 If a design session meets one of them, it goes to the ceiling log.
 
 1. Behavior: key shortcuts, typed input, a menu that opens, tabs, windows.
-2. Data that the pages do not have: visitor counts, today's date, authors of posts, pictures per item, a "featured" flag.
+2. Data that the pages do not have: visitor counts, today's date (only the day of the build), authors of posts, pictures per item, a "featured" flag.
 3. Moving an element to another branch of the tree, for example the newest posts in a sidebar on the about page.
 4. Per-character effects on text of unknown length.
 5. The phone nav is four links in a row or a wrap. A drop-down menu, as the site has today on a phone, is not in the contract.
@@ -731,5 +747,6 @@ If a design session meets one of them, it goes to the ceiling log.
 | 1 | 2026-12-31 | Section 2.1: the head and the footer stay on screen in every skin. `base.css` makes both sticky, sets the scroll padding from `--s-head-height` and `--s-foot-height`, and leaves the footer in the flow while the picker is off | The owner asked for it: on a long page, a visitor had to scroll to the end to reach the footer | `house`: changed on purpose, new references |
 | 1 | 2026-12-31 | Section 2.2: the picker has a button and a panel. Added `skin-picker-button`, `skin-picker-label`, `skin-picker-current`, `skin-picker-panel`, and `data-era` and `data-year` on `li.skin-picker-item`. `ul.skin-picker-list` keeps its class and attributes, and moved from the `nav` into the panel | The owner asked for a list that stays hidden until a visitor asks for it, and that can hold up to 99 skins | `house`: changed on purpose, new references |
 | 1 | 2026-12-31 | Section 2.2: the panel groups the skins by era, and the footer has three step buttons. Added `skin-picker-groups`, `skin-picker-group`, `skin-picker-era`, `skin-picker-name`, `skin-picker-year`, `skin-picker-step` with its three modifiers, and `skin-picker-step-icon`. There is now one `ul.skin-picker-list` per group | The owner chose this design for the open list, and wants to flip through the skins with one tap | `house`: changed on purpose, new references |
+| 1 | 2027-01-01 | Section 7.5: added `data-build-date`, `--build-date`, `--build-volume` and `--build-number` on `.site` | The `broadsheet` skin needed an edition line under its nameplate, and no date of the paper itself was on the page | `house`: no change |
 
 These entries keep version 1, because version 1 was not yet on the live site.

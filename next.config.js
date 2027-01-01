@@ -22,6 +22,11 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'",
 ].join('; ');
 
+// The skins can show the day of the build (skins/CONTRACT.md, section 7.5).
+// Next writes NEXT_PUBLIC_ variables into the code, for the server and the
+// browser. The skin tests set a fixed day.
+process.env.NEXT_PUBLIC_BUILD_DATE ||= new Date().toISOString().slice(0, 10);
+
 // server.js does not load this file. It uses the copy that next build writes
 // to .next/required-server-files.json, and it checks the session secret.
 module.exports = phase => {

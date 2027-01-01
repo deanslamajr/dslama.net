@@ -52,7 +52,7 @@ While `skins/` holds no skin, the suite tests the plain site as `reference-today
 
 To update the references after an intended change, run `npm run test:skins -- --update [skin-id]`, look at the changed images, and commit them. In a screenshot of a long page, the footer bar is at the bottom of the first screen, not at the end of the image. `node scripts/compare-skin-screenshots.js <skinA> <skinB>` compares the references of two skins and writes difference images to `test/skins/results/diff/`.
 
-`test/skins/remote-image.png` replaces every image from another host, and the browser clock is fixed, so a run does not depend on the network or the date.
+`test/skins/remote-image.png` replaces every image from another host, and the browser clock is fixed, so a run does not depend on the network or the date. The build for the tests sets `NEXT_PUBLIC_BUILD_DATE=2026-01-01`, because a skin can show the day of the build.
 
 ## Night mode
 
@@ -96,6 +96,10 @@ The build reads `SKIN_DRAFTS` and `NEXT_PUBLIC_SKIN_PICKER`. The running server 
 The production image runs its own `npm run build` and does not get `.env`. It uses a flag only if the image build passes it to that command, as a build argument. The Dockerfile is outside this repository, and today it passes neither flag. A flag in the shell that runs `npm run publish:*` changes only the local build.
 
 With neither flag, a production build has no picker. While every other skin is a draft, it serves only the `house` skin.
+
+### Build date
+
+Each page carries the day of the build, which a skin can show (`skins/CONTRACT.md`, section 7.5). `next.config.js` sets it to the current day in UTC. To use another day, set `NEXT_PUBLIC_BUILD_DATE=YYYY-MM-DD` in the command, for `npm run build` or `npm run dev`.
 
 ### Skin lab
 

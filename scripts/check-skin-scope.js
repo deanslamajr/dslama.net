@@ -99,6 +99,7 @@ const CONTRACT_CLASSES = [
   'item-lede',
   'item-text',
   'item-quote',
+  'item-subhead',
   'item-meta',
   'item-author',
   'item-publication',

@@ -506,8 +506,45 @@ html[data-skin="house"] .item-text {
   text-align: justify;
 }
 
-html[data-skin="house"] .item-quote p {
-  margin: 0;
+html[data-skin="house"] .item-text p,
+html[data-skin="house"] .item-text pre {
+  margin: 0 0 0.75rem;
+}
+
+html[data-skin="house"] .item-text > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-skin="house"] .item-text .item-subhead {
+  margin-bottom: 0.25rem;
+  font-size: 1.0625rem;
+  color: #151910;
+  text-align: start;
+}
+
+/* The card is light in both modes, so the colors do not follow the mode. */
+html[data-skin="house"] .item-text a {
+  color: #0000ee;
+}
+
+html[data-skin="house"] .item-text a:visited {
+  color: #551a8b;
+}
+
+html[data-skin="house"] .item-text code,
+html[data-skin="house"] .item-text pre {
+  font-family: Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+  background: #e7eeed;
+  border-radius: 3px;
+}
+
+html[data-skin="house"] .item-text code {
+  padding: 0.0625rem 0.25rem;
+}
+
+html[data-skin="house"] .item-text pre {
+  padding: 0.625rem 0.75rem;
 }
 
 html[data-skin="house"] .item-meta {

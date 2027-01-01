@@ -5,6 +5,7 @@ import { EditorPortal } from '../components/EditorRoot';
 import { ReadingsPageEditModal } from '../components/editModals/readings';
 import { SeoHead } from '../components/SeoHead';
 import { DateText, ItemList, ItemTitle } from '../components/site/ItemList';
+import { ItemText } from '../components/site/ItemText';
 import { Page } from '../components/site/Page';
 import { SitePage } from '../components/site/types';
 import { useState as useEditModeState } from '../contexts/EditModeState';
@@ -37,11 +38,7 @@ const ReadingMeta: React.FC<{ reading: Reading }> = ({ reading }) => {
 const ReadingBody: React.FC<{ reading: Reading }> = ({ reading }) => (
   <>
     <ItemTitle title={reading.title} url={reading.url} kind="reading" />
-    {reading.quote && (
-      <blockquote className="item-text item-quote" cite={safeUrl(reading.url)}>
-        <p>{reading.quote}</p>
-      </blockquote>
-    )}
+    <ItemText text={reading.quote} isQuote cite={safeUrl(reading.url)} />
     <ReadingMeta reading={reading} />
     {formatDate(reading.foundDate) && (
       <p className="item-found">

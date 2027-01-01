@@ -27,6 +27,7 @@ html[data-skin="broadsheet"] {
   --s-nameplate: "broadsheet-chomsky", "Old English Text MT", var(--s-display);
   --s-mono: "Courier New", Courier, "Nimbus Mono PS", monospace;
   --s-hair: 1px solid var(--s-ink);
+  --s-columns: 2;
   --s-double: 4px double var(--s-ink);
   /* The name stays on one line, so that the offset of the head is right. */
   --s-title-size: min(clamp(3rem, 13vw, 9.5rem), 18vw);
@@ -84,6 +85,8 @@ html[data-skin="broadsheet"] .site-logout,
 html[data-skin="broadsheet"] .site-nav-list,
 html[data-skin="broadsheet"] .page-title,
 html[data-skin="broadsheet"] .ornament--page-top,
+html[data-skin="broadsheet"] .page--about .page-summary::before,
+html[data-skin="broadsheet"] .ornament--foot::after,
 html[data-skin="broadsheet"] .about-links::before,
 html[data-skin="broadsheet"] .items::before,
 html[data-skin="broadsheet"] .item-date,
@@ -197,8 +200,8 @@ html[data-skin="broadsheet"] .site[data-build-date] .ornament--head {
   grid-column: 1;
   height: var(--s-edition-height);
   border-top: 1px solid transparent;
-  font-size: min(1.0625rem, 4vw);
-  letter-spacing: 0.04em;
+  font-size: min(1.0625rem, 3.7vw);
+  letter-spacing: 0;
   line-height: 1.8125rem;
   white-space: nowrap;
 }
@@ -388,33 +391,97 @@ html[data-skin="broadsheet"] .site .item-link:focus-visible {
   text-decoration: underline;
 }
 
-/* The type case varies by position. Small caps keep the case of code names. */
+/*
+ * The ranks of the headlines, as on a front page. The lead is the first story.
+ * The next 2 stories are large, 4 more have the size above, and the rest are
+ * small. On a long list the ranks start again after 12 stories. Roman and
+ * italic vary by position.
+ */
+html[data-skin="broadsheet"] .item:nth-child(12n + 2) .item-title,
+html[data-skin="broadsheet"] .item:nth-child(12n + 3) .item-title {
+  font-family: var(--s-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+html[data-skin="broadsheet"] .item:nth-child(12n + 8) .item-title,
+html[data-skin="broadsheet"] .item:nth-child(12n + 9) .item-title,
+html[data-skin="broadsheet"] .item:nth-child(12n + 10) .item-title,
+html[data-skin="broadsheet"] .item:nth-child(12n + 11) .item-title,
+html[data-skin="broadsheet"] .item:nth-child(12n + 12) .item-title {
+  font-size: 1.0625rem;
+}
+
 html[data-skin="broadsheet"] .item:nth-child(5n + 3) .item-title {
-  font-size: 1.375rem;
   font-style: italic;
   font-weight: 400;
 }
 
-html[data-skin="broadsheet"] .item:nth-child(4n) .item-title {
-  font-size: 1.1875rem;
+/* The projects are few, and all of them are large. */
+html[data-skin="broadsheet"] .page.page--projects .item .item-title {
+  font-family: var(--s-display);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
   font-style: normal;
-  font-variant-caps: small-caps;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  line-height: 1.1;
 }
 
-/* The source line of a post and a project */
+/* The host of a post and a project. A screen reader reads it with the link. */
 html[data-skin="broadsheet"] .page--posts .item-link::after,
+html[data-skin="broadsheet"] .page--projects .item-link::after {
+  content: " " attr(data-host);
+  font-family: var(--s-text);
+  font-size: 0.9375rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
 html[data-skin="broadsheet"] .page--projects .item-link::after {
   display: block;
   margin-top: 0.25rem;
-  content: attr(data-host) / "";
-  font-family: var(--s-text);
-  font-size: 1rem;
-  font-style: normal;
-  font-variant-caps: all-small-caps;
-  font-weight: 400;
-  letter-spacing: 0.06em;
+}
+
+/*
+ * On a post, the host and the date make one line: "medium.com — 10 July 2018".
+ * They are in two elements, so the headline keeps an empty line for both. The
+ * host ends and the date starts just left of the middle.
+ */
+html[data-skin="broadsheet"] .page--posts .item:has(.item-link) .item-title {
+  position: relative;
+  padding-bottom: 1.25rem;
+}
+
+html[data-skin="broadsheet"] .page--posts .item-link::after {
+  position: absolute;
+  right: calc(50% + 2rem);
+  bottom: 0;
+  max-width: calc(50% - 2rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-skin="broadsheet"] .page--posts .item:has(.item-link) .item-meta {
+  margin-top: -1.25rem;
+  margin-left: calc(50% - 2rem);
+  line-height: 1.25rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+html[data-skin="broadsheet"]
+  .page--posts
+  .item:has(.item-link)
+  .item-date::before {
+  content: "\00a0\2014\00a0" / "";
+}
+
+html[data-skin="broadsheet"]
+  .page--posts
+  .item:has(.item-link)
+  .item-date::after {
+  content: none;
 }
 
 html[data-skin="broadsheet"] .item-lede {
@@ -464,16 +531,36 @@ html[data-skin="broadsheet"] .item-date::after {
   content: "\00a0\2014" / "";
 }
 
+/* On a phone the lines are short, so the text is not justified. */
 html[data-skin="broadsheet"] .item-text {
   order: 3;
   margin: 0;
   font-size: 0.9375rem;
-  hyphens: auto;
+}
+
+html[data-skin="broadsheet"] .item-text p {
+  margin: 0;
+}
+
+html[data-skin="broadsheet"] .item-text p + p,
+html[data-skin="broadsheet"] .item-text pre + p {
+  margin-top: 0.5em;
 }
 
 html[data-skin="broadsheet"] .item-quote p {
-  margin: 0;
   white-space: pre-line;
+}
+
+/* A crosshead */
+html[data-skin="broadsheet"] .item-text .item-subhead {
+  margin: 0.875em 0 0.375em;
+  break-after: avoid;
+  font-variant-caps: small-caps;
+  hyphens: manual;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
 }
 
 html[data-skin="broadsheet"] .item-links {
@@ -507,10 +594,16 @@ html[data-skin="broadsheet"]
   font-size: 1.0625rem;
 }
 
+/* Only if the story starts with prose: not with code and not with a crosshead. */
 html[data-skin="broadsheet"]
-  .page:not(.page--projects)
+  .page--posts
   .item:first-child
   .item-text::first-letter,
+html[data-skin="broadsheet"]
+  .page--readings
+  .item:first-child
+  .item-quote
+  > p:first-child:not(.item-subhead):not(:has(> code:first-child))::first-letter,
 html[data-skin="broadsheet"] .about-bio > p:first-child::first-letter {
   float: left;
   padding-right: 0.08em;
@@ -520,9 +613,14 @@ html[data-skin="broadsheet"] .about-bio > p:first-child::first-letter {
 }
 
 html[data-skin="broadsheet"]
-  .page:not(.page--projects)
+  .page--posts
   .item:first-child
   .item-text::first-line,
+html[data-skin="broadsheet"]
+  .page--readings
+  .item:first-child
+  .item-quote
+  > p:first-child:not(.item-subhead):not(:has(> code:first-child))::first-line,
 html[data-skin="broadsheet"] .about-bio > p:first-child::first-line {
   font-variant-caps: small-caps;
   letter-spacing: 0.03em;
@@ -536,17 +634,32 @@ html[data-skin="broadsheet"] .page--about[data-state="ready"] {
   width: 100%;
 }
 
-html[data-skin="broadsheet"] .page--about .page-head {
-  margin: 0;
+/* The title and the summary are parts of the grid. */
+html[data-skin="broadsheet"] .page--about[data-state="ready"] .page-head {
+  display: contents;
 }
 
+/* The summary is a small notice, set between the bio and the links. */
 html[data-skin="broadsheet"] .page--about .page-summary {
-  margin-top: 0.75rem;
-  font-family: var(--s-display);
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  order: 1;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.5rem 0.875rem 0.625rem;
+  border: var(--s-hair);
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+html[data-skin="broadsheet"] .page--about .page-summary::before {
+  display: block;
+  margin-bottom: 0.25rem;
+  content: "Notice to readers" / "";
+  font-size: 1.125rem;
   font-style: normal;
-  font-weight: 700;
-  line-height: 1.1;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
 }
 
 html[data-skin="broadsheet"] .about-picture {
@@ -565,7 +678,6 @@ html[data-skin="broadsheet"] .about-picture-img {
 
 html[data-skin="broadsheet"] .about-bio {
   font-size: 1.125rem;
-  hyphens: auto;
 }
 
 html[data-skin="broadsheet"] .about-bio p {
@@ -601,8 +713,23 @@ html[data-skin="broadsheet"] .site code {
   hyphens: none;
 }
 
+/* Code is set to the left, with a rule at its side. A line that wraps stays as
+   it is written: no hyphen and no wide spaces. */
 html[data-skin="broadsheet"] .site pre {
+  margin: 0.625em 0;
+  padding-left: 0.625rem;
+  border-left: var(--s-hair);
+  font-family: var(--s-mono);
+  font-size: 0.8125em;
+  hyphens: none;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-align: left;
   white-space: pre-wrap;
+}
+
+html[data-skin="broadsheet"] .site pre code {
+  font-size: inherit;
 }
 
 html[data-skin="broadsheet"] .about-bio :is(th, td) {
@@ -670,7 +797,7 @@ html[data-skin="broadsheet"] .ornament--page-bottom {
   clip-path: polygon(0 45%, 50% 0, 100% 45%, 100% 55%, 50% 100%, 0 55%);
 }
 
-/* 404 and error page: a boxed correction in the middle of the sheet */
+/* 404 and error page: a boxed late notice in the middle of the sheet */
 
 html[data-skin="broadsheet"] .page--not-found,
 html[data-skin="broadsheet"] .page--error {
@@ -693,7 +820,7 @@ html[data-skin="broadsheet"] .page--error .ornament--page-top {
 
 html[data-skin="broadsheet"] .page--not-found .ornament--page-top::before,
 html[data-skin="broadsheet"] .page--error .ornament--page-top::before {
-  content: "Erratum" / "";
+  content: "Stop press" / "";
 }
 
 html[data-skin="broadsheet"] .page--not-found .page-title,
@@ -783,6 +910,14 @@ html[data-skin="broadsheet"] .ornament--foot {
 
 html[data-skin="broadsheet"] .ornament--foot::before {
   content: "\2766" / "";
+}
+
+/* The colophon */
+html[data-skin="broadsheet"] .ornament--foot::after {
+  display: block;
+  content: "Printed at dslama.net" / "";
+  font-size: 1.0625rem;
+  line-height: 1.2;
 }
 
 /* With the picker, the footer is a thin bar at the foot of the sheet. */
@@ -1012,7 +1147,7 @@ html[data-skin="broadsheet"]
      so that the rules between the stories meet the rules between the columns. */
   html[data-skin="broadsheet"] .items {
     display: block;
-    columns: 2;
+    columns: var(--s-columns);
     column-gap: 0;
     column-rule: var(--s-hair);
   }
@@ -1036,6 +1171,7 @@ html[data-skin="broadsheet"]
     display: block;
     order: 5;
     margin: 1.25rem -0.875rem 0;
+    break-before: avoid;
     border-top: var(--s-hair);
   }
 
@@ -1056,41 +1192,19 @@ html[data-skin="broadsheet"]
   }
 
   html[data-skin="broadsheet"] .item-text {
+    hyphens: auto;
     text-align: justify;
   }
 
-  /* The lead story, and a new lead after each 11 stories. A lead closes the
-     columns above it, so a reader never has to scroll back a whole page. */
-  html[data-skin="broadsheet"]
-    .page:not(.page--projects)
-    .item:nth-child(12n + 1) {
+  /* The lead story goes over all columns. */
+  html[data-skin="broadsheet"] .page:not(.page--projects) .item:first-child {
     column-span: all;
-  }
-
-  html[data-skin="broadsheet"]
-    .page:not(.page--projects)
-    .item:nth-child(12n + 13) {
-    margin-top: 1rem;
-    border-top: var(--s-double);
-  }
-
-  html[data-skin="broadsheet"]
-    .page:not(.page--projects)
-    .item:nth-child(12n + 13)
-    .item-title {
-    font-family: var(--s-display);
-    font-size: 2rem;
-    font-style: normal;
-    font-variant-caps: normal;
-    font-weight: 700;
-    letter-spacing: 0;
-    line-height: 1.1;
   }
 
   /* A short lead story is one block, a long one runs in columns. */
   html[data-skin="broadsheet"]
     .page:not(.page--projects)
-    .item:nth-child(12n + 1)
+    .item:first-child
     .item-text {
     align-self: center;
     max-width: 44rem;
@@ -1099,14 +1213,50 @@ html[data-skin="broadsheet"]
 
   html[data-skin="broadsheet"]
     .page:not(.page--projects)
-    .item:nth-child(12n + 1)[data-length="long"]
+    .item:first-child[data-length="long"]
     .item-text {
     align-self: stretch;
     max-width: none;
-    columns: 2;
+    columns: var(--s-columns);
     column-gap: 1.75rem;
     column-rule: var(--s-hair);
     font-size: 1rem;
+  }
+
+  /*
+   * A long list gets a new lead after each 11 stories. It closes the columns
+   * above it, so the newest stories stay near the top and a reader never has to
+   * scroll back a whole page. Safari draws the start of the next columns twice
+   * if a story in the middle goes over all columns. It does not know this
+   * property without a prefix, so there the list has one lead.
+   */
+  @supports (box-decoration-break: clone) {
+    html[data-skin="broadsheet"] .page--readings .item:nth-child(12n + 13) {
+      column-span: all;
+      margin-top: 1rem;
+      border-top: var(--s-double);
+    }
+
+    html[data-skin="broadsheet"]
+      .page--readings
+      .item:nth-child(12n + 13)
+      .item-title {
+      font-family: var(--s-display);
+      font-size: 2.25rem;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    html[data-skin="broadsheet"]
+      .page--readings
+      .item:nth-child(12n + 13)
+      .item-text {
+      columns: var(--s-columns);
+      column-gap: 1.75rem;
+      column-rule: var(--s-hair);
+      font-size: 1rem;
+    }
   }
 
   html[data-skin="broadsheet"] .page--projects .item {
@@ -1117,9 +1267,6 @@ html[data-skin="broadsheet"]
     margin: 1.5rem -1.25rem 0;
   }
 
-  html[data-skin="broadsheet"] .page--projects .item-title {
-    font-size: 2rem;
-  }
 
   html[data-skin="broadsheet"] .page--projects .item-lede {
     font-size: 1.25rem;
@@ -1133,40 +1280,59 @@ html[data-skin="broadsheet"]
 
   html[data-skin="broadsheet"] .page--about[data-state="ready"] {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-rows: auto auto 1fr auto;
-    gap: 1.25rem 2.5rem;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: 1rem 2.5rem;
   }
 
-  html[data-skin="broadsheet"] .page--about .page-head,
+  html[data-skin="broadsheet"] .page--about .page-title,
   html[data-skin="broadsheet"] .page--about .ornament--page-bottom {
     grid-column: 1 / -1;
   }
 
   html[data-skin="broadsheet"] .about-picture {
-    grid-row: 2 / span 2;
-    width: 100%;
+    grid-row: 2 / span 3;
   }
 
   html[data-skin="broadsheet"] .about-bio {
-    font-size: 1.5rem;
-    line-height: 1.4;
+    font-size: 1.375rem;
   }
 
-  html[data-skin="broadsheet"] .about-links {
+  html[data-skin="broadsheet"] .page--about .page-summary {
     align-self: end;
   }
 }
 
 @media (min-width: 64em) {
   html[data-skin="broadsheet"] .page:not(.page--projects) .items {
-    columns: 3;
+    --s-columns: 3;
+  }
+
+  /* The bar of the picker has room for the colophon at the left. */
+  html[data-skin="broadsheet"] .site-foot:has(.skin-picker-button) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
   }
 
   html[data-skin="broadsheet"]
-    .page:not(.page--projects)
-    .item:nth-child(12n + 1)[data-length="long"]
-    .item-text {
-    columns: 3;
+    .site-foot:has(.skin-picker-button)
+    .ornament--foot {
+    display: flex;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  html[data-skin="broadsheet"]
+    .site-foot:has(.skin-picker-button)
+    .ornament--foot::before {
+    order: 1;
+  }
+
+  html[data-skin="broadsheet"] .skin-picker {
+    grid-row: 1;
+    grid-column: 2;
   }
 
   /* The posts are all about as long as each other. If the last row has room for

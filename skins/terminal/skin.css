@@ -571,12 +571,12 @@ html[data-skin="terminal"] .item-quote {
 /* 10. Rich text: the bio and the quotes hold HTML without classes */
 
 html[data-skin="terminal"] .about-bio p,
-html[data-skin="terminal"] .item-quote p {
+html[data-skin="terminal"] .item-text p {
   margin: 0 0 var(--s-line);
 }
 
 html[data-skin="terminal"] .about-bio > :last-child,
-html[data-skin="terminal"] .item-quote > :last-child {
+html[data-skin="terminal"] .item-text > :last-child {
   margin-bottom: 0;
 }
 

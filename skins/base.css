@@ -62,6 +62,26 @@
   display: none;
 }
 
+/* The blocks in an item text. The item text itself sets the outer margin. */
+:where(.item-text > :first-child) {
+  margin-top: 0;
+}
+
+:where(.item-text > :last-child) {
+  margin-bottom: 0;
+}
+
+/* Code wraps, so that a long line never makes the page scroll sideways. */
+:where(.item-text code, .item-text pre) {
+  hyphens: manual;
+  overflow-wrap: anywhere;
+}
+
+:where(.item-text pre) {
+  text-align: start;
+  white-space: pre-wrap;
+}
+
 /*
  * The bars stay on screen while the page scrolls. The footer is a bar only
  * while it holds the picker button. The blur keeps the text of a bar readable

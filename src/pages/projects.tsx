@@ -5,6 +5,7 @@ import { ProjectsPageEditModal } from '../components/editModals/projects';
 import { SeoHead } from '../components/SeoHead';
 import { ExternalLink } from '../components/site/ExternalLink';
 import { DateMeta, ItemList, ItemTitle } from '../components/site/ItemList';
+import { ItemText } from '../components/site/ItemText';
 import { Page } from '../components/site/Page';
 import { SitePage } from '../components/site/types';
 import { useState as useEditModeState } from '../contexts/EditModeState';
@@ -59,9 +60,7 @@ const Projects: SitePage = () => {
                   {project.description && (
                     <p className="item-lede">{project.description}</p>
                   )}
-                  {project.summary && (
-                    <p className="item-text">{project.summary}</p>
-                  )}
+                  <ItemText text={project.summary} />
                   <DateMeta date={project.originalPublishDate} />
                   <SourceLink url={project.sourceUrl} />
                 </>

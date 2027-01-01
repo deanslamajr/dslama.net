@@ -75,6 +75,13 @@ const longDate = (epoch: number) =>
     timeZone: 'UTC',
   });
 
+// The tags of the stored texts that the pages turn into elements or drop. The
+// quotes also name <div>, <section>, <html> and <body> as words of the text.
+const TAGS =
+  /<\/?(?:a|b|br|code|h[1-6]|i|li|ol|pre|strong|ul)(?:\s[^<>]*)?\/?>/g;
+const withoutSpace = (text: string) => text.replace(/\s+/g, '');
+const visibleText = (stored: string) => withoutSpace(stored.replace(TAGS, ''));
+
 const itemsOf = (container: Element, count: number) => {
   const items = Array.from(container.querySelectorAll('ol.items > li'));
   // An empty fixture would check nothing.
@@ -126,7 +133,7 @@ it('shows every project with its texts, date and links', () => {
     itemsOf(container, projects.length).map(item => ({
       name: linkOf(item, 'h2 a'),
       description: textOf(item, '.item-lede'),
-      summary: textOf(item, '.item-text'),
+      summary: withoutSpace(textOf(item, '.item-text')),
       date: textOf(item, 'time.item-date'),
       source: linkOf(item, 'a[data-kind="source"]'),
     }))
@@ -134,11 +141,22 @@ it('shows every project with its texts, date and links', () => {
     projects.map(project => ({
       name: { text: project.name, href: project.appUrl },
       description: project.description,
-      summary: project.summary,
+      summary: visibleText(project.summary),
       date: longDate(project.originalPublishDate),
       source: { text: 'source', href: project.sourceUrl },
     }))
   );
+  expect(container.textContent?.match(TAGS)).toBeNull();
+
+  const trakTaco = itemsOf(container, projects.length).find(
+    item => textOf(item, 'h2') === 'trak taco'
+  ) as Element;
+  const link = trakTaco.querySelector('.item-text a');
+  expect(link?.textContent).toBe('React Universally');
+  expect(link?.getAttribute('href')).toBe(
+    'https://github.com/ctrlplusb/react-universally'
+  );
+  expect(link?.getAttribute('rel')).toBe('noopener noreferrer');
 });
 
 it('shows every reading with its link, source, quote and dates', () => {
@@ -156,7 +174,7 @@ it('shows every reading with its link, source, quote and dates', () => {
   expect(
     itemsOf(container, readings.length).map(item => ({
       title: linkOf(item, 'h2 a'),
-      quote: textOf(item, 'blockquote'),
+      quote: withoutSpace(textOf(item, 'blockquote')),
       author: textOf(item, '.item-author'),
       publication: textOf(item, '.item-publication'),
       date: textOf(item, 'time.item-date'),
@@ -165,12 +183,23 @@ it('shows every reading with its link, source, quote and dates', () => {
   ).toEqual(
     readings.map(reading => ({
       title: { text: reading.title, href: reading.url },
-      quote: reading.quote,
+      quote: visibleText(reading.quote),
       author: reading.author,
       publication: reading.publication,
       date: longDate(reading.publishDate),
       found: `found ${longDate(reading.foundDate)}`,
     }))
+  );
+  expect(container.textContent?.match(TAGS)).toBeNull();
+  // The headings of a quote stay out of the outline of the page.
+  expect(container.querySelectorAll('h1, h2, h3, h4, h5, h6')).toHaveLength(
+    readings.length + 1
+  );
+  expect(
+    Array.from(container.querySelectorAll('.item-subhead'), e => e.textContent)
+  ).toContain('What is a Render Callback?');
+  expect(container.querySelectorAll('.item-text pre').length).toBeGreaterThan(
+    3
   );
 });
 

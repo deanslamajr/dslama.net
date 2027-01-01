@@ -520,14 +520,14 @@ html[data-skin="legalpad"] .item-quote {
   box-shadow: inset 2px 0 0 #9aa0b5;
 }
 
-html[data-skin="legalpad"] .item-quote p,
-html[data-skin="legalpad"] .item-quote ul,
-html[data-skin="legalpad"] .item-quote ol,
-html[data-skin="legalpad"] .item-quote pre {
+html[data-skin="legalpad"] .item-text p,
+html[data-skin="legalpad"] .item-text ul,
+html[data-skin="legalpad"] .item-text ol,
+html[data-skin="legalpad"] .item-text pre {
   margin: 0 0 var(--s-line);
 }
 
-html[data-skin="legalpad"] .item-quote > :last-child {
+html[data-skin="legalpad"] .item-text > :last-child {
   margin-bottom: 0;
 }
 

@@ -240,7 +240,7 @@ Data per project: `name`, `appUrl`, `sourceUrl`, `description`, `summary`, `orig
       <span class="ornament ornament--item-top" aria-hidden="true"></span>
       <h2 class="item-title"><a class="item-link" href="https://app.example.org" data-kind="app" data-host="app.example.org" target="_blank" rel="noopener noreferrer">Project name</a></h2>
       <p class="item-lede">The one-line description.</p>
-      <p class="item-text">The longer summary of the project.</p>
+      <div class="item-text"><p>The longer summary of the project.</p></div>
       <p class="item-meta"><time class="item-date" datetime="2020-06-12">12 June 2020</time></p>
       <!-- if sourceUrl is not empty -->
       <p class="item-links"><a class="link" href="https://example.org/repo" data-kind="source" data-host="example.org" target="_blank" rel="noopener noreferrer">source</a></p>
@@ -296,6 +296,38 @@ Data per reading: `title`, `url`, `quote`, `author`, `publication`, `publishDate
 - If an item has no URL, the `h2.item-title` holds the title as plain text with no `a`. A URL that fails the URL rules of the site counts as no URL.
 - When a date is missing or not valid, its `time` does not render, and the item has no `data-year`, `data-month` and `data-first-of-year`.
 - Every external link has `target="_blank"` and `rel="noopener noreferrer"`.
+
+### 3.6 The blocks in an item text
+
+The summary of a project and the quote of a reading can hold HTML from an older version of the site. The page never shows it as it is stored. It reads a small set of tags and builds its own elements from them. The stored text does not change. All other fields are plain text, also titles, the snippet of a post and the description of a project.
+
+`div.item-text` and `blockquote.item-text` hold one or more of these blocks, in any order:
+
+```html
+<p>Text with <a href="https://example.org/a" data-kind="text" data-host="example.org" target="_blank" rel="noopener noreferrer">a link</a>, <code>inline code</code>, <strong>bold</strong> and <em>italic</em> text.<br>A second line.</p>
+<p class="item-subhead"><strong>A heading inside the text</strong></p>
+<pre>a block of code
+  with its own line breaks</pre>
+```
+
+| In the stored text | On the page |
+| --- | --- |
+| One `<br>` | `br` |
+| Two or more `<br>` in a row, `<p>` | A new `p` |
+| `<a href>` with an `http` or `https` URL | `a` with no class |
+| `<a>` with any other URL | Its text |
+| `<code>` on one line | `code` |
+| `<pre>`, and `<code>` with more than one line | `pre`. It holds only text |
+| `<h1>` to `<h6>` | `p.item-subhead` with one `strong`. It is not a heading, so the outline of the page holds only the item titles |
+| `<b>`, `<strong>` | `strong` |
+| `<i>`, `<em>` | `em` |
+| Any other HTML tag | Its text. A list, a table or a quote starts a new `p`, and a list item or another block tag starts a new line |
+| A bare HTML tag without a partner, such as `<div>` in a sentence, and a tag that HTML does not have | The same characters, as text |
+| `&amp;`, `&lt;`, `&gt;`, `&quot;`, `&apos;`, `&nbsp;` and numeric entities | The character |
+
+- A skin styles the blocks by element name under `.item-text`, for example `.item-text pre`. It sets the space between the blocks there. A text with one paragraph has one `p`.
+- A new line in the stored text stays a new line in the `p`. CSS shows it as a space, or as a line break with `white-space: pre-line`.
+- `.item-text::first-letter` works: it finds the first letter of the first block.
 
 ## 4. States, 404 and error
 
@@ -407,7 +439,7 @@ On the 404 page and the error page, no nav link has `aria-current`.
 | `.mode-toggle-label`, `.page-status-text` | yes | yes, but the skin must then draw a sign in its place | no |
 | `.skin-picker-label` | yes | yes | no |
 | `.skin-picker-step-icon` | yes | yes | yes, but the skin must then draw a sign in its place |
-| `.item-title`, `.item-link`, `.item-text`, `.item-lede`, `.item-author`, `.item-publication`, `.page-summary`, `.about-links`, `.about-bio`, `.link`, `.page-status`, `.page-action` | yes | no | no |
+| `.item-title`, `.item-link`, `.item-text` and its blocks, `.item-lede`, `.item-author`, `.item-publication`, `.page-summary`, `.about-links`, `.about-bio`, `.link`, `.page-status`, `.page-action` | yes | no | no |
 | `time.item-date` on posts and readings | yes | no | no |
 | `.item-meta` on projects, `.item-found`, `.item-sep`, `.about-picture`, `.about-picture-img` | yes | yes | yes |
 | `.ornament` | yes | not applicable | yes (the default) |
@@ -450,14 +482,15 @@ The names are flat. A modifier uses two hyphens. No name depends on a skin.
 | `item-title` | `h2` | item | The item heading |
 | `item-link` | `a` | item | The main link of the item, in the heading |
 | `item-lede` | `p` | project | The one-line description |
-| `item-text` | `p` or `blockquote` | item | The main text: snippet, summary or quote |
+| `item-text` | `p` on posts, `div` on projects, `blockquote` on readings | item | The main text: snippet, summary or quote |
 | `item-quote` | `blockquote` | reading | Marks the main text as a quote |
+| `item-subhead` | `p` | item text | A heading inside the text (section 3.6) |
 | `item-meta` | `p` | item | Author, publication and date |
 | `item-author`, `item-sep`, `item-publication` | `span` | reading | Author, separator, publication |
 | `item-date` | `time` | item | Publish date |
 | `item-found` | `p` | reading | The date the owner found the reading |
 | `item-links` | `p` | project | Further links of the item |
-| `link` | `a` | page | A content link that is not an item title and not in the bio |
+| `link` | `a` | page | A content link that is not an item title, not in the bio and not in an item text |
 | `ornament`, `ornament--<slot>` | `span` | all | A decorative slot (section 8) |
 | `visually-hidden` | any | all | Hidden from view, read by screen readers |
 
@@ -482,7 +515,7 @@ The names are flat. A modifier uses two hyphens. No name depends on a skin.
 | `data-month` | `li.item` | The month of the item date, `01` to `12` |
 | `data-first-of-year` | `li.item` | A flag with no value. The first item of the list has it. An item whose year differs from the year of the item before it has it too |
 | `data-length` | `li.item` | `short`, `medium` or `long`, from the length of the main text |
-| `data-kind` | every `a` in `.site` outside `.about-bio` | `nav`, `post`, `app`, `source`, `reading`, `profile`, `home`, `skin` |
+| `data-kind` | every `a` in `.site` outside `.about-bio` | `nav`, `post`, `app`, `source`, `reading`, `profile`, `text`, `home`, `skin`. `text` is a link inside an item text |
 | `data-host` | every external `a` outside `.about-bio` | The host name of the URL in lower case, without a leading `www.` |
 | `data-target` | `.mode-toggle` | The mode that a click switches to |
 | `data-skin-id` | `.skin-picker-link` | The id of the skin that the link selects |
@@ -559,12 +592,13 @@ It contains only this:
 2. `.visually-hidden`: `position: absolute`, `width: 1px`, `height: 1px`, `padding: 0`, `margin: -1px`, `overflow: hidden`, `clip-path: inset(50%)`, `white-space: nowrap`, `border: 0`.
 3. `.skip-link`: the same declarations as `.visually-hidden`. `.skip-link:focus` undoes them and puts the link at the top left of the screen. It sets `position: fixed`, `width: auto`, `height: auto`, `clip-path: none`, a padding and a high `z-index`.
 4. `.ornament { display: none }`.
-5. The two bars: `position: sticky`, `z-index: 5` and `backdrop-filter: blur(1rem)` on `.site-head` (with `top: 0`) and on `.site-foot:has(.skin-picker-button)` (with `bottom: 0`).
-6. `scroll-padding-top: var(--s-head-height, 6rem)` and `scroll-padding-bottom: var(--s-foot-height, 3.5rem)` on `html`. The controls in the bars get the opposite `scroll-margin`, so that the page does not jump when one of them takes the focus.
-7. The place and the size limits of `.skin-picker-panel`. The panel is anchored to the top of the footer bar (`anchor-name: --site-foot`). A browser without popovers shows the panel all the time, so there it stays in the flow of the footer and is low.
-8. The one-row layout of the picker: `display: flex` on `.skin-picker` and on its button, the ellipsis on `.skin-picker-current`, and a size of 1.75rem by 1.75rem or more on a step button.
-9. `.skin-picker-panel:not(:popover-open) { display: none !important }`. This rule wins over a skin, so that a skin that sets `display` does not show the closed panel.
-10. `html[data-modes="1"] .mode-toggle { display: none !important }`. This rule wins over a skin, because a skin with one mode has no working toggle.
+5. The blocks in an item text (section 3.6): no margin above the first and below the last, and code that wraps (`white-space: pre-wrap` and `text-align: start` on `pre`, `overflow-wrap: anywhere` and `hyphens: manual` on `pre` and `code`).
+6. The two bars: `position: sticky`, `z-index: 5` and `backdrop-filter: blur(1rem)` on `.site-head` (with `top: 0`) and on `.site-foot:has(.skin-picker-button)` (with `bottom: 0`).
+7. `scroll-padding-top: var(--s-head-height, 6rem)` and `scroll-padding-bottom: var(--s-foot-height, 3.5rem)` on `html`. The controls in the bars get the opposite `scroll-margin`, so that the page does not jump when one of them takes the focus.
+8. The place and the size limits of `.skin-picker-panel`. The panel is anchored to the top of the footer bar (`anchor-name: --site-foot`). A browser without popovers shows the panel all the time, so there it stays in the flow of the footer and is low.
+9. The one-row layout of the picker: `display: flex` on `.skin-picker` and on its button, the ellipsis on `.skin-picker-current`, and a size of 1.75rem by 1.75rem or more on a step button.
+10. `.skin-picker-panel:not(:popover-open) { display: none !important }`. This rule wins over a skin, so that a skin that sets `display` does not show the closed panel.
+11. `html[data-modes="1"] .mode-toggle { display: none !important }`. This rule wins over a skin, because a skin with one mode has no working toggle.
 
 Apart from the bars and the panel, it does not set fonts, colors, list styles, link styles, heading sizes or layout. With `base.css` and no skin, the pages look like plain browser HTML. That is correct.
 
@@ -731,5 +765,6 @@ If a design session meets one of them, it goes to the ceiling log.
 | 1 | 2026-12-31 | Section 2.1: the head and the footer stay on screen in every skin. `base.css` makes both sticky, sets the scroll padding from `--s-head-height` and `--s-foot-height`, and leaves the footer in the flow while the picker is off | The owner asked for it: on a long page, a visitor had to scroll to the end to reach the footer | `house`: changed on purpose, new references |
 | 1 | 2026-12-31 | Section 2.2: the picker has a button and a panel. Added `skin-picker-button`, `skin-picker-label`, `skin-picker-current`, `skin-picker-panel`, and `data-era` and `data-year` on `li.skin-picker-item`. `ul.skin-picker-list` keeps its class and attributes, and moved from the `nav` into the panel | The owner asked for a list that stays hidden until a visitor asks for it, and that can hold up to 99 skins | `house`: changed on purpose, new references |
 | 1 | 2026-12-31 | Section 2.2: the panel groups the skins by era, and the footer has three step buttons. Added `skin-picker-groups`, `skin-picker-group`, `skin-picker-era`, `skin-picker-name`, `skin-picker-year`, `skin-picker-step` with its three modifiers, and `skin-picker-step-icon`. There is now one `ul.skin-picker-list` per group | The owner chose this design for the open list, and wants to flip through the skins with one tap | `house`: changed on purpose, new references |
+| 1 | 2027-01-01 | Section 3.6: the summary of a project and the quote of a reading render as blocks. `.item-text` on a project is now a `div` that holds `p` elements (it was a `p`, which cannot hold a block). Inside `.item-text` there can be more than one `p`, and `br`, `a`, `code`, `pre`, `strong` and `em`. Added `item-subhead` and the value `text` of `data-kind`. `base.css` wraps code and drops the outer margins of the blocks | The stored texts hold HTML from an older version of the site, and every skin printed the tags | `house`: projects and readings changed on purpose, new references. About, posts and 404: no change |
 
 These entries keep version 1, because version 1 was not yet on the live site.

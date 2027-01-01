@@ -1,9 +1,10 @@
 import React from 'react';
 
 type ExternalLinkProps = {
-  className: 'item-link' | 'link';
+  // A link inside a text has no class, as in the bio.
+  className?: 'item-link' | 'link';
   href: string;
-  kind: 'post' | 'app' | 'source' | 'reading' | 'profile';
+  kind: 'post' | 'app' | 'source' | 'reading' | 'profile' | 'text';
   children: React.ReactNode;
 };
 

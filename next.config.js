@@ -32,6 +32,14 @@ process.env.NEXT_PUBLIC_BUILD_DATE ||= new Date().toISOString().slice(0, 10);
 module.exports = phase => {
   return {
     poweredByHeader: false,
+    // next dev only. Next refuses its hot reload connection from another
+    // host, and the page then reloads itself about once a minute. To test
+    // from a phone, name the address that the phone uses, such as
+    // ALLOWED_DEV_ORIGINS=192.168.1.20 (a comma separates several).
+    allowedDevOrigins: (process.env.ALLOWED_DEV_ORIGINS || '')
+      .split(',')
+      .map(origin => origin.trim())
+      .filter(Boolean),
     // The image copies .next/standalone, which holds only the files the server
     // loads, instead of all production dependencies. The image replaces the
     // generated server.js with ours, which loads env-config.js and dotenv.

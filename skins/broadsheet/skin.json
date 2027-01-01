@@ -6,6 +6,14 @@
   "year": 1890,
   "modes": ["light"],
   "status": "draft",
-  "fonts": [],
-  "notes": "A newspaper front page from about 1890. Black ink on cream paper, a masthead between double rules, narrow justified columns and a dateline before each story. Hierarchy comes from the size of the headline and the weight of the rule, never from color."
+  "fonts": [
+    {
+      "family": "broadsheet-chomsky",
+      "file": "assets/chomsky.woff2",
+      "weight": "400",
+      "style": "normal",
+      "license": "OFL-1.1"
+    }
+  ],
+  "notes": "A newspaper front page from about 1890. Black ink on cream paper, a blackletter nameplate over an edition line, narrow justified columns and a dateline before each story. Hierarchy comes from the size of the headline and the weight of the rule, never from color."
 }

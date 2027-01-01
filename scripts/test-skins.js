@@ -25,6 +25,8 @@ const PORT = 8082;
 const IMAGE = `mcr.microsoft.com/playwright:v${version}-noble`;
 const CONTAINER = `test-skins-${process.pid}`;
 const CONFIG = 'test/skins/playwright.config.ts';
+// The pretest:skins script builds with this day, which a skin can show.
+const BUILD_DATE = '2026-01-01';
 
 const args = process.argv.slice(2);
 const update = args.includes('--update');
@@ -83,12 +85,17 @@ const checkBuiltSkins = () => {
     );
   }
   const page = path.join(ROOT, '.next/server/pages/404.html');
-  if (
-    fs.existsSync(page) &&
-    !fs.readFileSync(page, 'utf8').includes('skin-picker-button')
-  ) {
+  if (!fs.existsSync(page)) return;
+  const html = fs.readFileSync(page, 'utf8');
+  if (!html.includes('skin-picker-button')) {
     throw new Error(
       'The build has no skin picker. Run `npm run test:skins`, or build with NEXT_PUBLIC_SKIN_PICKER=1.'
+    );
+  }
+  // The bar checks compare no images.
+  if (!barsOnly && !html.includes(`data-build-date="${BUILD_DATE}"`)) {
+    throw new Error(
+      `The build has another date than the screenshots. Run \`npm run test:skins\`, or build with NEXT_PUBLIC_BUILD_DATE=${BUILD_DATE}.`
     );
   }
 };

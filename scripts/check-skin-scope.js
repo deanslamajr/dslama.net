@@ -41,6 +41,7 @@ const HIDEABLE = [
   'about-picture-img',
   'mode-toggle-icon',
   'skin-picker-step-icon',
+  'page-keys-switch',
   'page-status-detail',
   'site-busy',
 ];

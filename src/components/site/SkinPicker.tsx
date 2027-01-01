@@ -2,10 +2,11 @@ import React, { useEffect, useRef } from 'react';
 
 import { Skin, useSkin } from '../../contexts/Skin';
 import { cssVars } from './cssVars';
+import { PageKeysSwitch } from './PageKeysSwitch';
 import { groupSkins, randomSkin, stepSkin } from './skinList';
 
 // The build puts the value in the code. This is the only place that reads it.
-const isPickerOn = () => process.env.NEXT_PUBLIC_SKIN_PICKER === '1';
+export const isPickerOn = () => process.env.NEXT_PUBLIC_SKIN_PICKER === '1';
 
 const PANEL_ID = 'skin-picker-panel';
 
@@ -171,6 +172,7 @@ export const SkinPicker: React.FC = () => {
             );
           })}
         </div>
+        <PageKeysSwitch />
       </div>
     </nav>
   );

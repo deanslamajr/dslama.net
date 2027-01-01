@@ -10,16 +10,10 @@ import {
   useLogoutMutation,
 } from '../../graphql/generated/ops';
 import { cssVars } from '../site/cssVars';
+import { NAV_PAGES } from '../site/navPages';
 import { Ornament } from '../site/Ornament';
 import { PageName } from '../site/types';
 import { parseInputFromConsole } from './parseInputFromConsole';
-
-const NAV_PAGES: { name: PageName; href: string }[] = [
-  { name: 'about', href: '/' },
-  { name: 'posts', href: '/posts' },
-  { name: 'projects', href: '/projects' },
-  { name: 'readings', href: '/readings' },
-];
 
 const TitleButton: React.FC = () => {
   const [editModeState, updateEditMode] = useEditModeState();

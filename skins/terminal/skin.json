@@ -4,8 +4,16 @@
   "name": "Green phosphor terminal",
   "era": "Before the web",
   "year": 1983,
-  "modes": ["dark"],
+  "modes": ["light", "dark"],
   "status": "draft",
-  "fonts": [],
-  "notes": "A text terminal of the early 1980s, before the web. One green color on a black tube, one monospace size, and menus that you pick by number. The glow and the scan lines come from the screen, not from the page."
+  "fonts": [
+    {
+      "family": "terminal-vt323",
+      "file": "assets/vt323.woff2",
+      "weight": "400",
+      "style": "normal",
+      "license": "OFL-1.1"
+    }
+  ],
+  "notes": "A text terminal of the early 1980s, before the web. One color on a black tube, 80 columns of one bitmap font, and menus that you pick by number. Each page is the output of a command. The glow and the scan lines come from the screen, not from the page. The switch in the menu changes the green tube for an amber one."
 }

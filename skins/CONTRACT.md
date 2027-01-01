@@ -86,6 +86,7 @@ Rules for the HTML blocks in this file:
               </div>
               …
             </div>
+            <button type="button" class="page-keys-switch">keys 1 to 4 open the pages: on</button>
           </div>
         </nav>
       </footer>
@@ -136,7 +137,7 @@ The head and the footer stay on screen while the page scrolls, in every skin, al
 - `.skin-picker-panel` holds the list. It is a native popover and closed by default. The button, Escape and a click outside the panel work without script. The choice of a skin closes the panel and puts the focus back on the button. The panel also closes when the focus leaves the picker.
 - The open panel is in the top layer of the browser, above every `z-index`. `base.css` puts it on top of the footer bar, limits its height to the space between the two bars, and lets it scroll inside. A skin sets its width, side, colors and border. It lays out the list for up to 99 skins.
 - The panel groups the skins by `era`. The house skin is pinned at the top, in a group without a heading and without `data-era`. The other eras follow in time order, by the lowest `year` of their skins. Inside an era, the order is by `year`, then by name. Each group is a labelled `ul`: the heading is a `p`, not an `h2`, so that the footer adds nothing to the outline of the page.
-- `.skin-picker-groups` holds all groups. A skin lays out the groups there, for example as columns. The panel itself stays free for a filter field above the groups, which comes when the list is longer.
+- `.skin-picker-groups` holds all groups. A skin lays out the groups there, for example as columns. The panel itself stays free for a filter field above the groups, which comes when the list is longer. Below the groups is the switch for the page keys (section 5.5).
 - `button.skin-picker-step` is one of three buttons: `--previous`, `--next` and `--random`. Previous and next walk the order of the panel and wrap around. Random never picks the active skin. They do not open the panel, and they need JavaScript: without it they are on the page and do nothing. The list in the panel works without JavaScript. If the build holds one skin, they do not render.
 - `.skin-picker-step-icon` holds a plain text sign (`←`, `→`, `⇄`). A skin can hide it and draw its own sign on the button or on its pseudo-elements. The name of the button is its `aria-label`.
 - A change of the skin keeps the reader at the same text: the item in the middle of the screen stays there.
@@ -434,7 +435,7 @@ On the 404 page and the error page, no nav link has `aria-current`.
 | Element | Restyle | Hide from view, keep for screen readers | `display:none` |
 | --- | --- | --- | --- |
 | `.site-title`, `.site-logout`, `.mode-toggle` | yes | no | no |
-| `.site-nav` and its links, `.skin-picker`, its buttons, its panel and its links | yes | no | no |
+| `.site-nav` and its links, `.skin-picker`, its buttons, its panel, its links and `.page-keys-switch` | yes | no | no |
 | `.skip-link` | yes | yes, until it has focus | no |
 | `h1.page-title` | yes | yes | no |
 | `.mode-toggle-label`, `.page-status-text` | yes | yes, but the skin must then draw a sign in its place | no |
@@ -446,6 +447,16 @@ On the 404 page and the error page, no nav link has `aria-current`.
 | `.ornament` | yes | not applicable | yes (the default) |
 
 No skin sets `pointer-events: none`, `visibility: hidden`, `opacity: 0` or an off-screen position on a control of the first two rows. The compact head of section 2.1 is the one exception: its tall part scrolls away with the page.
+
+### 5.5 The page keys
+
+The keys 1 to 4 open the about, posts, projects and readings page, in the order of the nav, in every skin. The app does this. A skin needs no rule for it.
+
+- A skin may show the numbers in the nav, for example with a counter on `.site-nav-item`. It must not rely on the keys: each page also has its link, and a phone has no keys.
+- A key does nothing while the focus is in a text field, a select or an editable element, while Ctrl, Alt, Meta or Shift is down, while the editor or its login form is open, and while the panel of the skin picker is open. `/login` has no page keys.
+- `button.page-keys-switch` is the last child of `.skin-picker-panel`. It turns the keys off and on, and the browser remembers the choice. WCAG 2.1.4 asks for such a switch, because a visitor who controls the browser by voice can type a digit by accident. Its text holds the state: `keys 1 to 4 open the pages: on` or `off`.
+- Without the picker there is no switch, so the page keys are then off.
+- `base.css` gives the switch no background and a line above it, so that it is readable in the colors of every panel.
 
 ## 6. Class names
 
@@ -467,6 +478,7 @@ The names are flat. A modifier uses two hyphens. No name depends on a skin.
 | `skin-picker-panel` | `div` | footer | The popover that holds the list of skins |
 | `skin-picker-groups`, `skin-picker-group`, `skin-picker-era` | `div`, `div`, `p` | footer | All groups, the skins of one era, the name of the era |
 | `skin-picker-name`, `skin-picker-year` | `span` | footer | The name and the year in a picker link |
+| `page-keys-switch` | `button` | footer | Turns the keys 1 to 4 off and on (section 5.5) |
 | `skin-picker`, `skin-picker-list`, `skin-picker-item`, `skin-picker-link` | `nav`, `ul`, `li`, `a` | footer | The skin picker |
 | `site-busy` | `div` | shell | Route change in progress |
 | `page`, `page--about`, `page--posts`, `page--projects`, `page--readings`, `page--not-found`, `page--error` | `main` | page | The page and its kind |
@@ -610,7 +622,7 @@ It contains only this:
 5. The blocks in an item text (section 3.6): no margin above the first and below the last, and code that wraps (`white-space: pre-wrap` and `text-align: start` on `pre`, `overflow-wrap: anywhere` and `hyphens: manual` on `pre` and `code`).
 6. The two bars: `position: sticky`, `z-index: 5` and `backdrop-filter: blur(1rem)` on `.site-head` (with `top: 0`) and on `.site-foot:has(.skin-picker-button)` (with `bottom: 0`).
 7. `scroll-padding-top: var(--s-head-height, 6rem)` and `scroll-padding-bottom: var(--s-foot-height, 3.5rem)` on `html`. The controls in the bars get the opposite `scroll-margin`, so that the page does not jump when one of them takes the focus.
-8. The place and the size limits of `.skin-picker-panel`. The panel is anchored to the top of the footer bar (`anchor-name: --site-foot`). A browser without popovers shows the panel all the time, so there it stays in the flow of the footer and is low.
+8. The place and the size limits of `.skin-picker-panel`. The panel is anchored to the top of the footer bar (`anchor-name: --site-foot`). A browser without popovers shows the panel all the time, so there it stays in the flow of the footer and is low. The switch for the page keys, at the end of the panel: a full row without a background, with a line above it.
 9. The one-row layout of the picker: `display: flex` on `.skin-picker` and on its button, the ellipsis on `.skin-picker-current`, and a size of 1.75rem by 1.75rem or more on a step button.
 10. `.skin-picker-panel:not(:popover-open) { display: none !important }`. This rule wins over a skin, so that a skin that sets `display` does not show the closed panel.
 11. `html[data-modes="1"] .mode-toggle { display: none !important }`. This rule wins over a skin, because a skin with one mode has no working toggle.
@@ -710,14 +722,16 @@ All nine fields are required. No other field is allowed in version 1.
 
 Four skins were checked on paper against this contract. Each entry says how the genre moves are reached with CSS only, and what is out of reach.
 
-### 13.1 Green phosphor terminal (dark only)
+### 13.1 Green phosphor terminal
 
-- `modes: ["dark"]`. The app drops the mode toggle. One self-hosted monospace font on `.site`, one color on black.
+- One self-hosted monospace font on `.site`, one color on black. Both modes are dark: one is green and one is amber. With `prefers-color-scheme`, a skin can tell the mode of the system setting from the other one, so green can be the first color that every visitor sees.
+- An entry count in the footer: a counter that starts on `.site` and that each `.item` increments. The footer comes after `main`, so it holds the total.
 - Numbered menu keys: a counter on `.site-nav-item`, printed as `[1]` before each link. Items get line numbers the same way, or zero-padded with `counter(x, decimal-leading-zero)`.
 - Block cursor: `.site-title::after` or `ornament--head` as a solid block with a stepped blink, still under reduced motion. Prompts such as `> ` come from `::before` on `.page-title` and `.item-title`.
 - Scan lines and screen curve: `ornament--site-top` as a fixed overlay with a repeating gradient and `pointer-events: none`.
 - Dates in ISO form: `attr(datetime)` in a pseudo-element of `time`. Year separators: `li[data-first-of-year]::before` with `attr(data-year)`.
-- Not reachable: a key press that opens a menu entry. Text that types itself one character at a time for text of unknown length. A command line that accepts input. A real character grid for the Markdown bio (long words and images break it).
+- The numbers of the menu keys are true: the keys 1 to 4 open the pages (section 5.5).
+- Not reachable: text that types itself one character at a time for text of unknown length. A command line that accepts input. A real character grid for the Markdown bio (long words and images break it).
 
 ### 13.2 Free-host homepage, 1997
 
@@ -765,7 +779,7 @@ The check found gaps that a small additive hook closes. These hooks are already 
 
 If a design session meets one of them, it goes to the ceiling log.
 
-1. Behavior: key shortcuts, typed input, a menu that opens, tabs, windows.
+1. Behavior: key shortcuts other than the page keys (section 5.5), typed input, a menu that opens, tabs, windows.
 2. Data that the pages do not have: visitor counts, today's date (only the day of the build), authors of posts, pictures per item, a "featured" flag.
 3. Moving an element to another branch of the tree, for example the newest posts in a sidebar on the about page.
 4. Per-character effects on text of unknown length.
@@ -783,5 +797,6 @@ If a design session meets one of them, it goes to the ceiling log.
 | 1 | 2026-12-31 | Section 2.2: the panel groups the skins by era, and the footer has three step buttons. Added `skin-picker-groups`, `skin-picker-group`, `skin-picker-era`, `skin-picker-name`, `skin-picker-year`, `skin-picker-step` with its three modifiers, and `skin-picker-step-icon`. There is now one `ul.skin-picker-list` per group | The owner chose this design for the open list, and wants to flip through the skins with one tap | `house`: changed on purpose, new references |
 | 1 | 2027-01-01 | Section 7.5: added `data-build-date`, `--build-date`, `--build-volume` and `--build-number` on `.site` | The `broadsheet` skin needed an edition line under its nameplate, and no date of the paper itself was on the page | `house`: no change |
 | 1 | 2027-01-01 | Section 3.6: the summary of a project and the quote of a reading render as blocks. `.item-text` on a project is now a `div` that holds `p` elements (it was a `p`, which cannot hold a block). Inside `.item-text` there can be more than one `p`, and `br`, `a`, `code`, `pre`, `strong` and `em`. Added `item-subhead` and the value `text` of `data-kind`. `base.css` wraps code and drops the outer margins of the blocks | The stored texts hold HTML from an older version of the site, and every skin printed the tags | `house`: projects and readings changed on purpose, new references. About, posts and 404: no change |
+| 1 | 2027-01-01 | Section 5.5: the keys 1 to 4 open the four pages. Added `button.page-keys-switch` at the end of `.skin-picker-panel`, which turns the keys off, and its rule in `base.css` | The menu of the `terminal` skin has numbers, and they did nothing | `house`: no change |
 
 These entries keep version 1, because version 1 was not yet on the live site.

@@ -7,6 +7,7 @@ import { render } from '@testing-library/react';
 import { SiteShell } from './SiteShell';
 
 jest.mock('../navbar', () => ({ Navbar: () => null }));
+jest.mock('./PageKeys', () => ({ PageKeys: () => null }));
 jest.mock('./SkinPicker', () => ({ SkinPicker: () => null }));
 
 // The build date is read when the module loads.

@@ -96,14 +96,17 @@ html[data-skin="terminal"] body {
   background: var(--s-bg);
 }
 
-/* Safari does not know scrollbar-color. */
+/* Safari does not know scrollbar-color. Not in a narrow window, because this
+   scroll bar takes room from the page. */
 @supports not (scrollbar-color: auto) {
-  html[data-skin="terminal"]::-webkit-scrollbar {
-    background: var(--s-room, var(--s-bg));
-  }
+  @media (min-width: 43em) {
+    html[data-skin="terminal"]::-webkit-scrollbar {
+      background: var(--s-room, var(--s-bg));
+    }
 
-  html[data-skin="terminal"]::-webkit-scrollbar-thumb {
-    background: var(--s-dim);
+    html[data-skin="terminal"]::-webkit-scrollbar-thumb {
+      background: var(--s-dim);
+    }
   }
 }
 

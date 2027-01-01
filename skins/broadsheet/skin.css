@@ -141,6 +141,12 @@ html[data-skin="broadsheet"]
   content: "Readings" / "";
 }
 
+html[data-skin="broadsheet"]
+  .site:is([data-page="not-found"], [data-page="error"])
+  .ornament--site-top::after {
+  content: "Late edition" / "";
+}
+
 /* Masthead */
 
 /* The line under the nameplate: volume and number, the day of the build and the
@@ -200,7 +206,7 @@ html[data-skin="broadsheet"] .site[data-build-date] .ornament--head {
   grid-column: 1;
   height: var(--s-edition-height);
   border-top: 1px solid transparent;
-  font-size: min(1.0625rem, 3.7vw);
+  font-size: min(1.0625rem, 3.4vw);
   letter-spacing: 0;
   line-height: 1.8125rem;
   white-space: nowrap;
@@ -344,7 +350,8 @@ html[data-skin="broadsheet"] .items[data-latest]::before {
   padding: 0.25rem 0;
   border-top: var(--s-hair);
   border-bottom: var(--s-hair);
-  font-size: 1.0625rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
   line-height: 1.2;
   content: "Latest entry " attr(data-latest) " \00a0\00b7\00a0  "
     counter(broadsheet-n) "\00a0 entries" / "";
@@ -366,7 +373,8 @@ html[data-skin="broadsheet"] .item + .item {
 html[data-skin="broadsheet"] .item-title {
   overflow-wrap: anywhere;
   margin: 0;
-  font-size: 1.25rem;
+  --s-rank: 1.375rem;
+  font-size: var(--s-rank);
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
@@ -399,8 +407,8 @@ html[data-skin="broadsheet"] .site .item-link:focus-visible {
  */
 html[data-skin="broadsheet"] .item:nth-child(12n + 2) .item-title,
 html[data-skin="broadsheet"] .item:nth-child(12n + 3) .item-title {
+  --s-rank: 1.75rem;
   font-family: var(--s-display);
-  font-size: 1.75rem;
   line-height: 1.1;
 }
 
@@ -409,10 +417,11 @@ html[data-skin="broadsheet"] .item:nth-child(12n + 9) .item-title,
 html[data-skin="broadsheet"] .item:nth-child(12n + 10) .item-title,
 html[data-skin="broadsheet"] .item:nth-child(12n + 11) .item-title,
 html[data-skin="broadsheet"] .item:nth-child(12n + 12) .item-title {
-  font-size: 1.0625rem;
+  --s-rank: 1.125rem;
 }
 
 html[data-skin="broadsheet"] .item:nth-child(5n + 3) .item-title {
+  font-size: calc(1.1 * var(--s-rank));
   font-style: italic;
   font-weight: 400;
 }
@@ -735,6 +744,15 @@ html[data-skin="broadsheet"] .site pre code {
 html[data-skin="broadsheet"] .about-bio :is(th, td) {
   padding: 0.25rem 0.5rem;
   border: var(--s-hair);
+}
+
+/* The space above and below a text comes from the story. */
+html[data-skin="broadsheet"] .item-text > :first-child {
+  margin-top: 0;
+}
+
+html[data-skin="broadsheet"] .item-text > :last-child {
+  margin-bottom: 0;
 }
 
 /* The links are a boxed notice, as among the small ads. */
@@ -1152,9 +1170,11 @@ html[data-skin="broadsheet"]
     column-rule: var(--s-hair);
   }
 
-  html[data-skin="broadsheet"] .items::before {
+  html[data-skin="broadsheet"] .items[data-latest]::before {
     display: block;
     column-span: all;
+    font-size: 1.0625rem;
+    letter-spacing: 0.06em;
   }
 
   html[data-skin="broadsheet"] .item {
@@ -1192,6 +1212,7 @@ html[data-skin="broadsheet"]
   }
 
   html[data-skin="broadsheet"] .item-text {
+    hyphenate-limit-chars: 7 3 3;
     hyphens: auto;
     text-align: justify;
   }
@@ -1223,6 +1244,18 @@ html[data-skin="broadsheet"]
     font-size: 1rem;
   }
 
+  /* A lead with a block of code: 2 wide columns, so that the lines of the code
+     fit, and the block stays whole. */
+  html[data-skin="broadsheet"] .page--readings .items .item:has(.item-text > pre) {
+    --s-columns: 2;
+  }
+
+  html[data-skin="broadsheet"] .page--readings .item:first-child pre {
+    break-inside: avoid;
+    padding-left: 0;
+    border-left: 0;
+  }
+
   /*
    * A long list gets a new lead after each 11 stories. It closes the columns
    * above it, so the newest stories stay near the top and a reader never has to
@@ -1252,6 +1285,17 @@ html[data-skin="broadsheet"]
       .page--readings
       .item:nth-child(12n + 13)
       .item-text {
+      align-self: center;
+      max-width: 44rem;
+      font-size: 1.1875rem;
+    }
+
+    html[data-skin="broadsheet"]
+      .page--readings
+      .item:nth-child(12n + 13)[data-length="long"]
+      .item-text {
+      align-self: stretch;
+      max-width: none;
       columns: var(--s-columns);
       column-gap: 1.75rem;
       column-rule: var(--s-hair);
@@ -1278,33 +1322,59 @@ html[data-skin="broadsheet"]
     text-align: left;
   }
 
+  /* The picture, then the bio beside the two boxes. */
   html[data-skin="broadsheet"] .page--about[data-state="ready"] {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-rows: auto auto 1fr auto auto;
-    gap: 1rem 2.5rem;
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: 1rem 2rem;
   }
 
   html[data-skin="broadsheet"] .page--about .page-title,
+  html[data-skin="broadsheet"] .page--about .about-picture,
   html[data-skin="broadsheet"] .page--about .ornament--page-bottom {
     grid-column: 1 / -1;
   }
 
-  html[data-skin="broadsheet"] .about-picture {
-    grid-row: 2 / span 3;
-  }
-
   html[data-skin="broadsheet"] .about-bio {
+    grid-row: 3 / span 2;
     font-size: 1.375rem;
   }
 
-  html[data-skin="broadsheet"] .page--about .page-summary {
-    align-self: end;
+  html[data-skin="broadsheet"] .page--about .page-summary,
+  html[data-skin="broadsheet"] .about-links {
+    grid-column: 2;
+  }
+
+  html[data-skin="broadsheet"] .about-links {
+    align-self: start;
   }
 }
 
 @media (min-width: 64em) {
   html[data-skin="broadsheet"] .page:not(.page--projects) .items {
     --s-columns: 3;
+  }
+
+  /* The picture at the left is as high as the bio and the boxes together. */
+  html[data-skin="broadsheet"] .page--about[data-state="ready"] {
+    grid-template-rows: auto auto auto 1fr auto;
+    column-gap: 2.5rem;
+  }
+
+  html[data-skin="broadsheet"] .page--about .about-picture {
+    grid-row: 2 / span 3;
+    grid-column: 1;
+    align-self: stretch;
+    max-height: 48rem;
+  }
+
+  html[data-skin="broadsheet"] .about-picture-img {
+    height: 100%;
+  }
+
+  html[data-skin="broadsheet"] .about-bio {
+    grid-row: 2;
+    grid-column: 2;
   }
 
   /* The bar of the picker has room for the colophon at the left. */

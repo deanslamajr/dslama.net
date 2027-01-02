@@ -372,6 +372,7 @@ html[data-skin="bento"] .skin-picker-label {
 }
 
 html[data-skin="bento"] .skin-picker-button::after {
+  content: "\25B4";
   content: "\25B4" / "";
   flex: none;
   color: var(--s-muted);
@@ -390,6 +391,7 @@ html[data-skin="bento"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-
 html[data-skin="bento"]
   .skin-picker:has(.skin-picker-panel:popover-open)
   .skin-picker-button::after {
+  content: "\25BE";
   content: "\25BE" / "";
 }
 
@@ -583,11 +585,12 @@ html[data-skin="bento"] .ornament--page-bottom::after {
 }
 
 html[data-skin="bento"] .ornament--page-top::before {
+  content: "Site updated";
   content: "Site updated" / "";
 }
 
 html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
-  content: var(--build-date) / "";
+  content: var(--build-date);
   font-size: 1.0625rem;
   font-weight: 650;
   letter-spacing: -0.02em;
@@ -595,11 +598,19 @@ html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
   text-wrap: balance;
 }
 
+/* A fallback above it does not work for a value with var(). */
+@supports (content: "a" / "b") {
+  html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
+    content: var(--build-date) / "";
+  }
+}
+
 html[data-skin="bento"] .page:has(.items) .ornament--page-bottom {
   flex-direction: column-reverse;
 }
 
 html[data-skin="bento"] .ornament--page-bottom::before {
+  content: counter(bento-items);
   content: counter(bento-items) / "";
   font-size: 3.5rem;
   font-variant-numeric: tabular-nums;
@@ -609,18 +620,22 @@ html[data-skin="bento"] .ornament--page-bottom::before {
 }
 
 html[data-skin="bento"] .ornament--page-bottom::after {
+  content: "In this list";
   content: "In this list" / "";
 }
 
 html[data-skin="bento"] .page--posts .ornament--page-bottom::after {
+  content: "Posts";
   content: "Posts" / "";
 }
 
 html[data-skin="bento"] .page--projects .ornament--page-bottom::after {
+  content: "Projects";
   content: "Projects" / "";
 }
 
 html[data-skin="bento"] .page--readings .ornament--page-bottom::after {
+  content: "Readings";
   content: "Readings" / "";
 }
 
@@ -882,6 +897,13 @@ html[data-skin="bento"] .page--posts .item-text {
   color: var(--s-muted);
 }
 
+@media (hover: hover) {
+  html[data-skin="bento"] .page--posts .item:has(.item-link):hover,
+  html[data-skin="bento"] .about-link:hover {
+    border-color: var(--s-muted);
+  }
+}
+
 html[data-skin="bento"] .page--posts .item:nth-child(6n + 2) {
   background-color: var(--s-tint-lilac);
 }
@@ -1081,6 +1103,7 @@ html[data-skin="bento"] .site[data-page="error"] .site-foot:has(.skin-picker-but
 
 html[data-skin="bento"] .page--not-found::before,
 html[data-skin="bento"] .page--error::before {
+  content: "404";
   content: "404" / "";
   color: var(--s-muted);
   font-size: clamp(6rem, 30vw, 11rem);
@@ -1360,6 +1383,7 @@ html[data-skin="bento"] .ornament--busy {
   }
 
   html[data-skin="bento"] .page--readings .item-date::before {
+    content: "\B7";
     content: "\B7" / "";
     margin: 0 0.5rem;
   }
@@ -1374,6 +1398,33 @@ html[data-skin="bento"] .ornament--busy {
 @media (min-width: 48em) and (max-width: 63.99em) {
   html[data-skin="bento"] .page--posts .item:last-child:nth-child(even) {
     grid-column: span 2;
+  }
+
+  /* About: the photo beside the statement and the date, then a row of links. */
+  html[data-skin="bento"] .page--about:has(.about-picture) .page-head {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  html[data-skin="bento"] .site[data-build-date] .page--about:has(.about-picture) .ornament--page-top {
+    grid-area: 2 / 1 / 3 / 3;
+    flex-direction: column;
+  }
+
+  html[data-skin="bento"] .page--about .about-picture {
+    grid-area: 1 / 3 / 3 / -1;
+    min-height: 22rem;
+  }
+
+  html[data-skin="bento"] .page--about .about-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html[data-skin="bento"] .page--about .about-link:first-child:nth-last-child(odd) {
+    grid-column: auto;
+  }
+
+  html[data-skin="bento"] .page--about .about-bio {
+    font-size: 1.1875rem;
   }
 }
 
@@ -1489,7 +1540,18 @@ html[data-skin="bento"] .ornament--busy {
     grid-column: 1 / -1;
   }
 
+  /* The name at the top, the text at the bottom of the cell. */
+  html[data-skin="bento"] .page--projects .item {
+    min-height: 29rem;
+  }
+
+  html[data-skin="bento"] .page--projects .item-title {
+    font-size: 3.5rem;
+    letter-spacing: -0.05em;
+  }
+
   html[data-skin="bento"] .page--projects .item-lede {
+    margin-top: auto;
     font-size: 1.5rem;
     letter-spacing: -0.025em;
     line-height: 1.2;
@@ -1498,6 +1560,10 @@ html[data-skin="bento"] .ornament--busy {
   html[data-skin="bento"] .page--projects .item-text {
     max-width: 42rem;
     font-size: 1rem;
+  }
+
+  html[data-skin="bento"] .page--projects .item-links {
+    margin-top: 0.5rem;
   }
 
   html[data-skin="bento"] .page--readings .item {
@@ -1580,21 +1646,6 @@ html[data-skin="bento"] .ornament--busy {
     transition: transform 180ms ease;
   }
 
-  html[data-skin="bento"] .page--posts .item:has(.item-link):hover,
-  html[data-skin="bento"] .about-link:hover {
-    transform: translateY(-2px);
-  }
-
-  html[data-skin="bento"] .skin-picker-link:hover {
-    transform: translateY(-1px);
-  }
-
-  html[data-skin="bento"] .page--posts .item:hover .ornament--item-top,
-  html[data-skin="bento"] .item:has(.item-link:hover) .ornament--item-top,
-  html[data-skin="bento"] .about-link .link:hover::before {
-    transform: translate(3px, -3px);
-  }
-
   html[data-skin="bento"] .page[data-state="loading"] .ornament--status,
   html[data-skin="bento"] .page[data-state="loading"] .ornament--status::before,
   html[data-skin="bento"] .page[data-state="loading"] .ornament--status::after,
@@ -1611,10 +1662,21 @@ html[data-skin="bento"] .ornament--busy {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Not on a touch screen, which keeps the hover state after a tap. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
   html[data-skin="bento"] .page--posts .item:has(.item-link):hover,
   html[data-skin="bento"] .about-link:hover {
-    border-color: currentColor;
+    transform: translateY(-2px);
+  }
+
+  html[data-skin="bento"] .skin-picker-link:hover {
+    transform: translateY(-1px);
+  }
+
+  html[data-skin="bento"] .page--posts .item:hover .ornament--item-top,
+  html[data-skin="bento"] .item:has(.item-link:hover) .ornament--item-top,
+  html[data-skin="bento"] .about-link .link:hover::before {
+    transform: translate(3px, -3px);
   }
 }
 

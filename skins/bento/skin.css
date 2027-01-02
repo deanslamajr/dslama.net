@@ -668,6 +668,7 @@ html[data-skin="bento"] .page--about {
 html[data-skin="bento"] .about-picture {
   min-height: 20rem;
   background-image: var(--picture);
+  background-origin: border-box;
   background-position: center;
   background-size: cover;
 }

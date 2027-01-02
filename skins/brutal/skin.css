@@ -244,7 +244,7 @@ html[data-skin="brutal"] .site-title {
   margin: 0.875rem 0 0.5rem;
   padding: 0 0.875rem;
   background: var(--s-plum);
-  font-size: 1.625rem;
+  font-size: min(1.625rem, 10vw);
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -252,7 +252,9 @@ html[data-skin="brutal"] .site-title {
 }
 
 html[data-skin="brutal"] .site-logout {
-  grid-area: logout;
+  grid-area: 1 / 1 / 2 / -1;
+  justify-self: end;
+  margin-right: 3px;
   height: 2.125rem;
   padding: 0 0.625rem;
   background: var(--s-card);
@@ -584,7 +586,6 @@ html[data-skin="brutal"] .item:nth-child(5n) {
 }
 
 html[data-skin="brutal"] .item-title {
-  display: flow-root;
   margin: 0;
   padding: 1.25rem 1rem 0.875rem;
   border-bottom: var(--s-b);
@@ -662,10 +663,16 @@ html[data-skin="brutal"] .page--projects .item-link::after {
   white-space: nowrap;
 }
 
+html[data-skin="brutal"] .page--projects .item-title:has(.item-link) {
+  position: relative;
+  padding-bottom: 2.875rem;
+}
+
 html[data-skin="brutal"] .page--projects .item-link::after {
-  float: left;
-  clear: left;
-  margin-top: 0.5rem;
+  position: absolute;
+  left: 1rem;
+  bottom: 0.875rem;
+  max-width: calc(100% - 2rem);
 }
 
 /* The date is a sticker over the corner of the card. */
@@ -924,7 +931,7 @@ html[data-skin="brutal"] .page-status--error .ornament--status {
 
 html[data-skin="brutal"] .site-busy {
   position: fixed;
-  top: calc(var(--s-head-height) + 0.75rem);
+  bottom: calc(var(--s-foot-height) + 0.75rem);
   right: 1rem;
   z-index: 10;
   pointer-events: none;
@@ -953,7 +960,7 @@ html[data-skin="brutal"] .site-foot:has(.skin-picker-button) {
 
 html[data-skin="brutal"] .skin-picker {
   justify-content: center;
-  gap: 0.5rem;
+  gap: min(0.5rem, 2.2vw);
   padding-right: 3px;
 }
 
@@ -968,16 +975,16 @@ html[data-skin="brutal"] .skin-picker-step {
 
 html[data-skin="brutal"] .skin-picker-button {
   flex: 0 1 auto;
-  gap: 0.5rem;
+  gap: min(0.5rem, 2.2vw);
   align-items: stretch;
-  padding-right: 0.625rem;
+  padding-right: min(0.625rem, 2.6vw);
   line-height: calc(var(--s-key) - 6px);
 }
 
 /* The word is a black label at the start of the button. */
 html[data-skin="brutal"] .skin-picker-label {
   flex: none;
-  padding: 0 0.5rem;
+  padding: 0 min(0.5rem, 2.2vw);
   background: var(--s-ink);
   color: var(--s-card);
 }
@@ -986,8 +993,8 @@ html[data-skin="brutal"] .skin-picker-button::after {
   content: "";
   flex: none;
   align-self: center;
-  width: 0.75rem;
-  height: 0.5rem;
+  width: min(0.75rem, 3.2vw);
+  height: min(0.5rem, 2.2vw);
   background: var(--s-ink);
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
@@ -1206,6 +1213,10 @@ html[data-skin="brutal"] .page-keys-switch {
     font-size: 1.75rem;
   }
 
+  html[data-skin="brutal"] .site-logout {
+    grid-area: logout;
+  }
+
   html[data-skin="brutal"] .site-nav-list {
     gap: 0.875rem;
   }
@@ -1238,6 +1249,45 @@ html[data-skin="brutal"] .page-keys-switch {
     font-size: 1.25rem;
   }
 
+  /* A starburst next to the page title counts the items. */
+  html[data-skin="brutal"] .items[data-count] {
+    position: relative;
+  }
+
+  html[data-skin="brutal"] .items[data-count]::before,
+  html[data-skin="brutal"] .items[data-count]::after {
+    content: "";
+    position: absolute;
+    top: -16rem;
+    right: 1rem;
+    width: 12rem;
+    height: 12rem;
+    background: var(--s-ink);
+    clip-path: polygon(50.0% 0.0%, 58.9% 11.0%, 71.7% 5.0%, 74.9% 18.7%, 89.1% 18.8%, 86.0% 32.6%, 98.7% 38.9%, 90.0% 50.0%, 98.7% 61.1%, 86.0% 67.4%, 89.1% 81.2%, 74.9% 81.3%, 71.7% 95.0%, 58.9% 89.0%, 50.0% 100.0%, 41.1% 89.0%, 28.3% 95.0%, 25.1% 81.3%, 10.9% 81.2%, 14.0% 67.4%, 1.3% 61.1%, 10.0% 50.0%, 1.3% 38.9%, 14.0% 32.6%, 10.9% 18.8%, 25.1% 18.7%, 28.3% 5.0%, 41.1% 11.0%);
+    translate: 3px 3px;
+    rotate: 8deg;
+    scale: 1.11;
+  }
+
+  html[data-skin="brutal"] .items[data-count]::after {
+    content: attr(data-count) "\A" var(--s-word) / "";
+    display: grid;
+    place-content: center;
+    background: var(--s-pink);
+    font-family: var(--s-heavy);
+    font-size: 1.75rem;
+    line-height: 1;
+    text-align: center;
+    white-space: pre;
+    translate: none;
+    scale: 1;
+  }
+
+  html[data-skin="brutal"] .page--readings .items::before,
+  html[data-skin="brutal"] .page--readings .items::after {
+    right: -3rem;
+  }
+
   html[data-skin="brutal"] .page--posts .items {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 3rem 2.25rem;
@@ -1260,6 +1310,14 @@ html[data-skin="brutal"] .page-keys-switch {
   html[data-skin="brutal"] .page--projects .item-title {
     padding: 1.5rem 1.25rem 1rem;
     font-size: 2.25rem;
+  }
+
+  html[data-skin="brutal"] .page--projects .item-title:has(.item-link) {
+    padding-bottom: 3.25rem;
+  }
+
+  html[data-skin="brutal"] .page--projects .item-link::after {
+    left: 1.25rem;
   }
 
   html[data-skin="brutal"] .page--projects .item-lede,
@@ -1407,6 +1465,11 @@ html[data-skin="brutal"] .page-keys-switch {
   html[data-skin="brutal"] .ornament--site-top::before,
   html[data-skin="brutal"] .ornament--site-top::after {
     animation: brutal-ticker 90s linear infinite;
+  }
+
+  html[data-skin="brutal"] .ornament--site-top:hover::before,
+  html[data-skin="brutal"] .ornament--site-top:hover::after {
+    animation-play-state: paused;
   }
 
   html[data-skin="brutal"] .page .ornament--status::before {

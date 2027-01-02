@@ -1610,10 +1610,17 @@ html[data-skin="bento"] .ornament--busy {
 
   html[data-skin="bento"] .page--about .about-bio {
     grid-area: 3 / 1 / 4 / 8;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.4;
+    letter-spacing: -0.015em;
+    line-height: 1.45;
+  }
+
+  /* A bio of one paragraph is a statement, and it fills its cell. */
+  html[data-skin="bento"] .page--about .about-bio:not(:has(> :nth-child(2))) {
+    font-size: 1.75rem;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
   }
 
   /* Without a photo, the cells use the whole width. */

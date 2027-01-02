@@ -4,8 +4,17 @@
   "name": "Neubrutalism",
   "era": "Late 2010s",
   "year": 2019,
-  "modes": ["light"],
+  "modes": ["light", "dark"],
+  "looks": ["yellow", "violet"],
   "status": "draft",
-  "fonts": [],
-  "notes": "Neubrutalism of the late 2010s: a loud answer to years of soft, safe interfaces. Thick black outlines, hard shadows without blur, raw color and heavy type. Every block looks like a sticker that you can press."
+  "fonts": [
+    {
+      "family": "brutal-black",
+      "file": "assets/archivo-black.woff2",
+      "weight": "400",
+      "style": "normal",
+      "license": "OFL-1.1"
+    }
+  ],
+  "notes": "Neubrutalism of the late 2010s: a loud answer to years of soft, safe interfaces. Thick black outlines, hard shadows without blur, raw color and heavy type. Every block looks like a sticker that you can press. The switch in the head changes the yellow ground for violet."
 }

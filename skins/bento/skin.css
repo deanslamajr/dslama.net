@@ -397,7 +397,7 @@ html[data-skin="bento"] .skin-picker-panel {
   width: min(calc(100% - 1.5rem), 46rem);
   margin-bottom: 0.5rem;
   padding: 0.75rem;
-  border: 1px solid var(--s-line);
+  border: 1px solid var(--s-muted);
   border-radius: 1.5rem;
   background: var(--s-ground);
   color: var(--s-text);
@@ -782,8 +782,8 @@ html[data-skin="bento"] .item {
   counter-increment: bento-items;
 }
 
-/* The year is the small label above the title. */
-html[data-skin="bento"] .item::before {
+/* The small label above the title: the year of a reading, the host of a link. */
+html[data-skin="bento"] .page--readings .item::before {
   content: attr(data-year);
   content: attr(data-year) / "";
   color: var(--s-muted);
@@ -793,7 +793,7 @@ html[data-skin="bento"] .item::before {
   line-height: 1.25rem;
 }
 
-html[data-skin="bento"] .item:not([data-year])::before {
+html[data-skin="bento"] .page--readings .item:not([data-year])::before {
   display: none;
 }
 
@@ -805,11 +805,14 @@ html[data-skin="bento"] .item-title {
   text-wrap: pretty;
 }
 
-html[data-skin="bento"] .item:not([data-year]) .item-title {
+html[data-skin="bento"] .page--readings .item:not([data-year]) .item-title {
   padding-right: 1.5rem;
 }
 
 html[data-skin="bento"] .item-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
   border-radius: 0.25rem;
   text-decoration: none;
 }
@@ -818,6 +821,23 @@ html[data-skin="bento"] .item-link:hover,
 html[data-skin="bento"] .item-link:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 2px;
+}
+
+html[data-skin="bento"] .item-link::after {
+  content: attr(data-host);
+  content: attr(data-host) / "";
+  order: -1;
+  padding-right: 1.5rem;
+  color: var(--s-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.25rem;
+}
+
+/* A reading names its publication, so it does not need the host too. */
+html[data-skin="bento"] .page--readings .item-link::after {
+  display: none;
 }
 
 html[data-skin="bento"] .item-text {
@@ -885,7 +905,7 @@ html[data-skin="bento"] .page--posts .item:first-child {
   color: var(--s-on-feature);
 }
 
-html[data-skin="bento"] .page--posts .item:first-child::before,
+html[data-skin="bento"] .page--posts .item:first-child .item-link::after,
 html[data-skin="bento"] .page--posts .item:first-child .item-text,
 html[data-skin="bento"] .page--posts .item:first-child .item-meta {
   color: var(--s-on-feature-soft);
@@ -920,28 +940,6 @@ html[data-skin="bento"] .page--projects .item-title {
   font-size: clamp(1.75rem, 3.6vw, 2.75rem);
   letter-spacing: -0.04em;
   line-height: 1.05;
-}
-
-html[data-skin="bento"] .item-link::after {
-  content: attr(data-host);
-  content: attr(data-host) / "";
-  display: block;
-  margin-top: 0.375rem;
-  color: var(--s-muted);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.4;
-}
-
-/* All posts are on one host, and the large cell has no room to repeat it. */
-html[data-skin="bento"] .page--posts .item-link::after {
-  margin-top: 0.25rem;
-}
-
-html[data-skin="bento"] .page--posts .item:first-child .item-link::after {
-  color: var(--s-on-feature-soft);
-  font-size: 0.875rem;
 }
 
 html[data-skin="bento"] .item-lede {
@@ -1440,16 +1438,37 @@ html[data-skin="bento"] .ornament--busy {
 
   html[data-skin="bento"] .page--posts .item:nth-child(4) .item-title,
   html[data-skin="bento"] .page--posts .item:nth-child(6n + 5) .item-title,
-  html[data-skin="bento"] .page--posts .item:nth-child(6n + 9) .item-title {
+  html[data-skin="bento"] .page--posts .item:nth-child(6n + 9) .item-title,
+  html[data-skin="bento"] .page--posts .item:nth-child(3n + 5):nth-last-child(2) .item-title,
+  html[data-skin="bento"] .page--posts .item:nth-child(3n + 6):last-child .item-title {
     font-size: 1.625rem;
     letter-spacing: -0.03em;
     line-height: 1.15;
     text-wrap: balance;
   }
 
+  /* The title at the top, the text at the bottom: no hole at the end. */
+  html[data-skin="bento"] .page--posts .item:first-child {
+    gap: 1.25rem;
+  }
+
+  html[data-skin="bento"] .page--posts .item:first-child .item-title {
+    font-size: 3.75rem;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  html[data-skin="bento"] .page--posts .item:first-child .item-link {
+    gap: 1rem;
+  }
+
   html[data-skin="bento"] .page--posts .item:first-child .item-text {
-    max-width: 32rem;
+    margin-top: auto;
     font-size: 1.1875rem;
+  }
+
+  html[data-skin="bento"] .page--posts .item:first-child .item-meta {
+    margin-top: 0;
   }
 
   /* Projects: a wide and a narrow cell, then a narrow and a wide one. */
@@ -1507,7 +1526,7 @@ html[data-skin="bento"] .ornament--busy {
 
   html[data-skin="bento"] .page--about .about-picture {
     grid-area: 1 / 8 / 4 / -1;
-    min-height: 36rem;
+    min-height: 34rem;
   }
 
   html[data-skin="bento"] .page--about .about-links {
@@ -1525,8 +1544,10 @@ html[data-skin="bento"] .ornament--busy {
 
   html[data-skin="bento"] .page--about .about-bio {
     grid-area: 3 / 1 / 4 / 8;
-    padding: calc(var(--s-pad) + 0.25rem);
-    font-size: 1.1875rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
   }
 
   /* Without a photo, the cells use the whole width. */

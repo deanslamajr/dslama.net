@@ -202,10 +202,14 @@ html[data-skin="gloss"] .site-head:has(.site-title:focus-visible, .site-logout:f
   top: 0;
 }
 
-html[data-skin="gloss"] .site .site-head a:focus-visible,
+/* Gold on the blue of the band, and the dark ring inside a light tab. */
 html[data-skin="gloss"] .site .site-head button:focus-visible {
-  outline-color: #ffc94d;
-  outline-offset: -3px;
+  outline-color: #ffd15c;
+}
+
+html[data-skin="gloss"] .site .site-head .site-title:focus-visible,
+html[data-skin="gloss"] .site .site-head a:focus-visible {
+  outline-offset: -4px;
 }
 
 html[data-skin="gloss"] .site-title {

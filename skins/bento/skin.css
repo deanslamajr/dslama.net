@@ -505,8 +505,8 @@ html[data-skin="bento"] .page-keys-switch {
 html[data-skin="bento"] .page {
   flex: 1 0 auto;
   display: grid;
-  /* Only the two number cells sit side by side, and the date needs more room. */
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  /* Only the two number cells sit side by side, and only if both have room. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
   gap: var(--s-gap);
   align-content: start;
   counter-reset: bento-items;
@@ -596,7 +596,7 @@ html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
    * after the weekday: "Updated Thursday, / 1 January 2026".
    */
   content: "Updated " var(--build-date);
-  font-size: min(1.0625rem, 7vw);
+  font-size: 0.9375rem;
   font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -617,8 +617,7 @@ html[data-skin="bento"] .page:has(.items) .ornament--page-bottom {
 html[data-skin="bento"] .ornament--page-bottom::before {
   content: counter(bento-items);
   content: counter(bento-items) / "";
-  /* Limited to the width of its cell when the text is large. */
-  font-size: min(3.5rem, 13vw);
+  font-size: 3.5rem;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   letter-spacing: -0.06em;
@@ -1248,10 +1247,6 @@ html[data-skin="bento"] .ornament--busy {
 }
 
 @media (max-width: 22.49em) {
-  html[data-skin="bento"] .page {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  }
-
   html[data-skin="bento"] .site-nav-link {
     padding: 0 0.25rem;
     font-size: 0.75rem;
@@ -1315,10 +1310,6 @@ html[data-skin="bento"] .ornament--busy {
     min-height: 2.5rem;
     padding: 0 1.125rem;
     border-radius: 1.25rem;
-    font-size: 0.9375rem;
-  }
-
-  html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
     font-size: 0.9375rem;
   }
 

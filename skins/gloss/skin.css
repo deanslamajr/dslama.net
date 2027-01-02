@@ -337,22 +337,30 @@ html[data-skin="gloss"] .site .site-nav-link[aria-current="page"] {
   color: var(--s-join-text);
 }
 
-/* The switch between the two looks: a round gel with the other look in it. */
+/* The switch between the two looks: a gel pill with a sample and the name of
+   the other look. On a phone its size follows the screen, as the tabs do. */
 html[data-skin="gloss"] .site .mode-toggle {
   grid-row: 2;
   grid-column: 2;
   align-self: center;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  min-width: 0;
+  display: flex;
+  gap: 0.35em;
+  align-items: center;
   height: 2rem;
-  padding: 0;
+  padding: 0 0.6em 0 0.45em;
+  font-size: min(0.875rem, 3.6vw);
+  line-height: 1.2;
+}
+
+html[data-skin="gloss"] .site .mode-toggle::after {
+  content: var(--s-other-look);
+  content: var(--s-other-look) / "";
 }
 
 html[data-skin="gloss"] .mode-toggle-icon {
-  width: 1rem;
-  height: 1rem;
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
   border: 1px solid rgba(0, 0, 0, 0.55);
   border-radius: 50%;
   background: linear-gradient(to bottom, #8b959f 0, #4b545d 50%, #0a0c0e 50%, #30373e 100%);
@@ -1141,20 +1149,11 @@ html[data-skin="gloss"] .site .page-keys-switch {
     font-size: 1.125rem;
   }
 
-  /* There is room for the name of the other look. */
   html[data-skin="gloss"] .site .mode-toggle {
-    display: flex;
     gap: 0.5rem;
-    align-items: center;
-    width: auto;
     height: 2.125rem;
     padding: 0 1rem 0 0.75rem;
     font-size: 0.9375rem;
-  }
-
-  html[data-skin="gloss"] .site .mode-toggle::after {
-    content: var(--s-other-look);
-    content: var(--s-other-look) / "";
   }
 
   html[data-skin="gloss"] .page {
@@ -1197,11 +1196,7 @@ html[data-skin="gloss"] .site .page-keys-switch {
     padding-bottom: 3.75rem;
   }
 
-  /* Readings: one column with a comfortable line, the leaf beside it. */
-  html[data-skin="gloss"] .page--readings {
-    max-width: 54rem;
-  }
-
+  /* Readings: one column, the leaf beside the text. */
   html[data-skin="gloss"] .page--readings .items {
     gap: 1.5rem;
   }
@@ -1291,6 +1286,52 @@ html[data-skin="gloss"] .site .page-keys-switch {
   html[data-skin="gloss"] .page--error {
     margin-top: 2.5rem;
     padding: 2.5rem 2rem 3rem;
+  }
+}
+
+/* A reading is as wide as the header, and the author stands beside the bubble,
+   so the line of the quote stays short. */
+@media (min-width: 60em) {
+  html[data-skin="gloss"] .page--readings .item {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    column-gap: 2rem;
+  }
+
+  html[data-skin="gloss"] .page--readings .item-title {
+    grid-column: 1 / -1;
+  }
+
+  html[data-skin="gloss"] .page--readings .item-quote {
+    grid-row: 2;
+    grid-column: 1;
+    align-self: start;
+  }
+
+  html[data-skin="gloss"] .page--readings .item-quote::after {
+    top: 1.75rem;
+    left: 100%;
+    width: 0.875rem;
+    height: 1rem;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  html[data-skin="gloss"] .page--readings .item-meta {
+    flex-direction: column;
+    grid-row: 2;
+    grid-column: 2;
+    align-items: flex-start;
+    align-self: start;
+    min-width: 0;
+    margin-top: 2.75rem;
+  }
+
+  html[data-skin="gloss"] .item-author {
+    max-width: 100%;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
   }
 }
 

@@ -4,8 +4,9 @@
   "name": "Three-column weblog",
   "era": "Dot-com polish",
   "year": 2003,
-  "modes": ["light"],
+  "modes": ["light", "dark"],
+  "looks": ["light slate", "dark slate"],
   "status": "draft",
   "fonts": [],
-  "notes": "A personal weblog of about 2003. A banner on top, the entries in the middle and a narrow list of links on each side. The type is small, the rules are dotted, and each entry carries a date bar and a 'posted' line."
+  "notes": "A personal weblog of about 2003. A banner on top, the entries in the middle and a narrow list of links on each side. The type is small, the rules are dotted, and each entry carries a date bar and a 'posted' line. The style switch in the sidebar changes the light slate for a dark one."
 }

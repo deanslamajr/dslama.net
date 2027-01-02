@@ -1,29 +1,52 @@
 /*
- * Flat live tiles, 2013. Square tiles of pure color on a plain ground, thin
- * large lower case type, a strict grid. No shadow, radius, line or texture.
+ * Flat live tiles, 2013. Flat blocks of pure color in a tight even grid, thin
+ * large lower case type, a row of words as the menu, and an app bar at the foot
+ * of the screen. No shadow, no gradient, no texture, and no round corner except
+ * the circles of the icon buttons.
  */
+
+/* ---------- 1. Fonts and tokens ---------- */
+
+@font-face {
+  font-family: "tiles-sans";
+  src: url("assets/open-sans-light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "tiles-sans";
+  src: url("assets/open-sans-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 html[data-skin="tiles"] {
   --s-ground: #ffffff;
   --s-text: #1b1b1b;
-  --s-muted: #5a5a5a;
+  --s-muted: #666666;
   --s-link: #0050ef;
   --s-visited: #6a00b8;
+  --s-block: #ececec;
+  --s-bar: #e6e6e6;
+  /* The accents. White text on each of them has a contrast of 4.7 or more. Only
+     amber is a light color, so its text is black (9.9). */
   --s-cobalt: #0050ef;
-  --s-teal: #00707a;
-  --s-magenta: #b4009e;
+  --s-amber: #f0a30a;
+  --s-magenta: #d80073;
   --s-green: #107c10;
-  --s-orange: #c43e00;
   --s-purple: #6a00b8;
+  --s-teal: #007f94;
   --s-crimson: #a4262c;
-  --s-steel: #486860;
-  --s-on-tile: #ffffff;
-  --s-mono: Consolas, Menlo, "DejaVu Sans Mono", monospace;
-  /* The bars: the whole header and the footer row. */
-  --s-head-height: 6.75rem;
-  --s-foot-height: 3.5rem;
+  --s-gap: 0.5rem;
   --s-side: 3rem;
-  --s-panel: #f2f2f2;
+  --s-mono: Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  /* The part of the head that scrolls away, and the two bars that stay. */
+  --s-head-top: 2.75rem;
+  --s-head-height: 3.5rem;
+  --s-foot-height: 3.25rem;
   background: var(--s-ground);
   color-scheme: light;
 }
@@ -31,10 +54,11 @@ html[data-skin="tiles"] {
 html[data-skin="tiles"][data-mode="dark"] {
   --s-ground: #000000;
   --s-text: #ffffff;
-  --s-muted: #b0b0b0;
+  --s-muted: #9a9a9a;
   --s-link: #7fb2ff;
   --s-visited: #c9a6ff;
-  --s-panel: #1b1b1b;
+  --s-block: #1f1f1f;
+  --s-bar: #1f1f1f;
   color-scheme: dark;
 }
 
@@ -42,20 +66,22 @@ html[data-skin="tiles"] body {
   background: var(--s-ground);
 }
 
-/* Shell */
+/* ---------- 2. Shell ---------- */
 
 html[data-skin="tiles"] .site {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  max-width: 72rem;
+  max-width: 86rem;
   margin: 0;
   padding: 0 var(--s-side);
-  font-family: "Segoe UI", "Helvetica Neue", "Noto Sans", "Open Sans", "Liberation Sans", Arial, sans-serif;
-  font-size: 0.9375rem;
+  overflow-x: clip;
+  background: var(--s-ground);
+  color: var(--s-text);
+  font-family: "tiles-sans", "Segoe UI", "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
-  color: var(--s-text);
   text-align: left;
   overflow-wrap: break-word;
 }
@@ -84,25 +110,39 @@ html[data-skin="tiles"] .site .skip-link:focus {
 
 html[data-skin="tiles"] .site code,
 html[data-skin="tiles"] .site pre {
+  background: var(--s-block);
   font-family: var(--s-mono);
+  font-size: 0.875em;
   overflow-wrap: anywhere;
 }
 
+html[data-skin="tiles"] .site code {
+  padding: 0.1em 0.3em;
+}
+
 html[data-skin="tiles"] .site pre {
+  padding: 0.75rem 1rem;
   white-space: pre-wrap;
 }
 
-/* Head */
+/* ---------- 3. Head: a small name, and a row of large words ---------- */
 
+/* Only the row of words stays on screen. The row with the name scrolls away. */
 html[data-skin="tiles"] .site-head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: var(--s-head-top) auto;
   align-items: center;
-  gap: 0.5rem 1rem;
-  margin: 0 calc(-1 * var(--s-side)) 1.5rem;
-  padding: 1rem var(--s-side) 0.5rem;
+  top: calc(-1 * var(--s-head-top));
+  column-gap: 0.75rem;
+  margin: 0 calc(-1 * var(--s-side));
+  padding: 0 var(--s-side);
   background: var(--s-ground);
   backdrop-filter: none;
+}
+
+html[data-skin="tiles"] .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+  top: 0;
 }
 
 html[data-skin="tiles"] .site-title,
@@ -110,231 +150,147 @@ html[data-skin="tiles"] .site-logout,
 html[data-skin="tiles"] .mode-toggle {
   min-height: 1.75rem;
   margin: 0;
-  padding: 0.25rem 0;
+  padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-transform: uppercase;
 }
 
 html[data-skin="tiles"] .site-title {
-  font-size: 1.5rem;
-  font-weight: 300;
-  line-height: 1.25;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  justify-self: start;
   text-align: left;
 }
 
-html[data-skin="tiles"] .site-title + .site-logout,
-html[data-skin="tiles"] .site-title + .mode-toggle {
-  margin-left: auto;
-}
-
 html[data-skin="tiles"] .site-logout {
-  padding: 0.25rem 0.625rem;
-  border: 2px solid var(--s-text);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  color: var(--s-muted);
 }
 
 html[data-skin="tiles"] .mode-toggle {
+  grid-column: 2;
+  grid-row: 2;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
 }
 
+/* A circle, half full. */
 html[data-skin="tiles"] .mode-toggle-icon {
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 1.375rem;
+  height: 1.375rem;
   border: 2px solid currentColor;
+  border-radius: 50%;
   background: linear-gradient(to right, currentColor 50%, transparent 50%);
 }
 
 html[data-skin="tiles"] .site-nav {
-  flex-basis: 100%;
+  grid-column: 1;
+  grid-row: 2;
 }
 
 html[data-skin="tiles"] .site-nav-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
+  gap: 0 1.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 html[data-skin="tiles"] .site .site-nav .site-nav-link {
-  display: inline-block;
-  min-height: 1.75rem;
+  display: block;
   color: var(--s-muted);
-  font-size: 1.75rem;
-  font-weight: 200;
-  line-height: 1.3;
-  text-transform: lowercase;
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 3.5rem;
+  letter-spacing: -0.01em;
   text-decoration: none;
+  text-transform: lowercase;
 }
 
-html[data-skin="tiles"] .site .site-nav .site-nav-link[aria-current="page"] {
+html[data-skin="tiles"] .site .site-nav .site-nav-link[aria-current="page"],
+html[data-skin="tiles"] .site .site-nav .site-nav-link:hover {
   color: var(--s-text);
 }
 
-html[data-skin="tiles"] .site .site-nav .site-nav-link:hover,
 html[data-skin="tiles"] .site .site-nav .site-nav-link:focus-visible {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+  outline-offset: -4px;
 }
 
-/* Page head */
+/* ---------- 4. Page head ---------- */
 
+html[data-skin="tiles"] .site > .page {
+  padding: 1rem 0 4rem;
+}
+
+html[data-skin="tiles"] .site > .page:focus {
+  outline: none;
+}
+
+/* The letters hang a little over the left edge of the grid. */
 html[data-skin="tiles"] .page-title {
-  margin: 0 0 0.5rem;
-  font-size: clamp(3rem, 8vw, 5rem);
-  font-weight: 200;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem -0.06em;
+  font-size: clamp(4rem, 10vw, 6.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   text-transform: lowercase;
   overflow-wrap: anywhere;
 }
 
 html[data-skin="tiles"] .page-summary {
-  max-width: 40rem;
-  margin: 0 0 2.5rem;
+  max-width: 44rem;
+  margin: 0 0 2rem;
   color: var(--s-muted);
-  font-size: 1.125rem;
+  font-size: 1.375rem;
   font-weight: 300;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
-html[data-skin="tiles"] .site > .page {
-  margin-bottom: 2rem;
-}
-
-/* The grid of items */
+/* ---------- 5. Colors by position ---------- */
 
 html[data-skin="tiles"] .items {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 2rem 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-html[data-skin="tiles"] .page--projects .items {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 html[data-skin="tiles"] .item {
-  min-width: 0;
   --s-tile: var(--s-cobalt);
+  --s-on-tile: #ffffff;
+  position: relative;
+  min-width: 0;
 }
 
-html[data-skin="tiles"] .item:nth-child(8n+2) { --s-tile: var(--s-teal); }
-html[data-skin="tiles"] .item:nth-child(8n+3) { --s-tile: var(--s-magenta); }
-html[data-skin="tiles"] .item:nth-child(8n+4) { --s-tile: var(--s-green); }
-html[data-skin="tiles"] .item:nth-child(8n+5) { --s-tile: var(--s-orange); }
-html[data-skin="tiles"] .item:nth-child(8n+6) { --s-tile: var(--s-purple); }
-html[data-skin="tiles"] .item:nth-child(8n+7) { --s-tile: var(--s-crimson); }
-html[data-skin="tiles"] .item:nth-child(8n) { --s-tile: var(--s-steel); }
-
-/* The tile */
+html[data-skin="tiles"] .item:nth-child(6n+2) { --s-tile: var(--s-amber); --s-on-tile: #000000; }
+html[data-skin="tiles"] .item:nth-child(6n+3) { --s-tile: var(--s-magenta); }
+html[data-skin="tiles"] .item:nth-child(6n+4) { --s-tile: var(--s-green); }
+html[data-skin="tiles"] .item:nth-child(6n+5) { --s-tile: var(--s-purple); }
+html[data-skin="tiles"] .item:nth-child(6n) { --s-tile: var(--s-teal); }
 
 html[data-skin="tiles"] .item-title {
-  display: flex;
-  min-height: 8.5rem;
-  margin: 0 0 0.75rem;
-  background: var(--s-tile);
-  color: var(--s-on-tile);
-  font-size: 1.25rem;
+  margin: 0;
   font-weight: 300;
-  line-height: 1.25;
+  line-height: 1.2;
   overflow-wrap: anywhere;
-}
-
-html[data-skin="tiles"] .item-title:not(:has(.item-link)) {
-  align-items: flex-end;
-  padding: 0.75rem;
-}
-
-html[data-skin="tiles"] .site .item-title .item-link {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-width: 0;
-  padding: 0.75rem;
-  color: var(--s-on-tile);
-  text-decoration: none;
-}
-
-html[data-skin="tiles"] .site .item-title .item-link:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-}
-
-html[data-skin="tiles"] .item-link::after {
-  content: attr(data-host) / "";
-  order: -1;
-  margin-bottom: auto;
-  padding-bottom: 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 400;
-  line-height: 1.3;
-}
-
-html[data-skin="tiles"] .site .item-title .item-link:focus-visible {
-  outline: 3px solid var(--s-on-tile);
-  outline-offset: -6px;
-}
-
-html[data-skin="tiles"] .item-lede {
-  margin: 0 0 0.5rem;
-  font-size: 1.125rem;
-  font-weight: 300;
-  line-height: 1.4;
 }
 
 html[data-skin="tiles"] .item-text {
-  margin: 0 0 0.5rem;
+  margin: 0;
   overflow-wrap: anywhere;
-}
-
-html[data-skin="tiles"] .item-quote p,
-html[data-skin="tiles"] .item-quote pre,
-html[data-skin="tiles"] .item-quote ul,
-html[data-skin="tiles"] .item-quote ol {
-  margin: 0 0 0.5rem;
-}
-
-html[data-skin="tiles"] .item-quote ul,
-html[data-skin="tiles"] .item-quote ol {
-  padding-left: 1.25rem;
-}
-
-html[data-skin="tiles"] .item-quote h2,
-html[data-skin="tiles"] .item-quote h3,
-html[data-skin="tiles"] .item-quote h4 {
-  margin: 0 0 0.5rem;
-  font-size: 1em;
-  font-weight: 700;
-}
-
-html[data-skin="tiles"] .item-meta,
-html[data-skin="tiles"] .item-links {
-  margin: 0 0 0.25rem;
-  color: var(--s-muted);
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-html[data-skin="tiles"] .item-author,
-html[data-skin="tiles"] .item-publication,
-html[data-skin="tiles"] .page--readings .item-date {
-  display: block;
 }
 
 html[data-skin="tiles"] .item-sep,
@@ -342,25 +298,344 @@ html[data-skin="tiles"] .item-found {
   display: none;
 }
 
-html[data-skin="tiles"] .item-links .link {
-  display: inline-block;
-  min-height: 1.5rem;
+/* ---------- 6. Posts: a start screen ---------- */
+
+/* Three sizes: large (2 by 2), wide (2 by 1) and medium (1 by 1). Nine tiles fill
+   four rows with no hole. */
+html[data-skin="tiles"] .page--posts .items {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(18rem, auto);
+  gap: var(--s-gap);
 }
+
+html[data-skin="tiles"] .page--posts .item:is(:nth-child(9n+1), :nth-child(9n+2), :nth-child(9n+6), :nth-child(9n+8), :nth-child(9n)) {
+  grid-column: span 2;
+}
+
+html[data-skin="tiles"] .page--posts .item:nth-child(9n+1) {
+  grid-row: span 2;
+}
+
+/* The date is at the top, the title and the text at the bottom left. */
+html[data-skin="tiles"] .page--posts .item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.75rem 1rem 1rem;
+  background: var(--s-tile);
+  color: var(--s-on-tile);
+}
+
+html[data-skin="tiles"] .page--posts .item-meta {
+  order: -1;
+  max-width: 50%;
+  margin: 0 0 auto;
+  padding-bottom: 1.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+html[data-skin="tiles"] .page--posts .item-title {
+  font-size: 1.375rem;
+}
+
+html[data-skin="tiles"] .page--posts .item-text {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+html[data-skin="tiles"] .page--posts .item:is(:nth-child(9n+2), :nth-child(9n+6), :nth-child(9n+8), :nth-child(9n)) .item-title {
+  font-size: 2rem;
+}
+
+html[data-skin="tiles"] .page--posts .item:is(:nth-child(9n+2), :nth-child(9n+6), :nth-child(9n+8), :nth-child(9n)) .item-text {
+  max-width: 34rem;
+  font-size: 0.9375rem;
+}
+
+html[data-skin="tiles"] .page--posts .item:nth-child(9n+1) .item-title {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+html[data-skin="tiles"] .page--posts .item:nth-child(9n+1) .item-text {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+}
+
+html[data-skin="tiles"] .site .item-title .item-link {
+  color: var(--s-on-tile);
+  text-decoration: none;
+}
+
+/* The link covers the whole tile. */
+html[data-skin="tiles"] .page--posts .item-link::before {
+  content: "" / "";
+  position: absolute;
+  inset: 0;
+}
+
+html[data-skin="tiles"] .page--posts .item-link::after {
+  content: attr(data-host) / "";
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  max-width: 45%;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-skin="tiles"] .page--posts .item:hover {
+  outline: 3px solid var(--s-muted);
+}
+
+html[data-skin="tiles"] .site .page--posts .item-title .item-link:focus-visible {
+  outline: none;
+}
+
+html[data-skin="tiles"] .page--posts .item-link:focus-visible::before {
+  outline: 3px solid var(--s-on-tile);
+  outline-offset: -6px;
+}
+
+/* ---------- 7. Projects: a group of tiles and a column of text ---------- */
+
+html[data-skin="tiles"] .page--projects .item {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto 1fr minmax(9rem, auto);
+  gap: var(--s-gap);
+}
+
+html[data-skin="tiles"] .page--projects .item + .item {
+  margin-top: 3rem;
+}
+
+html[data-skin="tiles"] .page--projects .item {
+  --s-tile-2: var(--s-teal);
+}
+
+html[data-skin="tiles"] .page--projects .item:nth-child(6n+2) { --s-tile: var(--s-magenta); --s-on-tile: #ffffff; --s-tile-2: var(--s-purple); }
+html[data-skin="tiles"] .page--projects .item:nth-child(6n+3) { --s-tile: var(--s-green); --s-tile-2: var(--s-cobalt); }
+html[data-skin="tiles"] .page--projects .item:nth-child(6n+4) { --s-tile: var(--s-purple); --s-tile-2: var(--s-magenta); }
+html[data-skin="tiles"] .page--projects .item:nth-child(6n+5) { --s-tile: var(--s-teal); --s-tile-2: var(--s-green); }
+html[data-skin="tiles"] .page--projects .item:nth-child(6n) { --s-tile: var(--s-crimson); --s-tile-2: var(--s-purple); }
 
 html[data-skin="tiles"] .page--projects .item-title {
-  min-height: 12rem;
-  font-size: 2rem;
-  font-weight: 200;
+  display: flex;
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 2;
+  min-height: 18rem;
+  background: var(--s-tile);
+  color: var(--s-on-tile);
+  font-size: 4rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
-/* About */
+html[data-skin="tiles"] .page--projects .item-title:not(:has(.item-link)) {
+  align-items: flex-end;
+  padding: 0.75rem 1rem 1rem;
+}
+
+html[data-skin="tiles"] .site .page--projects .item-link,
+html[data-skin="tiles"] .site .item-links .link,
+html[data-skin="tiles"] .site .about-link .link {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 0.75rem 1rem 1rem;
+  text-decoration: none;
+}
+
+html[data-skin="tiles"] .page--projects .item-link::after,
+html[data-skin="tiles"] .item-links .link::after,
+html[data-skin="tiles"] .about-link .link::after {
+  content: attr(data-host) / "";
+  order: -1;
+  margin-bottom: auto;
+  padding-bottom: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="tiles"] .page--projects .item-lede {
+  grid-column: 3 / span 2;
+  grid-row: 1;
+  margin: -0.25rem 0 0.75rem 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+html[data-skin="tiles"] .page--projects .item-text {
+  grid-column: 3 / span 2;
+  grid-row: 2 / span 2;
+  max-width: 38rem;
+  margin-left: 1.5rem;
+}
+
+html[data-skin="tiles"] .page--projects .item-meta {
+  display: flex;
+  grid-column: 1;
+  grid-row: 3;
+  align-items: flex-end;
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+  background: var(--s-block);
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+html[data-skin="tiles"] .item-links {
+  display: flex;
+  grid-column: 2;
+  grid-row: 3;
+  margin: 0;
+  background: var(--s-tile-2);
+}
+
+html[data-skin="tiles"] .site .item-links .link {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+html[data-skin="tiles"] .site .page--projects .item-link:hover,
+html[data-skin="tiles"] .site .item-links .link:hover,
+html[data-skin="tiles"] .site .about-link .link:hover {
+  outline: 3px solid var(--s-muted);
+}
+
+html[data-skin="tiles"] .site .page--projects .item-link:focus-visible,
+html[data-skin="tiles"] .site .item-links .link:focus-visible,
+html[data-skin="tiles"] .site .about-link .link:focus-visible {
+  outline: 3px solid var(--s-on-tile, #ffffff);
+  outline-offset: -6px;
+}
+
+/* ---------- 8. Readings: a column with a colored edge ---------- */
+
+html[data-skin="tiles"] .page--readings .items {
+  max-width: 54rem;
+}
+
+html[data-skin="tiles"] .page--readings .item {
+  margin-left: 8rem;
+  padding: 0 0 0.25rem 1.5rem;
+  border-left: 0.5rem solid var(--s-tile);
+}
+
+html[data-skin="tiles"] .page--readings .item + .item {
+  margin-top: 2.5rem;
+}
+
+/* A new year in the list starts with a square tile. The list is not in strict
+   date order, so a year can come back. */
+html[data-skin="tiles"] .page--readings .item[data-first-of-year]::before {
+  content: attr(data-year) / "";
+  position: absolute;
+  top: 0;
+  right: 100%;
+  display: flex;
+  align-items: flex-end;
+  width: 8rem;
+  height: 8rem;
+  margin-right: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--s-tile);
+  color: var(--s-on-tile);
+  font-size: 2.25rem;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+html[data-skin="tiles"] .page--readings .item-title {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+}
+
+html[data-skin="tiles"] .site .page--readings .item-title .item-link {
+  color: var(--s-text);
+}
+
+html[data-skin="tiles"] .site .page--readings .item-title .item-link:visited {
+  color: var(--s-visited);
+}
+
+html[data-skin="tiles"] .site .page--readings .item-title .item-link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+html[data-skin="tiles"] .item-quote,
+html[data-skin="tiles"] .page--projects .item-text {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+html[data-skin="tiles"] .item-text p,
+html[data-skin="tiles"] .item-text pre {
+  margin: 0 0 0.875rem;
+}
+
+html[data-skin="tiles"] .site .item-text > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-skin="tiles"] .item-text .item-subhead,
+html[data-skin="tiles"] .about-bio h2,
+html[data-skin="tiles"] .about-bio h3,
+html[data-skin="tiles"] .about-bio h4,
+html[data-skin="tiles"] .about-bio h5,
+html[data-skin="tiles"] .about-bio h6 {
+  margin: 1.5rem 0 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+html[data-skin="tiles"] .page--readings .item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0.875rem 0 0;
+  color: var(--s-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="tiles"] .item-author {
+  color: var(--s-text);
+}
+
+/* ---------- 9. About: a hub page of one person ---------- */
 
 html[data-skin="tiles"] .page--about[data-state="ready"] {
   display: grid;
-  grid-template-columns: 21.5rem minmax(0, 1fr);
-  grid-template-rows: auto auto auto 1fr;
-  align-items: start;
-  column-gap: 2rem;
+  grid-template-columns: 26rem 13rem minmax(0, 1fr);
+  grid-template-rows: auto 26rem auto;
+  gap: 0 var(--s-gap);
 }
 
 html[data-skin="tiles"] .page--about .page-head {
@@ -370,9 +645,7 @@ html[data-skin="tiles"] .page--about .page-head {
 html[data-skin="tiles"] .about-picture {
   grid-column: 1;
   grid-row: 2;
-  aspect-ratio: 1;
-  margin-bottom: 0.5rem;
-  background: var(--s-cobalt) var(--picture) center / cover no-repeat;
+  background: var(--s-teal) var(--picture) center / cover no-repeat;
 }
 
 html[data-skin="tiles"] .about-picture-img {
@@ -380,11 +653,11 @@ html[data-skin="tiles"] .about-picture-img {
 }
 
 html[data-skin="tiles"] .about-links {
-  grid-column: 1;
-  grid-row: 3;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
+  grid-column: 2;
+  grid-row: 2;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--s-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -396,54 +669,36 @@ html[data-skin="tiles"] .about-link {
   background: var(--s-cobalt);
 }
 
-html[data-skin="tiles"] .about-link:nth-child(3n+2) { background: var(--s-teal); }
-html[data-skin="tiles"] .about-link:nth-child(3n) { background: var(--s-magenta); }
+html[data-skin="tiles"] .about-link:nth-child(4n+2) { background: var(--s-magenta); }
+html[data-skin="tiles"] .about-link:nth-child(4n+3) { background: var(--s-green); }
+html[data-skin="tiles"] .about-link:nth-child(4n) { background: var(--s-purple); }
 
 html[data-skin="tiles"] .site .about-link .link {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-width: 0;
-  min-height: 5rem;
-  padding: 0.5rem;
-  color: var(--s-on-tile);
-  font-size: 1.125rem;
+  color: #ffffff;
+  font-size: 1.5rem;
   font-weight: 300;
-  line-height: 1.25;
-  text-decoration: none;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-html[data-skin="tiles"] .site .about-link .link:hover {
-  text-decoration: underline;
-}
-
-html[data-skin="tiles"] .about-link .link::after {
-  content: attr(data-host) / "";
-  order: -1;
-  margin-bottom: auto;
-  padding-bottom: 0.5rem;
-  font-size: 0.6875rem;
-  font-weight: 400;
-}
-
-html[data-skin="tiles"] .site .about-link .link:focus-visible {
-  outline: 3px solid var(--s-on-tile);
-  outline-offset: -6px;
-}
-
 html[data-skin="tiles"] .about-bio {
-  grid-column: 2;
-  grid-row: 2 / span 3;
-  max-width: 34rem;
-  font-size: 1.25rem;
+  grid-column: 3;
+  grid-row: 2 / span 2;
+  max-width: 36rem;
+  margin: -0.375rem 0 0 1.5rem;
+  font-size: 1.5rem;
   font-weight: 300;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 html[data-skin="tiles"] .about-bio > :first-child {
   margin-top: 0;
+}
+
+html[data-skin="tiles"] .about-bio blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  border-left: 0.5rem solid var(--s-magenta);
 }
 
 html[data-skin="tiles"] .about-bio img,
@@ -451,15 +706,38 @@ html[data-skin="tiles"] .about-bio table {
   max-width: 100%;
 }
 
-/* 404 and error page */
+/* ---------- 10. The 404 page and the error page ---------- */
 
-html[data-skin="tiles"] .page--not-found .page-head,
-html[data-skin="tiles"] .page--error .page-head {
-  margin-bottom: 2rem;
+/* The whole screen is one tile. */
+html[data-skin="tiles"] .site:is([data-page="not-found"], [data-page="error"]) {
+  --s-ground: #6a00b8;
+  --s-text: #ffffff;
+  --s-muted: #e0c8ff;
+  --s-bar: #4b0082;
+  max-width: none;
 }
 
-html[data-skin="tiles"] .page--error .page-summary {
-  margin-bottom: 0;
+html[data-skin="tiles"] .site[data-page="error"] {
+  --s-ground: #a4262c;
+  --s-muted: #ffd9db;
+  --s-bar: #7a1a1f;
+}
+
+html[data-skin="tiles"] .page--not-found .page-title,
+html[data-skin="tiles"] .page--error .page-title {
+  max-width: 50rem;
+  margin-bottom: 2rem;
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+  overflow-wrap: break-word;
+}
+
+html[data-skin="tiles"] .page--not-found .page-title::before,
+html[data-skin="tiles"] .page--error .page-title::before {
+  content: ":(" / "";
+  display: block;
+  margin-bottom: 0.15em;
+  font-size: 2.5em;
+  line-height: 1.1;
 }
 
 html[data-skin="tiles"] .page-action {
@@ -470,13 +748,15 @@ html[data-skin="tiles"] .site .page-action .link {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 12rem;
+  width: 18rem;
   max-width: 100%;
-  min-height: 6rem;
-  padding: 0.5rem 0.75rem;
-  background: var(--s-cobalt);
-  color: var(--s-on-tile);
-  line-height: 1.3;
+  min-height: 9rem;
+  padding: 0.75rem 1rem 1rem;
+  background: var(--s-text);
+  color: var(--s-ground);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.2;
   text-decoration: none;
 }
 
@@ -486,20 +766,20 @@ html[data-skin="tiles"] .page-action .link::before {
 }
 
 html[data-skin="tiles"] .site .page-action .link:hover {
-  text-decoration: underline;
+  outline: 3px solid var(--s-muted);
 }
 
 html[data-skin="tiles"] .site .page-action .link:focus-visible {
-  outline: 3px solid var(--s-on-tile);
+  outline: 3px solid var(--s-ground);
   outline-offset: -6px;
 }
 
-/* Loading and error states */
+/* ---------- 11. Loading and error states ---------- */
 
 html[data-skin="tiles"] .page-status {
   margin: 0.75rem 0 0;
   color: var(--s-muted);
-  font-size: 1.125rem;
+  font-size: 1.375rem;
   font-weight: 300;
 }
 
@@ -508,11 +788,11 @@ html[data-skin="tiles"] .page-status-text {
 }
 
 html[data-skin="tiles"] .page-status--error {
-  min-height: 5.5rem;
+  min-height: 9rem;
   max-width: 40rem;
-  padding: 0.75rem;
+  padding: 0.75rem 1rem;
   background: var(--s-crimson);
-  color: var(--s-on-tile);
+  color: #ffffff;
 }
 
 html[data-skin="tiles"] .page-status-detail {
@@ -576,265 +856,415 @@ html[data-skin="tiles"] .ornament--busy::before {
   background-size: 0.25rem 0.25rem;
 }
 
-/* Footer: a row of small tiles, and a tile menu for the skins */
+/* ---------- 12. Footer: an app bar ---------- */
 
 html[data-skin="tiles"] .site-foot {
   margin: auto calc(-1 * var(--s-side)) 0;
-  padding-top: 2rem;
 }
 
 html[data-skin="tiles"] .site-foot:has(.skin-picker-button) {
   padding: 0.5rem var(--s-side);
-  background: var(--s-ground);
+  background: var(--s-bar);
   backdrop-filter: none;
 }
 
 html[data-skin="tiles"] .skin-picker {
-  gap: 0.25rem;
+  gap: 0.5rem;
 }
 
-html[data-skin="tiles"] .site .skin-picker-button,
+/* Icons in a circle. */
 html[data-skin="tiles"] .site .skin-picker-step {
-  min-width: 2.5rem;
-  min-height: 2.5rem;
-  padding: 0 0.75rem;
-  border: 0;
-  border-radius: 0;
-  background: var(--s-cobalt);
-  color: var(--s-on-tile);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(2.25rem, 11vw);
+  min-width: 0;
+  height: min(2.25rem, 11vw);
+  min-height: 0;
+  padding: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: none;
   cursor: pointer;
+  font-size: min(1rem, 5vw);
+  line-height: 1;
+}
+
+html[data-skin="tiles"] .site .skin-picker-step:hover,
+html[data-skin="tiles"] .site .skin-picker-step:active {
+  background: var(--s-text);
+  color: var(--s-bar);
 }
 
 html[data-skin="tiles"] .site .skin-picker-button {
-  flex: 0 1 18rem;
+  flex: 0 1 auto;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 1rem;
 }
 
-html[data-skin="tiles"] .site .skin-picker-step--previous {
-  background: var(--s-teal);
-}
-
-html[data-skin="tiles"] .site .skin-picker-step--next {
-  background: var(--s-magenta);
-}
-
-html[data-skin="tiles"] .site .skin-picker-step--random {
-  background: var(--s-green);
-}
-
-html[data-skin="tiles"] .skin-picker-label {
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-html[data-skin="tiles"] .site .skin-picker-button:focus-visible,
-html[data-skin="tiles"] .site .skin-picker-step:focus-visible {
-  outline: 3px solid var(--s-on-tile);
-  outline-offset: -6px;
-}
-
-/* With large text the word "skin" gives its room to the name. */
 html[data-skin="tiles"] .skin-picker-label {
   flex: 0 100 auto;
   min-width: 0;
   overflow: hidden;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-html[data-skin="tiles"] .site .skin-picker-step {
-  min-width: min(2.25rem, 11vw);
-  padding: 0;
+/* The sign for "more" in an app bar. */
+html[data-skin="tiles"] .skin-picker-button::after {
+  content: "\2022\2022\2022" / "";
+  flex: none;
+  margin-left: 0.25rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
 }
 
-html[data-skin="tiles"] .site .skin-picker-button {
-  padding: 0 min(0.75rem, 2vw);
+html[data-skin="tiles"] .site .skin-picker-button:focus-visible {
+  outline-offset: -2px;
 }
+
+/* ---------- 13. The list of skins: a flat panel, as high as the screen ---------- */
 
 html[data-skin="tiles"] .site .skin-picker-panel {
-  width: min(100%, 42rem);
+  width: min(100%, 30rem);
+  height: 100dvh;
   margin: 0;
-  padding: 0.75rem var(--s-side) 1rem;
+  padding: 1.25rem 0 0;
   border: 0;
-  background: var(--s-panel);
-  color: var(--s-text);
+  background: #0050ef;
+  color: #ffffff;
 }
 
 html[data-skin="tiles"] .skin-picker-panel::before {
   content: "skins" / "";
   display: block;
-  margin-bottom: 0.75rem;
-  font-size: 2rem;
-  font-weight: 200;
+  margin: 0 0 1rem;
+  padding: 0 var(--s-side);
+  font-size: 3.5rem;
+  font-weight: 300;
   line-height: 1;
-}
-
-/* One column for each era, in the color of the era. */
-html[data-skin="tiles"] .skin-picker-groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
-  gap: 0.75rem 0.5rem;
+  letter-spacing: -0.03em;
 }
 
 html[data-skin="tiles"] .skin-picker-group {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  --s-tile: var(--s-cobalt);
-}
-
-html[data-skin="tiles"] .skin-picker-group:nth-child(8n+2) { --s-tile: var(--s-teal); }
-html[data-skin="tiles"] .skin-picker-group:nth-child(8n+3) { --s-tile: var(--s-magenta); }
-html[data-skin="tiles"] .skin-picker-group:nth-child(8n+4) { --s-tile: var(--s-green); }
-html[data-skin="tiles"] .skin-picker-group:nth-child(8n+5) { --s-tile: var(--s-orange); }
-html[data-skin="tiles"] .skin-picker-group:nth-child(8n+6) { --s-tile: var(--s-purple); }
-html[data-skin="tiles"] .skin-picker-group:nth-child(8n+7) { --s-tile: var(--s-crimson); }
-html[data-skin="tiles"] .skin-picker-group:nth-child(8n) { --s-tile: var(--s-steel); }
-
-html[data-skin="tiles"] .skin-picker-group:not([data-era]) {
-  grid-column: 1 / -1;
+  margin-bottom: 1rem;
 }
 
 html[data-skin="tiles"] .skin-picker-era {
-  margin: 0 0 0.25rem;
-  color: var(--s-muted);
-  font-size: 0.6875rem;
-  line-height: 1.3;
-  letter-spacing: 0.06em;
+  margin: 0;
+  padding: 0 var(--s-side);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 html[data-skin="tiles"] .skin-picker-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin: auto 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 html[data-skin="tiles"] .site .skin-picker .skin-picker-link {
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.25rem;
-  min-height: 4rem;
-  padding: 0.5rem;
-  background: var(--s-tile);
-  color: var(--s-on-tile);
-  font-size: 0.875rem;
-  line-height: 1.25;
+  gap: 1rem;
+  padding: 0.25rem var(--s-side);
+  color: #ffffff;
+  font-size: 1.625rem;
+  font-weight: 300;
+  line-height: 1.3;
   text-decoration: none;
 }
 
+html[data-skin="tiles"] .skin-picker-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 html[data-skin="tiles"] .skin-picker-year {
-  order: -1;
-  font-size: 0.75rem;
+  flex: none;
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 
 html[data-skin="tiles"] .site .skin-picker .skin-picker-link:hover {
-  text-decoration: underline;
+  background: #003fbd;
 }
 
 html[data-skin="tiles"] .site .skin-picker .skin-picker-link[aria-current="true"] {
-  font-weight: 700;
-  outline: 3px solid var(--s-on-tile);
-  outline-offset: -6px;
+  background: #ffffff;
+  color: #0050ef;
 }
 
-html[data-skin="tiles"] .site .skin-picker .skin-picker-link:focus-visible {
-  outline: 3px dashed var(--s-on-tile);
-  outline-offset: -6px;
+html[data-skin="tiles"] .site .skin-picker .skin-picker-link:focus-visible,
+html[data-skin="tiles"] .site .page-keys-switch:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -5px;
 }
 
-/* Narrower screens */
+html[data-skin="tiles"] .page-keys-switch {
+  min-height: 3rem;
+  padding: 0.5rem var(--s-side);
+  font-size: 0.875rem;
+}
+
+/* ---------- 14. Medium screens ---------- */
 
 @media (max-width: 63.99em) {
-  html[data-skin="tiles"] .items {
+  html[data-skin="tiles"] .page--posts .items {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(17rem, auto);
   }
-}
 
-@media (max-width: 47.99em) {
+  /* One wide tile, then two medium tiles. */
+  html[data-skin="tiles"] .page--posts .item:nth-child(n) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  html[data-skin="tiles"] .page--posts .item:nth-child(3n+1) {
+    grid-column: span 2;
+  }
+
+  html[data-skin="tiles"] .page--posts .item:nth-child(n) .item-title {
+    font-size: 1.5rem;
+  }
+
+  html[data-skin="tiles"] .page--posts .item:nth-child(3n+1) .item-title {
+    font-size: 2.25rem;
+  }
+
+  html[data-skin="tiles"] .page--posts .item:nth-child(n) .item-text {
+    font-size: 0.9375rem;
+  }
+
+  html[data-skin="tiles"] .page--projects .item {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
+
+  html[data-skin="tiles"] .page--projects .item-title,
+  html[data-skin="tiles"] .page--projects .item-lede,
+  html[data-skin="tiles"] .page--projects .item-text {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-left: 0;
+  }
+
+  html[data-skin="tiles"] .page--projects .item-title {
+    min-height: 14rem;
+  }
+
+  html[data-skin="tiles"] .page--projects .item-lede {
+    margin: 0.75rem 0 0.25rem;
+  }
+
+  html[data-skin="tiles"] .page--projects .item-text {
+    margin-bottom: 1rem;
+  }
+
+  html[data-skin="tiles"] .page--projects .item-meta,
+  html[data-skin="tiles"] .item-links {
+    grid-row: auto;
+    min-height: 7rem;
+  }
+
   html[data-skin="tiles"] .page--about[data-state="ready"] {
-    display: block;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: none;
   }
 
-  html[data-skin="tiles"] .about-picture,
-  html[data-skin="tiles"] .about-links {
-    max-width: 21.5rem;
+  html[data-skin="tiles"] .about-picture {
+    aspect-ratio: 1;
   }
 
   html[data-skin="tiles"] .about-bio {
-    margin-top: 1.5rem;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 1.5rem 0 0;
   }
 }
 
+/* ---------- 15. Phones ---------- */
+
 @media (max-width: 39.99em) {
   html[data-skin="tiles"] {
-    --s-head-height: 5.75rem;
-    --s-side: 1rem;
-  }
-
-  html[data-skin="tiles"] .site-title {
-    font-size: min(1.5rem, 7vw);
-  }
-
-  html[data-skin="tiles"] .site-head {
-    row-gap: 0.25rem;
-    margin-bottom: 1rem;
-    padding-top: 0.5rem;
-  }
-
-  html[data-skin="tiles"] .site-nav-list {
-    column-gap: 0.875rem;
+    --s-side: min(1rem, 4vw);
+    --s-head-top: 2.25rem;
+    --s-head-height: 2.75rem;
+    --s-foot-height: 3rem;
   }
 
   html[data-skin="tiles"] .site .site-nav .site-nav-link {
-    font-size: 1.25rem;
-    font-weight: 300;
+    font-size: min(1.3125rem, 5.2vw);
+    line-height: 2.75rem;
+  }
+
+  html[data-skin="tiles"] .site-nav-list {
+    column-gap: min(1rem, 3.6vw);
+  }
+
+  html[data-skin="tiles"] .site-head {
+    column-gap: min(0.25rem, 1vw);
+  }
+
+  /* The sizes in vw keep the row in one line when the text is large. */
+  html[data-skin="tiles"] .mode-toggle {
+    justify-content: flex-end;
+    min-width: min(2.25rem, 9.5vw);
+  }
+
+  html[data-skin="tiles"] .mode-toggle-icon {
+    width: min(1.375rem, 6vw);
+    height: min(1.375rem, 6vw);
+  }
+
+  /* The half circle stays as the sign. */
+  html[data-skin="tiles"] .mode-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  html[data-skin="tiles"] .site > .page {
+    padding: 0.5rem 0 2.5rem;
   }
 
   html[data-skin="tiles"] .page-title {
-    font-size: 3rem;
-  }
-
-  html[data-skin="tiles"] .about-picture,
-  html[data-skin="tiles"] .about-links {
-    max-width: 24rem;
+    font-size: min(4.75rem, 21vw);
   }
 
   html[data-skin="tiles"] .page-summary {
     margin-bottom: 1.5rem;
+    font-size: 1.25rem;
   }
 
-  html[data-skin="tiles"] .items,
-  html[data-skin="tiles"] .page--projects .items {
+  html[data-skin="tiles"] .page--posts .items {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(13rem, auto);
   }
 
-  html[data-skin="tiles"] .item-title,
+  html[data-skin="tiles"] .page--posts .item:nth-child(n) {
+    grid-column: auto;
+  }
+
+  html[data-skin="tiles"] .page--posts .item:nth-child(n) .item-title {
+    font-size: 1.625rem;
+  }
+
+  html[data-skin="tiles"] .page--posts .item:nth-child(4n+1) {
+    min-height: 22rem;
+  }
+
+  html[data-skin="tiles"] .page--posts .item:nth-child(4n+1) .item-title {
+    font-size: 2.25rem;
+  }
+
   html[data-skin="tiles"] .page--projects .item-title {
-    min-height: 5.5rem;
+    min-height: 11rem;
+    font-size: 3rem;
   }
 
-  html[data-skin="tiles"] .page--projects .item-title {
-    min-height: 8.5rem;
-    font-size: 1.75rem;
+  html[data-skin="tiles"] .page--projects .item-lede {
+    font-size: 1.5rem;
   }
 
+  html[data-skin="tiles"] .page--readings .item {
+    margin-left: 0;
+    padding-left: 1rem;
+  }
+
+  html[data-skin="tiles"] .page--readings .item + .item {
+    margin-top: 2rem;
+  }
+
+  /* The year is a row above the first item of the year. */
+  html[data-skin="tiles"] .page--readings .item[data-first-of-year]::before {
+    position: static;
+    width: auto;
+    height: 4.5rem;
+    margin: 0 0 1rem -1rem;
+    font-size: 2.5rem;
+  }
+
+  html[data-skin="tiles"] .page--readings .item-title {
+    font-size: 1.625rem;
+  }
+
+  html[data-skin="tiles"] .page--about[data-state="ready"] {
+    display: block;
+  }
+
+  html[data-skin="tiles"] .about-links {
+    grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+    grid-auto-rows: minmax(7rem, auto);
+    margin-top: var(--s-gap);
+  }
+
+  html[data-skin="tiles"] .site .about-link .link {
+    padding: 0.5rem 0.625rem 0.625rem;
+    font-size: 1.25rem;
+  }
+
+  html[data-skin="tiles"] .about-link .link::after {
+    font-size: 0.75rem;
+  }
+
+  html[data-skin="tiles"] .about-bio {
+    font-size: 1.3125rem;
+  }
+
+  html[data-skin="tiles"] .site-foot:has(.skin-picker-button) {
+    padding: 0.375rem var(--s-side);
+  }
+
+  html[data-skin="tiles"] .site .skin-picker-button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  html[data-skin="tiles"] .site .skin-picker .skin-picker-link {
+    font-size: 1.5rem;
+  }
 }
 
-/* Motion */
+/* ---------- 16. Motion ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-skin="tiles"] .item-title {
-    transform-origin: left center;
-    transition: transform 80ms;
-    animation: tiles-enter 360ms cubic-bezier(0.1, 0.9, 0.2, 1) backwards;
-    animation-delay: calc(min(var(--i), 11) * 45ms);
+  /* The tiles slide in from the right, one after the other, in half a second. */
+  html[data-skin="tiles"] .page--posts .item,
+  html[data-skin="tiles"] .page--projects .item,
+  html[data-skin="tiles"] .about-picture,
+  html[data-skin="tiles"] .about-link,
+  html[data-skin="tiles"] .page-action .link {
+    animation: tiles-enter 280ms cubic-bezier(0.1, 0.9, 0.2, 1) backwards;
+    animation-delay: calc(min(var(--i, 0), 8) * 30ms);
   }
 
-  html[data-skin="tiles"] .item-title:active {
-    transform: perspective(40rem) rotateX(4deg) scale(0.98);
+  html[data-skin="tiles"] .page--posts .item,
+  html[data-skin="tiles"] .page--projects .item-title,
+  html[data-skin="tiles"] .item-links .link,
+  html[data-skin="tiles"] .about-link .link,
+  html[data-skin="tiles"] .page-action .link {
+    transition: transform 100ms;
+  }
+
+  html[data-skin="tiles"] .page--posts .item:active,
+  html[data-skin="tiles"] .page--projects .item-title:active,
+  html[data-skin="tiles"] .item-links .link:active,
+  html[data-skin="tiles"] .about-link .link:active,
+  html[data-skin="tiles"] .page-action .link:active {
+    transform: perspective(40rem) rotateX(3deg) scale(0.98);
   }
 
   html[data-skin="tiles"] .ornament--status::before,
@@ -843,19 +1273,10 @@ html[data-skin="tiles"] .site .skin-picker .skin-picker-link:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html[data-skin="tiles"] .item-title,
-  html[data-skin="tiles"] .ornament--status::before,
-  html[data-skin="tiles"] .ornament--busy::before {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
 @keyframes tiles-enter {
   from {
     opacity: 0;
-    transform: perspective(60rem) rotateY(-35deg) translateX(-2rem);
+    transform: translateX(5rem);
   }
 }
 

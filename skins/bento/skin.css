@@ -505,7 +505,8 @@ html[data-skin="bento"] .page-keys-switch {
 html[data-skin="bento"] .page {
   flex: 1 0 auto;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Only the two number cells sit side by side, and the date needs more room. */
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: var(--s-gap);
   align-content: start;
   counter-reset: bento-items;
@@ -585,13 +586,17 @@ html[data-skin="bento"] .ornament--page-bottom::after {
 }
 
 html[data-skin="bento"] .ornament--page-top::before {
-  content: "Site updated";
-  content: "Site updated" / "";
+  content: "This site";
+  content: "This site" / "";
 }
 
 html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
-  content: var(--build-date);
-  font-size: 1.0625rem;
+  /*
+   * The date is one string. With a word before it, the balanced break is always
+   * after the weekday: "Updated Thursday, / 1 January 2026".
+   */
+  content: "Updated " var(--build-date);
+  font-size: min(1.0625rem, 7vw);
   font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -601,7 +606,7 @@ html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
 /* A fallback above it does not work for a value with var(). */
 @supports (content: "a" / "b") {
   html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
-    content: var(--build-date) / "";
+    content: "Updated " var(--build-date) / "";
   }
 }
 
@@ -612,7 +617,8 @@ html[data-skin="bento"] .page:has(.items) .ornament--page-bottom {
 html[data-skin="bento"] .ornament--page-bottom::before {
   content: counter(bento-items);
   content: counter(bento-items) / "";
-  font-size: 3.5rem;
+  /* Limited to the width of its cell when the text is large. */
+  font-size: min(3.5rem, 13vw);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   letter-spacing: -0.06em;
@@ -1242,6 +1248,10 @@ html[data-skin="bento"] .ornament--busy {
 }
 
 @media (max-width: 22.49em) {
+  html[data-skin="bento"] .page {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
   html[data-skin="bento"] .site-nav-link {
     padding: 0 0.25rem;
     font-size: 0.75rem;
@@ -1308,6 +1318,10 @@ html[data-skin="bento"] .ornament--busy {
     font-size: 0.9375rem;
   }
 
+  html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
+    font-size: 0.9375rem;
+  }
+
   html[data-skin="bento"] .page {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -1338,40 +1352,20 @@ html[data-skin="bento"] .ornament--busy {
     grid-column: span 2;
   }
 
-  /* Readings: the year is a label beside the text, and it stays in view. */
   html[data-skin="bento"] .page--readings .item {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: 0.75rem 1rem;
-  }
-
-  html[data-skin="bento"] .page--readings .item > :where(.item-title, .item-quote, .item-meta) {
-    grid-column: 2;
-  }
-
-  html[data-skin="bento"] .page--readings .item::before {
-    grid-row: 1 / span 3;
-    grid-column: 1;
-    position: sticky;
-    top: calc(var(--s-head-height) + 1rem);
-    align-self: start;
-    color: var(--s-text);
-    font-size: 2.5rem;
-    font-weight: 700;
-    letter-spacing: -0.06em;
-    line-height: 1;
+    gap: 0.5rem;
+    padding: 1.125rem;
   }
 
   html[data-skin="bento"] .page--readings .item-title {
-    padding-right: 2rem;
-    font-size: 1.5rem;
+    font-size: 1.3125rem;
     letter-spacing: -0.03em;
     line-height: 1.2;
   }
 
   html[data-skin="bento"] .item-quote {
-    padding: 1.25rem 1.5rem;
-    font-size: 1.0625rem;
+    padding: 0.875rem 1.125rem;
+    line-height: 1.55;
   }
 
   /* A long line of text is hard to read. */
@@ -1393,6 +1387,55 @@ html[data-skin="bento"] .ornament--busy {
   html[data-skin="bento"] .page--error {
     grid-template-columns: minmax(0, 1fr);
     padding: 3.5rem 2rem;
+  }
+}
+
+/*
+ * Readings in one column: the year is a label beside the text, and it stays in
+ * view. From 75em there are two columns, and the year is above the title.
+ */
+@media (min-width: 48em) and (max-width: 74.99em) {
+  html[data-skin="bento"] .page--readings .item {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+  }
+
+  html[data-skin="bento"] .page--readings .item > :where(.item-title, .item-quote, .item-meta) {
+    grid-column: 2;
+  }
+
+  html[data-skin="bento"] .page--readings .item::before {
+    grid-row: 1 / span 3;
+    grid-column: 1;
+    position: sticky;
+    top: calc(var(--s-head-height) + 1rem);
+    align-self: start;
+    color: var(--s-text);
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+
+  html[data-skin="bento"] .page--readings .item-title {
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 75em) {
+  /* Each row reads from left to right, in the order of the list. */
+  html[data-skin="bento"] .page--readings .items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html[data-skin="bento"] .page--readings .item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* The quote takes the free space, so the sources of a row are on one line. */
+  html[data-skin="bento"] .item-quote {
+    flex: 1;
   }
 }
 
@@ -1443,7 +1486,7 @@ html[data-skin="bento"] .ornament--busy {
   }
 
   html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
-    font-size: 1.375rem;
+    font-size: clamp(1.125rem, 1.75vw, 1.375rem);
   }
 
   /*
@@ -1565,14 +1608,6 @@ html[data-skin="bento"] .ornament--busy {
 
   html[data-skin="bento"] .page--projects .item-links {
     margin-top: 0.5rem;
-  }
-
-  html[data-skin="bento"] .page--readings .item {
-    grid-template-columns: 9.5rem minmax(0, 1fr);
-  }
-
-  html[data-skin="bento"] .page--readings .item::before {
-    font-size: 3.25rem;
   }
 
   /* About: the photo on the right, three rows high. */

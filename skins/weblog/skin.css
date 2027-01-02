@@ -492,7 +492,9 @@ html[data-skin="weblog"] .page-keys-switch:hover {
 
 /* ---------- 7. Page frame ---------- */
 
+/* The container is not the list: the list would lose its counter. */
 html[data-skin="weblog"] .page {
+  container-type: inline-size;
   flex: 1 0 auto;
   min-width: 0;
   padding: 1rem 0.875rem 1.25rem;
@@ -630,7 +632,7 @@ html[data-skin="weblog"] .item-link::after {
   position: absolute;
   right: 0;
   bottom: 0;
-  max-width: 62%;
+  max-width: calc(100% - 10.25rem);
   overflow: hidden;
   font-family: var(--s-sans);
   font-size: 0.75rem;
@@ -647,6 +649,20 @@ html[data-skin="weblog"] .page--projects .item-link::after {
 /* The word of the time for the place where a link was found. */
 html[data-skin="weblog"] .page--readings .item-link::after {
   content: "via " attr(data-host) / "";
+}
+
+/* No room for two texts on one line (a narrow phone, or large text): the link
+   gets its own line. */
+@container (max-width: 21.5rem) {
+  html[data-skin="weblog"] .item {
+    padding-bottom: 1.75rem;
+  }
+
+  html[data-skin="weblog"] .item-link::after {
+    right: auto;
+    left: 0;
+    max-width: 100%;
+  }
 }
 
 html[data-skin="weblog"] .item-lede {
@@ -794,7 +810,7 @@ html[data-skin="weblog"] .about-bio :is(th, td) {
 /* The photo and the list of links side by side, and the text below. */
 html[data-skin="weblog"] .page--about[data-state="ready"] {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: min(11rem, 52%) minmax(0, 1fr);
   grid-template-rows: auto auto auto 1fr;
   align-content: start;
   column-gap: 1rem;
@@ -954,6 +970,7 @@ html[data-skin="weblog"] .page > .ornament--page-bottom::before,
 html[data-skin="weblog"] .site-nav::before,
 html[data-skin="weblog"] .mode-toggle::before,
 html[data-skin="weblog"] .ornament--head::before,
+html[data-skin="weblog"] .ornament--site-top::before,
 html[data-skin="weblog"] .site-foot:has(.skin-picker-button)::before {
   padding: 0 0.5rem;
   border-left: 0.3125rem solid var(--s-accent);
@@ -969,6 +986,7 @@ html[data-skin="weblog"] .site-foot:has(.skin-picker-button)::before {
 /* On a phone the box about the site is at the end of the page. */
 html[data-skin="weblog"] .page > .ornament--page-bottom {
   display: block;
+  align-self: start;
   margin-top: 1.5rem;
   border: 1px solid var(--s-line);
   background: var(--s-side);
@@ -1040,6 +1058,7 @@ html[data-skin="weblog"] .ornament--foot::after {
       --s-gap: 0.625rem;
       --s-nav-height: 8.875rem;
       --s-toggle-height: 3.75rem;
+      --s-foot-box: 8rem;
       --s-banner-height: 6.5rem;
     }
 
@@ -1263,6 +1282,38 @@ html[data-skin="weblog"] .ornament--foot::after {
       justify-content: center;
       padding: 0.625rem 0.25rem 0.375rem;
       border-top: var(--s-rule);
+    }
+
+    /* The second box on the right, under the picker. */
+    html[data-skin="weblog"] .ornament--site-top {
+      position: sticky;
+      top: calc(var(--s-foot-box) + 2 * var(--s-gap));
+      z-index: 4;
+      display: block;
+      grid-column: 3;
+      grid-row: 2;
+      align-self: start;
+      margin: calc(var(--s-foot-box) + 2 * var(--s-gap)) var(--s-gap) 0;
+      border: 1px solid var(--s-line);
+      background: var(--s-paper);
+      color: var(--s-meta);
+      font-size: 0.6875rem;
+    }
+
+    html[data-skin="weblog"] .ornament--site-top::before {
+      content: "colophon" / "";
+      display: block;
+    }
+
+    html[data-skin="weblog"] .ornament--site-top::after {
+      content: "Small type, dotted lines and two sidebars. Best viewed in any browser, at any size." /
+        "";
+      display: block;
+      padding: 0.375rem 0.5rem;
+    }
+
+    html[data-skin="weblog"] .site-foot {
+      min-height: var(--s-foot-box);
     }
 
     html[data-skin="weblog"] .skin-picker {

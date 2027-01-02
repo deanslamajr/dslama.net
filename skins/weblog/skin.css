@@ -30,9 +30,10 @@ html[data-skin="weblog"] {
   --s-other: #232b33;
   --s-other-text: #ffffff;
   --s-rule: 1px dotted var(--s-line);
-  --s-sans: Verdana, Geneva, "DejaVu Sans", "Bitstream Vera Sans", sans-serif;
+  --s-sans: Verdana, Geneva, "DejaVu Sans", "Bitstream Vera Sans", "Noto Sans",
+    "Open Sans", Roboto, sans-serif;
   --s-head-font: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode",
-    "DejaVu Sans", sans-serif;
+    "Fira Sans", "Noto Sans", "Open Sans", Roboto, sans-serif;
   --s-mono: "Courier New", Courier, "Liberation Mono", monospace;
 
   /* The part of the head that scrolls away on a phone. */
@@ -93,6 +94,9 @@ html[data-skin="weblog"] .site {
   background: var(--s-paper);
   color: var(--s-text);
   font-family: var(--s-sans);
+  /* The lower case of Verdana. Another font grows to the same height, and
+     Verdana itself does not change. */
+  font-size-adjust: 0.545;
   font-size: 0.875rem;
   line-height: 1.6;
   text-align: left;
@@ -183,6 +187,7 @@ html[data-skin="weblog"] .site-title {
     );
   color: #ffffff;
   font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
   font-size: 1.875rem;
   font-weight: bold;
   line-height: 1.15;
@@ -196,6 +201,7 @@ html[data-skin="weblog"] .site-title::after {
   display: block;
   margin-top: 0.125rem;
   font-family: var(--s-sans);
+  font-size-adjust: 0.545;
   font-size: 0.6875rem;
   font-weight: normal;
   letter-spacing: 0;
@@ -317,6 +323,7 @@ html[data-skin="weblog"] .mode-toggle-icon::before {
   padding-top: 0.25rem;
   color: var(--s-other-text);
   font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
   font-size: 0.75rem;
   font-weight: bold;
   line-height: 0.75rem;
@@ -344,7 +351,8 @@ html[data-skin="weblog"] .site-foot {
 
 /* On a phone the footer is a thin bar, and the last part of the page. */
 html[data-skin="weblog"] .site-foot:has(.skin-picker-button) {
-  order: 1;
+  order: 4;
+  margin-top: auto;
   padding: 0.375rem;
   backdrop-filter: none;
 }
@@ -421,6 +429,7 @@ html[data-skin="weblog"] .skin-picker-panel::before {
   background: var(--s-box);
   border-left: 0.3125rem solid var(--s-accent);
   font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
   font-size: 0.875rem;
   font-weight: bold;
 }
@@ -495,7 +504,7 @@ html[data-skin="weblog"] .page-keys-switch:hover {
 /* The container is not the list: the list would lose its counter. */
 html[data-skin="weblog"] .page {
   container-type: inline-size;
-  flex: 1 0 auto;
+  flex: none;
   min-width: 0;
   padding: 1rem 0.875rem 1.25rem;
 }
@@ -508,6 +517,7 @@ html[data-skin="weblog"] .page-title {
   margin: 0;
   color: var(--s-strong);
   font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
   font-size: 1.375rem;
   font-weight: bold;
   line-height: 1.25;
@@ -614,6 +624,7 @@ html[data-skin="weblog"] .page--readings .item[data-first-of-year]::before {
   background: var(--s-box);
   color: #ffffff;
   font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
   font-size: 0.875rem;
   font-weight: bold;
 }
@@ -621,6 +632,7 @@ html[data-skin="weblog"] .page--readings .item[data-first-of-year]::before {
 html[data-skin="weblog"] .item-title {
   margin: 0 0 0.375rem;
   font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
   font-size: 1.1875rem;
   font-weight: bold;
   line-height: 1.3;
@@ -635,6 +647,7 @@ html[data-skin="weblog"] .item-link::after {
   max-width: calc(100% - 10.25rem);
   overflow: hidden;
   font-family: var(--s-sans);
+  font-size-adjust: 0.545;
   font-size: 0.75rem;
   font-weight: normal;
   line-height: 2rem;
@@ -749,6 +762,7 @@ html[data-skin="weblog"] .item-text .item-subhead {
   margin: 1rem 0 0.375rem;
   color: var(--s-strong);
   font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
   font-size: 1em;
 }
 
@@ -762,6 +776,7 @@ html[data-skin="weblog"] .about-bio code {
   background: var(--s-bar);
   color: var(--s-strong);
   font-family: var(--s-mono);
+  font-size-adjust: none;
 }
 
 html[data-skin="weblog"] .item-text pre,
@@ -771,6 +786,7 @@ html[data-skin="weblog"] .about-bio pre {
   background: var(--s-paper);
   color: var(--s-strong);
   font-family: var(--s-mono);
+  font-size-adjust: none;
   font-size: 0.8125rem;
   line-height: 1.45;
   white-space: pre-wrap;
@@ -786,6 +802,7 @@ html[data-skin="weblog"] .about-bio :is(h2, h3, h4, h5, h6) {
   margin: 1.25rem 0 0.375rem;
   color: var(--s-strong);
   font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
   font-size: 1.0625rem;
 }
 
@@ -927,6 +944,7 @@ html[data-skin="weblog"] .page-status--error {
 html[data-skin="weblog"] .page-status-detail {
   display: block;
   font-family: var(--s-mono);
+  font-size-adjust: none;
   overflow-wrap: anywhere;
 }
 
@@ -977,6 +995,7 @@ html[data-skin="weblog"] .site-foot:has(.skin-picker-button)::before {
   background: var(--s-box);
   color: #ffffff;
   font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
   font-size: 0.75rem;
   font-weight: bold;
   line-height: 1.5rem;
@@ -1013,7 +1032,10 @@ html[data-skin="weblog"] .site[data-build-date] .page > .ornament--page-bottom::
 
 /* Two badges of 80 by 15 pixels. They say only what is true. */
 html[data-skin="weblog"] .ornament--foot::before,
-html[data-skin="weblog"] .ornament--foot::after {
+html[data-skin="weblog"] .ornament--foot::after,
+html[data-skin="weblog"] .ornament--site-bottom::before,
+html[data-skin="weblog"] .ornament--site-bottom::after {
+  flex: none;
   width: 80px;
   height: 15px;
   border: 1px solid #55606b;
@@ -1022,22 +1044,75 @@ html[data-skin="weblog"] .ornament--foot::after {
   color: #ffffff;
   font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
   font-size: 9px;
+  font-size-adjust: none;
   font-weight: bold;
   line-height: 13px;
   white-space: pre;
   overflow: hidden;
 }
 
-html[data-skin="weblog"] .ornament--foot::before {
+html[data-skin="weblog"] .ornament--foot::before,
+html[data-skin="weblog"] .ornament--site-bottom::before {
   content: "CSS  hand made" / "";
   padding-left: 4px;
   background: linear-gradient(90deg, #b84a00 25px, #55697d 25px);
 }
 
-html[data-skin="weblog"] .ornament--foot::after {
+html[data-skin="weblog"] .ornament--foot::after,
+html[data-skin="weblog"] .ornament--site-bottom::after {
   content: "HTML  no tables" / "";
   padding-left: 3px;
   background: linear-gradient(90deg, #b84a00 30px, #55697d 30px);
+}
+
+/* In one column, the boxes of the sidebars are at the end of the page: the
+   site, the colophon, the badges. The footer bar comes last. */
+html[data-skin="weblog"] .site > .ornament--site-top {
+  display: block;
+  order: 1;
+  margin: 0 0.875rem;
+  border: 1px solid var(--s-line);
+  background: var(--s-side);
+  color: var(--s-meta);
+  font-size: 0.75rem;
+}
+
+html[data-skin="weblog"] .ornament--site-top::before {
+  content: "colophon" / "";
+  display: block;
+}
+
+html[data-skin="weblog"] .ornament--site-top::after {
+  content: "Small type and dotted lines. Best viewed in any browser, at any size." /
+    "";
+  display: block;
+  padding: 0.5rem 0.625rem;
+}
+
+html[data-skin="weblog"] .ornament--site-bottom {
+  display: flex;
+  order: 2;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 1.25rem 0.875rem 0;
+  padding: 0.75rem 0.5rem 0.25rem;
+  border: 1px solid var(--s-line);
+  border-bottom: 0;
+  background: var(--s-side);
+}
+
+html[data-skin="weblog"] .site::after {
+  content: "powered by hand" / "";
+  order: 3;
+  margin: 0 0.875rem 1.25rem;
+  padding: 0 0.5rem 0.5rem;
+  border: 1px solid var(--s-line);
+  border-top: 0;
+  background: var(--s-side);
+  color: var(--s-meta);
+  font-size: 0.75rem;
+  text-align: center;
 }
 
 /*
@@ -1285,7 +1360,8 @@ html[data-skin="weblog"] .ornament--foot::after {
     }
 
     /* The second box on the right, under the picker. */
-    html[data-skin="weblog"] .ornament--site-top {
+    html[data-skin="weblog"] .site > .ornament--site-top {
+      order: 0;
       position: sticky;
       top: calc(var(--s-foot-box) + 2 * var(--s-gap));
       z-index: 4;
@@ -1300,15 +1376,9 @@ html[data-skin="weblog"] .ornament--foot::after {
       font-size: 0.6875rem;
     }
 
-    html[data-skin="weblog"] .ornament--site-top::before {
-      content: "colophon" / "";
-      display: block;
-    }
-
     html[data-skin="weblog"] .ornament--site-top::after {
       content: "Small type, dotted lines and two sidebars. Best viewed in any browser, at any size." /
         "";
-      display: block;
       padding: 0.375rem 0.5rem;
     }
 
@@ -1363,6 +1433,10 @@ html[data-skin="weblog"] .ornament--foot::after {
 
     html[data-skin="weblog"] .ornament--site-bottom {
       display: block;
+      order: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
       grid-column: 1 / -1;
       grid-row: 3;
       border-top: 1px solid var(--s-line);
@@ -1376,6 +1450,17 @@ html[data-skin="weblog"] .ornament--foot::after {
     html[data-skin="weblog"] .ornament--site-bottom::before {
       content: attr(data-title) " | a weblog, written and marked up by hand" /
         "";
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+    }
+
+    html[data-skin="weblog"] .ornament--site-bottom::after,
+    html[data-skin="weblog"] .site::after {
+      content: none;
     }
 
     /* About: the photo and the links on the left, the text beside them. */

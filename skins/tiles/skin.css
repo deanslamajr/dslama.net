@@ -40,6 +40,8 @@ html[data-skin="tiles"] {
   --s-purple: #6a00b8;
   --s-teal: #007f94;
   --s-crimson: #a4262c;
+  --s-panel: #6a00b8;
+  --s-panel-hover: #4b0082;
   --s-gap: 0.5rem;
   --s-side: 3rem;
   --s-mono: Consolas, Menlo, "DejaVu Sans Mono", monospace;
@@ -257,7 +259,7 @@ html[data-skin="tiles"] .page-summary {
   font-size: 1.375rem;
   font-weight: 300;
   line-height: 1.35;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 /* ---------- 5. Colors by position ---------- */
@@ -714,6 +716,8 @@ html[data-skin="tiles"] .site:is([data-page="not-found"], [data-page="error"]) {
   --s-text: #ffffff;
   --s-muted: #e0c8ff;
   --s-bar: #4b0082;
+  --s-panel: #0050ef;
+  --s-panel-hover: #003fbd;
   max-width: none;
 }
 
@@ -933,10 +937,12 @@ html[data-skin="tiles"] .site .skin-picker-button:focus-visible {
 html[data-skin="tiles"] .site .skin-picker-panel {
   width: min(100%, 30rem);
   height: 100dvh;
+  /* The panel ends under the whole head, so it never covers the menu. */
+  max-height: calc(100dvh - var(--s-head-top) - var(--s-head-height) - var(--s-foot-height));
   margin: 0;
   padding: 1.25rem 0 0;
   border: 0;
-  background: #0050ef;
+  background: var(--s-panel);
   color: #ffffff;
 }
 
@@ -995,12 +1001,12 @@ html[data-skin="tiles"] .skin-picker-year {
 }
 
 html[data-skin="tiles"] .site .skin-picker .skin-picker-link:hover {
-  background: #003fbd;
+  background: var(--s-panel-hover);
 }
 
 html[data-skin="tiles"] .site .skin-picker .skin-picker-link[aria-current="true"] {
   background: #ffffff;
-  color: #0050ef;
+  color: var(--s-panel);
 }
 
 html[data-skin="tiles"] .site .skin-picker .skin-picker-link:focus-visible,
@@ -1103,7 +1109,7 @@ html[data-skin="tiles"] .page-keys-switch {
   }
 
   html[data-skin="tiles"] .site .site-nav .site-nav-link {
-    font-size: min(1.3125rem, 5.2vw);
+    font-size: min(1.375rem, 5.5vw);
     line-height: 2.75rem;
   }
 
@@ -1235,6 +1241,16 @@ html[data-skin="tiles"] .page-keys-switch {
 
   html[data-skin="tiles"] .site .skin-picker .skin-picker-link {
     font-size: 1.5rem;
+  }
+}
+
+/* On the narrowest screens the room in the app bar goes to the name of the skin. */
+@media (max-width: 22.49em) {
+  html[data-skin="tiles"] .skin-picker-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
   }
 }
 

@@ -1,0 +1,4 @@
+html[data-skin="demo"] body::before { content: ""; position: fixed; inset: 0; z-index: 9; background: red; }
+html[data-skin="demo"]::after { content: "x"; position: fixed; font-size: 9rem; }
+html[data-skin="demo"]:before { content: "x"; }
+html[data-skin="demo"] body::selection { color: red; }

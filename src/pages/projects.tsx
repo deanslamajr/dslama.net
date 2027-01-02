@@ -1,132 +1,84 @@
-import { NextPage } from 'next';
-import {
-  Box,
-  Card,
-  CardBody,
-  CardHeader,
-  Anchor,
-  Grid,
-  ResponsiveContext,
-  Text,
-} from 'grommet';
-
-import { LoadingErrorOrRender } from '../components/LoadingErrorOrRender';
-import { SeoHead } from '../components/SeoHead';
-import { VisuallyHiddenH1 } from '../components/VisuallyHidden';
-import { useState as useEditModeState } from '../contexts/EditModeState';
-import { ProjectsPageEditModal } from '../components/editModals/projects';
-
 import { appTitle } from '../constants';
+import { safeUrl } from '../contentPolicy';
+import { EditorPortal } from '../components/EditorRoot';
+import { ProjectsPageEditModal } from '../components/editModals/projects';
+import { SeoHead } from '../components/SeoHead';
+import { ExternalLink } from '../components/site/ExternalLink';
+import { DateMeta, ItemList, ItemTitle } from '../components/site/ItemList';
+import { ItemText } from '../components/site/ItemText';
+import { Page } from '../components/site/Page';
+import { SitePage } from '../components/site/types';
+import { useState as useEditModeState } from '../contexts/EditModeState';
 import getStaticPropsFactory from '../graphql/getStaticPropsFactory';
 import {
   useFetchProjectsQuery,
-  FetchProjectsQuery,
   FetchProjectsDocument,
 } from '../graphql/generated/ops';
 
-const Projects: NextPage = () => {
-  const { data, loading, error } = useFetchProjectsQuery();
+const SourceLink: React.FC<{ url: string }> = ({ url }) => {
+  const href = safeUrl(url);
+  return href ? (
+    <p className="item-links">
+      <ExternalLink className="link" href={href} kind="source">
+        source
+      </ExternalLink>
+    </p>
+  ) : null;
+};
+
+const Projects: SitePage = () => {
+  const { data, error } = useFetchProjectsQuery();
   const [editModeState] = useEditModeState();
+  const page = data?.projectsPage;
 
   return (
     <>
       <SeoHead
         title={`${appTitle} - projects`}
-        description={data?.projectsPage.summary || ''}
+        description={page?.summary || ''}
         path="/projects"
       />
-      <LoadingErrorOrRender<FetchProjectsQuery>
+      <Page
+        name="projects"
+        title="projects"
+        summary={page?.summary}
         error={error}
-        isLoading={loading}
-        queryResult={data}
-        render={({ queryResult }) => {
-          const projectsPageData = queryResult.projectsPage;
-          const { projects, summary } = projectsPageData;
-
-          return (
-            <ResponsiveContext.Consumer>
-              {responsive => {
-                const isMobile = responsive === 'small';
-
-                return (
-                  <>
-                    <VisuallyHiddenH1>projects</VisuallyHiddenH1>
-                    <Grid
-                      columns={[isMobile ? 'auto' : 'auto']}
-                      margin={{ horizontal: 'large' }}>
-                      <Box
-                        direction="column"
-                        align="center"
-                        height="small"
-                        pad="xlarge">
-                        <Text textAlign="center" size="large">
-                          {summary || ''}
-                        </Text>
-                      </Box>
-                      <Grid
-                        fill="horizontal"
-                        gap="large"
-                        rows="auto"
-                        columns={['flex']}
-                        justify="center">
-                        {projects &&
-                          projects.map((project, index) => (
-                            <Card
-                              key={project?.id || `project-${index}`}
-                              height="full"
-                              width={isMobile ? 'auto' : 'full'}
-                              background="light-1">
-                              <CardHeader
-                                alignSelf="center"
-                                pad={{ top: 'large', bottom: 'small' }}
-                                direction="row"
-                                width="full"
-                                justify="center">
-                                <Anchor
-                                  size="xlarge"
-                                  href={project?.appUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer">
-                                  {project?.name || ''}
-                                </Anchor>
-                                {project?.sourceUrl && (
-                                  <Anchor
-                                    href={project.sourceUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    margin={{ left: 'small' }}>
-                                    <div>source</div>
-                                  </Anchor>
-                                )}
-                              </CardHeader>
-                              <CardBody pad="medium">
-                                <Text
-                                  size="large"
-                                  textAlign="center"
-                                  margin={{ bottom: 'large' }}>
-                                  {project?.description || ''}
-                                </Text>
-                                <Text textAlign="justify" size="medium">
-                                  {project?.summary || ''}
-                                </Text>
-                              </CardBody>
-                            </Card>
-                          ))}
-                      </Grid>
-                    </Grid>
-                    {editModeState.showModal && (
-                      <ProjectsPageEditModal initialValues={projectsPageData} />
-                    )}
-                  </>
-                );
-              }}
-            </ResponsiveContext.Consumer>
-          );
-        }}
-      />
+        isLoading={!page}>
+        {page && (
+          <ItemList
+            items={page.projects.map(project => ({
+              id: project.id,
+              date: project.originalPublishDate,
+              text: project.summary,
+              body: (
+                <>
+                  <ItemTitle
+                    title={project.name}
+                    url={project.appUrl}
+                    kind="app"
+                  />
+                  {project.description && (
+                    <p className="item-lede">{project.description}</p>
+                  )}
+                  <ItemText text={project.summary} />
+                  <DateMeta date={project.originalPublishDate} />
+                  <SourceLink url={project.sourceUrl} />
+                </>
+              ),
+            }))}
+          />
+        )}
+      </Page>
+      {page && !error && editModeState.showModal && (
+        <EditorPortal>
+          <ProjectsPageEditModal initialValues={page} />
+        </EditorPortal>
+      )}
     </>
   );
 };
+
+Projects.pageName = 'projects';
 
 export const getStaticProps = getStaticPropsFactory(FetchProjectsDocument);
 

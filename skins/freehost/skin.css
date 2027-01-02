@@ -1,0 +1,1988 @@
+/*
+ * Free-host homepage, 1997. A frameset on a wide screen: the menu on the left,
+ * the page beside it, and the bar of a web ring at the bottom. On a phone, the
+ * menu is a thin bar on top. Two wallpapers: a night sky and clouds.
+ *
+ * Text never sits on a wallpaper. The resting style of every moving part is its
+ * still state, and all motion is added at the end.
+ *
+ * Every content has two lines. The second has an empty text for screen readers,
+ * and a browser that does not know that form uses the first.
+ */
+
+/* ---------- 1. Font. License: assets/comic-neue-OFL.txt ---------- */
+
+@font-face {
+  font-family: "freehost-comic";
+  src: url("assets/comic-neue-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- 2. Tokens ---------- */
+
+html[data-skin="freehost"] {
+  /* The bars as they stay on screen: the row of buttons, and the ring bar. */
+  --s-head-height: 3.25rem;
+  --s-foot-height: 3rem;
+
+  --s-sky: #00001f;
+  --s-panel: #000033;
+  --s-cell: #00001a;
+  --s-text: #ffffff;
+  --s-strong: #ffff00;
+  --s-link: #00ffff;
+  --s-visited: #ff99ff;
+  --s-meta: #00ff00;
+  --s-hot: #ff6666;
+  --s-hover: #000000;
+  --s-hover-ground: #ffff00;
+  --s-focus: #ffff00;
+  /* The tile of the menu frame and of the ring bar, and the text on it. */
+  --s-tile: #1c0b40;
+  --s-tile-2: #260f54;
+  --s-tile-dot: #55339a;
+  --s-tile-text: #ffffff;
+  /* The name: a flat letter with a thick side and a glow. */
+  --s-name: #ffff00;
+  --s-name-shadow:
+    1px 1px 0 #ff00ff, 2px 2px 0 #d400d4, 3px 3px 0 #990099,
+    0 0 1rem #ff33ff;
+  /* The bar behind a page title. */
+  --s-bar: linear-gradient(to right, #000080, #660099, #000080);
+  /* The stars of a dividing line. */
+  --s-stars: linear-gradient(
+    to right,
+    #ff6666,
+    #ffcc00,
+    #ffff66,
+    #66ff66,
+    #66ffff,
+    #9999ff,
+    #ff99ff
+  );
+  /* The wallpaper that the button changes to. */
+  --s-other-name: "clouds";
+  --s-other-swatch:
+    radial-gradient(circle at 30% 62%, #ffffff 24%, transparent 27%),
+    radial-gradient(circle at 54% 48%, #ffffff 27%, transparent 30%),
+    radial-gradient(circle at 76% 64%, #ffffff 20%, transparent 23%), #3399ff;
+
+  --s-face: #c0c0c0;
+  --s-body-font:
+    "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+  --s-fun-font:
+    "freehost-comic", "Comic Sans MS", "Chalkboard SE", "DejaVu Sans", cursive;
+  --s-digit-font: "Courier New", Courier, "Liberation Mono", monospace;
+  --s-badge-font: Verdana, "DejaVu Sans", sans-serif;
+  --s-rainbow: linear-gradient(
+    to right,
+    #ff0000,
+    #ff9900,
+    #ffff00,
+    #00ff00,
+    #00ffff,
+    #6666ff,
+    #ff00ff
+  );
+  --s-star: polygon(
+    50% 0,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+  --s-burst: polygon(
+    50% 0,
+    60% 16%,
+    76% 5%,
+    79% 24%,
+    98% 25%,
+    88% 42%,
+    100% 56%,
+    84% 64%,
+    88% 84%,
+    69% 80%,
+    58% 100%,
+    46% 84%,
+    28% 96%,
+    25% 77%,
+    5% 78%,
+    14% 60%,
+    0 46%,
+    16% 37%,
+    10% 17%,
+    31% 20%
+  );
+  --s-weave:
+    radial-gradient(circle, var(--s-tile-dot) 1.5px, transparent 2px) 0 0 / 24px
+      24px,
+    conic-gradient(
+        from 45deg,
+        var(--s-tile-2) 25%,
+        transparent 25% 50%,
+        var(--s-tile-2) 50% 75%,
+        transparent 75%
+      )
+      0 0 / 24px 24px,
+    var(--s-tile);
+
+  color-scheme: dark;
+  scrollbar-color: #c0c0c0 #000033;
+}
+
+/* The second wallpaper. It is not a light mode: the button picks it, and the
+   setting of the system does not. */
+html[data-skin="freehost"][data-look="alternate"] {
+  --s-sky: #3399ff;
+  --s-panel: #ffffcc;
+  --s-cell: #ffffff;
+  --s-text: #000033;
+  --s-strong: #b3005c;
+  --s-link: #0000dd;
+  --s-visited: #880088;
+  --s-meta: #006600;
+  --s-hot: #cc0000;
+  --s-hover: #ffffff;
+  --s-hover-ground: #b3005c;
+  --s-focus: #cc0000;
+  --s-tile: #ccccff;
+  --s-tile-2: #bcbcf5;
+  --s-tile-dot: #fafafa;
+  --s-tile-text: #000066;
+  --s-name: #990050;
+  --s-name-shadow:
+    1px 1px 0 #ffffff, 2px 2px 0 #ffffff, 0 0 0.75rem #ffffff;
+  --s-bar: linear-gradient(to right, #000099, #880088, #000099);
+  --s-stars: linear-gradient(
+    to right,
+    #cc0000,
+    #cc6600,
+    #338800,
+    #007799,
+    #0000cc,
+    #880088
+  );
+  --s-other-name: "night sky";
+  --s-other-swatch:
+    radial-gradient(circle at 25% 30%, #ffffff 1px, transparent 2px),
+    radial-gradient(circle at 70% 22%, #ffff99 1px, transparent 2px),
+    radial-gradient(circle at 48% 60%, #ffffff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 80% 78%, #99ccff 1px, transparent 2px),
+    radial-gradient(circle at 20% 82%, #ffffff 1px, transparent 2px), #00001f;
+
+  color-scheme: light;
+  scrollbar-color: #808080 #ccccff;
+}
+
+/* ---------- 3. The two wallpapers ---------- */
+
+html[data-skin="freehost"] body {
+  background-color: var(--s-sky);
+  background-image:
+    radial-gradient(ellipse 1.5px 8px at 70px 100px, #ffffff, transparent),
+    radial-gradient(ellipse 8px 1.5px at 70px 100px, #ffffff, transparent),
+    radial-gradient(circle at 22px 31px, #ffffff 1px, transparent 1.6px),
+    radial-gradient(circle at 88px 74px, #ffffff 0.6px, transparent 1.2px),
+    radial-gradient(circle at 61px 17px, #ffff99 1px, transparent 1.6px),
+    radial-gradient(circle at 12px 70px, #ffffff 0.5px, transparent 1px),
+    radial-gradient(circle at 118px 96px, #99ccff 1.2px, transparent 2px),
+    radial-gradient(circle at 45px 128px, #99ccff 0.6px, transparent 1.2px);
+  background-size:
+    150px 150px,
+    150px 150px,
+    120px 120px,
+    120px 120px,
+    90px 90px,
+    90px 90px,
+    150px 150px,
+    150px 150px;
+  background-position:
+    10px 60px,
+    10px 60px,
+    0 0,
+    0 0,
+    40px 15px,
+    40px 15px,
+    10px 60px,
+    10px 60px;
+}
+
+/* One tile with three clouds, in soft round puffs. Safari draws specks where
+   several layers of pure white meet, so this is a little darker. */
+html[data-skin="freehost"][data-look="alternate"] body {
+  background-image:
+    radial-gradient(
+      ellipse 40px 22px at 62px 92px,
+      #fafafa 35%,
+      rgba(250, 250, 250, 0)
+    ),
+    radial-gradient(
+      ellipse 44px 32px at 98px 74px,
+      #fafafa 35%,
+      rgba(250, 250, 250, 0)
+    ),
+    radial-gradient(
+      ellipse 46px 34px at 140px 66px,
+      #fafafa 35%,
+      rgba(250, 250, 250, 0)
+    ),
+    radial-gradient(
+      ellipse 42px 26px at 176px 84px,
+      #fafafa 35%,
+      rgba(250, 250, 250, 0)
+    ),
+    radial-gradient(
+      ellipse 80px 18px at 118px 98px,
+      #fafafa 35%,
+      rgba(250, 250, 250, 0)
+    ),
+    radial-gradient(
+      ellipse 26px 15px at 236px 186px,
+      #fafafa 35%,
+      rgba(250, 250, 250, 0)
+    ),
+    radial-gradient(
+      ellipse 30px 20px at 262px 176px,
+      #fafafa 35%,
+      rgba(250, 250, 250, 0)
+    ),
+    radial-gradient(
+      ellipse 28px 14px at 292px 188px,
+      #fafafa 35%,
+      rgba(250, 250, 250, 0)
+    ),
+    radial-gradient(
+      ellipse 52px 11px at 262px 194px,
+      #fafafa 35%,
+      rgba(250, 250, 250, 0)
+    ),
+    radial-gradient(
+      ellipse 24px 10px at 40px 206px,
+      #fafafa 35%,
+      rgba(250, 250, 250, 0)
+    ),
+    radial-gradient(
+      ellipse 22px 13px at 64px 200px,
+      #fafafa 35%,
+      rgba(250, 250, 250, 0)
+    ),
+    linear-gradient(to bottom, #3399ff, #5cadff 50%, #3399ff);
+  background-position: 0 0;
+  background-size: 340px 250px;
+}
+
+/* ---------- 4. The shell: bars on top and at the bottom ---------- */
+
+html[data-skin="freehost"] .site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--s-text);
+  font-family: var(--s-body-font);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="freehost"] .site-head,
+html[data-skin="freehost"] .site-foot {
+  background: var(--s-weave);
+  color: var(--s-tile-text);
+  backdrop-filter: none;
+}
+
+/* The row of the name scrolls away. The row of the buttons stays. */
+html[data-skin="freehost"] .site-head {
+  --s-name-row: 4.75rem;
+
+  top: calc(-1 * var(--s-name-row));
+  display: grid;
+  grid-template-rows: var(--s-name-row) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.25rem;
+  align-items: center;
+  padding: 0 0.375rem;
+  border-bottom: 4px outset var(--s-face);
+}
+
+/* Back in view for the keyboard. */
+html[data-skin="freehost"] .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+  top: 0;
+}
+
+html[data-skin="freehost"] .page {
+  flex: none;
+  width: calc(100% - 0.5rem);
+  max-width: 47.5rem;
+  margin: 0.75rem auto;
+}
+
+/* ---------- 5. Links, focus and the gray button ---------- */
+
+html[data-skin="freehost"] .site a {
+  color: var(--s-link);
+  text-decoration: underline;
+}
+
+html[data-skin="freehost"] .site a:where(:visited) {
+  color: var(--s-visited);
+}
+
+html[data-skin="freehost"] .site a:where(:hover) {
+  color: var(--s-hover);
+  background: var(--s-hover-ground);
+}
+
+html[data-skin="freehost"] .site a:focus-visible,
+html[data-skin="freehost"] .site button:focus-visible,
+html[data-skin="freehost"] .page:focus-visible {
+  outline: 3px solid var(--s-focus);
+  outline-offset: 2px;
+}
+
+html[data-skin="freehost"] .site .skip-link:focus {
+  color: #000000;
+  background: #ffff00;
+  border: 2px outset #ffffff;
+  font-weight: bold;
+}
+
+html[data-skin="freehost"] .site .site-nav-link,
+html[data-skin="freehost"] .site .site-logout,
+html[data-skin="freehost"] .site .mode-toggle,
+html[data-skin="freehost"] .site .skin-picker-button,
+html[data-skin="freehost"] .site .skin-picker-step,
+html[data-skin="freehost"] .site .about-link .link,
+html[data-skin="freehost"] .site .item-links .link,
+html[data-skin="freehost"] .site .page-action .link {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  color: #000000;
+  background: var(--s-face);
+  border: 3px outset #eeeeee;
+  border-radius: 0;
+  font-family: var(--s-fun-font);
+  font-weight: bold;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+html[data-skin="freehost"] .site .about-link .link,
+html[data-skin="freehost"] .site .item-links .link,
+html[data-skin="freehost"] .site .page-action .link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+}
+
+html[data-skin="freehost"] .site .site-nav-link:hover,
+html[data-skin="freehost"] .site .site-logout:hover,
+html[data-skin="freehost"] .site .mode-toggle:hover,
+html[data-skin="freehost"] .site .skin-picker-button:hover,
+html[data-skin="freehost"] .site .skin-picker-step:hover,
+html[data-skin="freehost"] .site .about-link .link:hover,
+html[data-skin="freehost"] .site .item-links .link:hover,
+html[data-skin="freehost"] .site .page-action .link:hover {
+  color: #0000cc;
+  background: #ffffff;
+}
+
+html[data-skin="freehost"] .site .site-nav-link:active,
+html[data-skin="freehost"] .site .site-logout:active,
+html[data-skin="freehost"] .site .mode-toggle:active,
+html[data-skin="freehost"] .site .skin-picker-button:active,
+html[data-skin="freehost"] .site .skin-picker-step:active,
+html[data-skin="freehost"] .site .about-link .link:active,
+html[data-skin="freehost"] .site .item-links .link:active,
+html[data-skin="freehost"] .site .page-action .link:active {
+  border-style: inset;
+}
+
+html[data-skin="freehost"] .site .site-nav-link[aria-current="page"] {
+  color: #000000;
+  background: #ffff00;
+  border-color: #cccc00;
+  border-style: inset;
+}
+
+/* ---------- 6. The welcome line ---------- */
+
+html[data-skin="freehost"] .ornament--site-top {
+  display: block;
+  padding: 0.25rem 0;
+  overflow: hidden;
+  background: #000000;
+  border-bottom: 2px solid #808080;
+  font-size: 1rem;
+  font-weight: bold;
+  container-type: inline-size;
+}
+
+/* The gradient fills the letters. Each of its colors is light enough for text
+   on black. */
+html[data-skin="freehost"] .ornament--site-top::before {
+  display: inline-block;
+  background: linear-gradient(
+    to right,
+    #ff6666,
+    #ffaa00,
+    #ffff00,
+    #00ff00,
+    #00ffff,
+    #9999ff,
+    #ff66ff
+  );
+  background-clip: text;
+  color: transparent;
+  content: "*** Welcome to the homepage of " attr(data-title) " ***";
+  content: "*** Welcome to the homepage of " attr(data-title) " ***" / "";
+}
+
+/* ---------- 7. The name, the buttons and the wallpaper switch ---------- */
+
+html[data-skin="freehost"] .site-title {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: 0 0.5rem;
+  color: var(--s-name);
+  background: none;
+  border: 0;
+  font-family: var(--s-fun-font);
+  /* On one line, also with large text on a phone */
+  font-size: min(2.25rem, 11vw);
+  font-weight: bold;
+  line-height: 1.15;
+  text-shadow: var(--s-name-shadow);
+  cursor: pointer;
+}
+
+html[data-skin="freehost"] .site-title:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* The name really opens something, so the hint is true. */
+html[data-skin="freehost"] .site-title::after {
+  display: block;
+  color: var(--s-tile-text);
+  content: "^ click me! ^";
+  content: "^ click me! ^" / "";
+  font-size: 1rem;
+  text-shadow: none;
+}
+
+/* Not a column of its own: it would take room from the row of buttons. */
+html[data-skin="freehost"] .site .site-logout {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  justify-self: end;
+  min-height: 1.75rem;
+  padding: 0 0.375rem;
+  font-size: 0.875rem;
+}
+
+html[data-skin="freehost"] .site-nav {
+  grid-row: 2;
+  grid-column: 1;
+}
+
+html[data-skin="freehost"] .site-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.375rem 0;
+  list-style: none;
+}
+
+html[data-skin="freehost"] .site-nav-item {
+  flex: 1 1 auto;
+}
+
+html[data-skin="freehost"] .site .site-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+/* A small square of the other wallpaper. */
+html[data-skin="freehost"] .site .mode-toggle {
+  grid-row: 2;
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  padding: 0;
+}
+
+html[data-skin="freehost"] .mode-toggle-icon {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+html[data-skin="freehost"] .mode-toggle-icon::before {
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--s-other-swatch);
+  content: "";
+  content: "" / "";
+}
+
+html[data-skin="freehost"] .mode-toggle-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- 8. The page: a beveled table ---------- */
+
+/*
+ * Ten narrow columns in the middle hold the row of badges. Everything else
+ * takes the whole width.
+ */
+html[data-skin="freehost"] .page {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) repeat(10, minmax(0, 3rem))
+    minmax(0, 1fr);
+  align-content: start;
+  padding: 0.75rem;
+  background: var(--s-panel);
+  border: 4px outset var(--s-face);
+}
+
+html[data-skin="freehost"] .page-head,
+html[data-skin="freehost"] .items,
+html[data-skin="freehost"] .about-picture,
+html[data-skin="freehost"] .about-links,
+html[data-skin="freehost"] .about-bio,
+html[data-skin="freehost"] .page-status,
+html[data-skin="freehost"] .page-action {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+html[data-skin="freehost"] .page-head {
+  padding: 0.5rem;
+  color: #ffffff;
+  background: var(--s-bar);
+  border: 3px inset var(--s-face);
+}
+
+html[data-skin="freehost"] .page-title {
+  margin: 0;
+  color: #ffff00;
+  font-family: var(--s-fun-font);
+  font-size: min(2rem, 10vw);
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+html[data-skin="freehost"] .page-title::before {
+  content: "~*~ ";
+  content: "~*~ " / "";
+}
+
+html[data-skin="freehost"] .page-title::after {
+  content: " ~*~";
+  content: " ~*~" / "";
+}
+
+html[data-skin="freehost"] .page-summary {
+  margin: 0.125rem 0 0;
+  font-style: italic;
+}
+
+/* ---------- 9. The badges and the construction strip ---------- */
+
+/* The two ornaments of the page lend their pseudo-elements to its grid. */
+html[data-skin="freehost"] .ornament--page-top,
+html[data-skin="freehost"] .ornament--page-bottom {
+  display: contents;
+}
+
+html[data-skin="freehost"] .page::before,
+html[data-skin="freehost"] .page::after,
+html[data-skin="freehost"] .ornament--page-top::after,
+html[data-skin="freehost"] .ornament--page-bottom::before,
+html[data-skin="freehost"] .ornament--page-bottom::after {
+  --s-unit: min(1rem, 5vw);
+
+  order: 2;
+  display: grid;
+  align-items: center;
+  justify-self: center;
+  width: calc(5.5 * var(--s-unit));
+  height: calc(1.9375 * var(--s-unit));
+  margin-top: 1.5rem;
+  border: 2px outset var(--s-face);
+  color: #ffffff;
+  font-family: var(--s-badge-font);
+  font-size: calc(0.5625 * var(--s-unit));
+  font-weight: bold;
+  line-height: 1.25;
+  text-align: center;
+  white-space: pre;
+}
+
+html[data-skin="freehost"] .page::before {
+  grid-column: 2 / span 2;
+  padding-left: 30%;
+  background:
+    linear-gradient(45deg, #ffffff 9%, #ffcc99 9% 20%, transparent 20%) 4% 50% /
+      1.5em 1.5em no-repeat,
+    linear-gradient(
+        135deg,
+        transparent 39%,
+        #ffcc00 39% 50%,
+        #ff9900 50% 61%,
+        transparent 61%
+      )
+      14% 30% / 1.9em 1.9em no-repeat,
+    linear-gradient(to right, #000066, #2255dd);
+  content: "made by\a hand";
+  content: "made by\a hand" / "";
+}
+
+html[data-skin="freehost"] .ornament--page-top::after {
+  grid-column: 4 / span 2;
+  background: #000000;
+  color: #ffff00;
+  content: "best viewed with\a ANY browser";
+  content: "best viewed with\a ANY browser" / "";
+  letter-spacing: -0.04em;
+}
+
+html[data-skin="freehost"] .ornament--page-bottom::before {
+  grid-column: 6 / span 2;
+  background: linear-gradient(to bottom, #cc3300, #880000);
+  content: "powered by\a <HTML>";
+  content: "powered by\a <HTML>" / "";
+}
+
+html[data-skin="freehost"] .ornament--page-bottom::after {
+  grid-column: 8 / span 2;
+  padding-left: 32%;
+  background:
+    linear-gradient(#0033cc, #0099ff) 10% 34% / 1.9em 1.2em no-repeat,
+    linear-gradient(#000000, #000000) 8.5% 27% / 2.3em 1.6em no-repeat,
+    linear-gradient(#000000, #000000) 13% 78% / 1em 0.3em no-repeat, #c0c0c0;
+  color: #000000;
+  content: "800x600\a is plenty";
+  content: "800x600\a is plenty" / "";
+  letter-spacing: -0.04em;
+}
+
+html[data-skin="freehost"] .page::after {
+  grid-column: 10 / span 2;
+  background: #005544;
+  color: #ffffff;
+  content: "no frames?\a no problem!";
+  content: "no frames?\a no problem!" / "";
+}
+
+/* On the pages that are never finished. */
+html[data-skin="freehost"] .page--about .ornament--page-top::before,
+html[data-skin="freehost"] .page--not-found .ornament--page-top::before {
+  order: 1;
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  margin-top: 1.25rem;
+  padding: 0.375rem 0;
+  background:
+    linear-gradient(#000000, #000000) center / 13rem 100% no-repeat,
+    repeating-linear-gradient(45deg, #ffcc00 0 12px, #000000 12px 24px);
+  color: #ffcc00;
+  content: "UNDER CONSTRUCTION";
+  content: "UNDER CONSTRUCTION" / "";
+  font-family: var(--s-fun-font);
+  font-size: 0.9375rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- 10. About ---------- */
+
+html[data-skin="freehost"] .about-picture {
+  justify-self: center;
+  width: fit-content;
+  max-width: 17rem;
+  margin: 1rem 0 0;
+  padding: 0.375rem;
+  background: var(--s-cell);
+  border: 5px ridge var(--s-face);
+}
+
+html[data-skin="freehost"] .about-picture-img {
+  display: block;
+  margin: 0 auto;
+  border: 2px inset var(--s-face);
+}
+
+/* Not "this is me": the picture can show anything. */
+html[data-skin="freehost"] .about-picture::after {
+  display: block;
+  padding-top: 0.375rem;
+  color: var(--s-strong);
+  content: "a pic I like :-)";
+  content: "a pic I like :-)" / "";
+  font-family: var(--s-fun-font);
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+html[data-skin="freehost"] .about-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="freehost"] .about-links::before {
+  flex: 0 0 100%;
+  color: var(--s-meta);
+  content: "find me all over the web:";
+  content: "find me all over the web:" / "";
+  font-weight: bold;
+}
+
+html[data-skin="freehost"] .about-bio,
+html[data-skin="freehost"] .item-text {
+  padding: 0.75rem;
+  background: var(--s-cell);
+  border: 3px inset var(--s-face);
+  text-align: left;
+}
+
+html[data-skin="freehost"] .about-bio {
+  margin: 1rem 0 0;
+  font-size: 1.125rem;
+}
+
+html[data-skin="freehost"] .about-bio p,
+html[data-skin="freehost"] .about-bio ul,
+html[data-skin="freehost"] .about-bio ol,
+html[data-skin="freehost"] .about-bio blockquote,
+html[data-skin="freehost"] .about-bio pre {
+  margin: 0 0 0.75rem;
+}
+
+html[data-skin="freehost"] .about-bio > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-skin="freehost"] .about-bio h2,
+html[data-skin="freehost"] .about-bio h3,
+html[data-skin="freehost"] .about-bio h4,
+html[data-skin="freehost"] .about-bio h5,
+html[data-skin="freehost"] .about-bio h6 {
+  margin: 1rem 0 0.5rem;
+  color: var(--s-strong);
+  font-family: var(--s-fun-font);
+  font-size: 1.25rem;
+}
+
+html[data-skin="freehost"] .about-bio hr {
+  height: 5px;
+  background: var(--s-rainbow);
+  border: 0;
+}
+
+html[data-skin="freehost"] .about-bio table {
+  border: 3px outset var(--s-face);
+}
+
+html[data-skin="freehost"] .about-bio th,
+html[data-skin="freehost"] .about-bio td {
+  padding: 0.25rem 0.5rem;
+  border: 1px inset var(--s-face);
+}
+
+/* ---------- 11. Lists ---------- */
+
+html[data-skin="freehost"] .items {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="freehost"] .items[data-latest]::before {
+  color: var(--s-meta);
+  content: "Last updated: " attr(data-latest);
+  content: "Last updated: " attr(data-latest) / "";
+  font-weight: bold;
+}
+
+html[data-skin="freehost"] .item {
+  padding: 1.25rem 0 0;
+}
+
+html[data-skin="freehost"] .item-title {
+  margin: 0;
+  font-family: var(--s-fun-font);
+  font-size: 1.375rem;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+/* Three bullets and four dividing lines take turns, so two neighbors look the
+   same only after twelve items. */
+html[data-skin="freehost"] .item-title::before {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.4em;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff,
+    #ff3333 40%,
+    #880000
+  );
+  border-radius: 50%;
+  content: "";
+  content: "" / "";
+}
+
+html[data-skin="freehost"] .item:nth-child(3n + 1) .item-title::before {
+  width: 0.9em;
+  height: 0.9em;
+  background: linear-gradient(135deg, #ffff66, #ff9900);
+  border-radius: 0;
+  clip-path: var(--s-star);
+  vertical-align: -0.05em;
+}
+
+html[data-skin="freehost"] .item:nth-child(3n) .item-title::before {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff,
+    #3399ff 40%,
+    #0000aa
+  );
+}
+
+/* The first item is the newest one. */
+html[data-skin="freehost"] .item:first-child .item-title::after {
+  display: inline-block;
+  margin: -0.5em 0 -0.5em 0.25em;
+  padding: 0.95em 0.6em;
+  background: #dd0000;
+  clip-path: var(--s-burst);
+  color: #ffff00;
+  content: "NEW!";
+  content: "NEW!" / "";
+  font-size: 0.9375rem;
+  line-height: 1;
+  transform: rotate(-8deg);
+  vertical-align: middle;
+}
+
+html[data-skin="freehost"] .item-lede {
+  margin: 0.25rem 0 0;
+  color: var(--s-strong);
+  font-size: 1.125rem;
+  font-style: italic;
+}
+
+html[data-skin="freehost"] .item-text {
+  margin: 0.625rem 0;
+}
+
+html[data-skin="freehost"] .item-meta,
+html[data-skin="freehost"] .item-links {
+  margin: 0.25rem 0 0;
+}
+
+html[data-skin="freehost"] .item-links {
+  margin-top: 0.5rem;
+}
+
+html[data-skin="freehost"] .item-date {
+  color: var(--s-meta);
+}
+
+html[data-skin="freehost"] .page--posts .item-date::before,
+html[data-skin="freehost"] .page--projects .item-date::before {
+  content: "posted: ";
+  content: "posted: " / "";
+}
+
+html[data-skin="freehost"] .page--readings .item-date {
+  display: block;
+}
+
+html[data-skin="freehost"] .item-author {
+  font-weight: bold;
+}
+
+html[data-skin="freehost"] .item-publication {
+  font-style: italic;
+}
+
+html[data-skin="freehost"] .item-found {
+  display: none;
+}
+
+/* The dividing lines. Each is as high as the others, so the rhythm stays. */
+html[data-skin="freehost"] .ornament--item-bottom {
+  display: block;
+  width: 80%;
+  height: 1.25rem;
+  margin: 1.25rem auto 0;
+  background: var(--s-rainbow) center / 100% 5px no-repeat;
+}
+
+html[data-skin="freehost"] .item:nth-child(4n + 2) .ornament--item-bottom {
+  width: fit-content;
+  background: var(--s-stars);
+  background-clip: text;
+  color: transparent;
+  font-size: min(1.25rem, 5vw);
+  line-height: 1.25rem;
+}
+
+html[data-skin="freehost"] .item:nth-child(4n + 2) .ornament--item-bottom::before {
+  content: "\2605   \2605   \2605   \2605   \2605   \2605   \2605";
+  content: "\2605   \2605   \2605   \2605   \2605   \2605   \2605" / "";
+  white-space: pre;
+}
+
+html[data-skin="freehost"] .item:nth-child(4n + 3) .ornament--item-bottom {
+  background: linear-gradient(
+      to bottom,
+      #606060 2px,
+      var(--s-cell) 2px 5px,
+      #ffffff 5px
+    )
+    center / 100% 7px no-repeat;
+}
+
+/* Four balls in a tile of 6rem. */
+html[data-skin="freehost"] .item:nth-child(4n) .ornament--item-bottom {
+  --s-ball: 0.5rem at 0.5rem 50%;
+
+  width: 17.5rem;
+  max-width: 100%;
+  background:
+    radial-gradient(
+      circle var(--s-ball),
+      #ffffff,
+      #ff3333 40%,
+      #cc0000 90%,
+      transparent
+    ),
+    radial-gradient(
+      circle var(--s-ball),
+      #ffffff,
+      #ffcc00 40%,
+      #cc8800 90%,
+      transparent
+    ),
+    radial-gradient(
+      circle var(--s-ball),
+      #ffffff,
+      #33cc33 40%,
+      #008800 90%,
+      transparent
+    ),
+    radial-gradient(
+      circle var(--s-ball),
+      #ffffff,
+      #3399ff 40%,
+      #0033cc 90%,
+      transparent
+    );
+  background-position:
+    0 0,
+    1.5rem 0,
+    3rem 0,
+    4.5rem 0;
+  background-repeat: repeat-x;
+  background-size: 6rem 100%;
+}
+
+/* No line after the last item. Its place holds the words of the counter. */
+html[data-skin="freehost"] .items .item:last-child .ornament--item-bottom {
+  width: auto;
+  max-width: none;
+  background: none;
+  color: var(--s-text);
+  font-size: 1.0625rem;
+}
+
+html[data-skin="freehost"] .items .item:last-child .ornament--item-bottom::before {
+  content: "items on this page:";
+  content: "items on this page:" / "";
+  white-space: normal;
+}
+
+/* The counter is honest: it counts the items of the list. A digit is 1ch wide,
+   and the letter spacing makes room for the edges of its drum. */
+html[data-skin="freehost"] .items::after {
+  --s-drum: calc(1ch + 0.6em);
+
+  display: block;
+  width: fit-content;
+  margin: 0.5rem auto 0;
+  /* The drums, in a black box that is 0.3em wider on each side */
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.85),
+      transparent 35% 65%,
+      rgba(0, 0, 0, 0.85)
+    ),
+    repeating-linear-gradient(
+      to right,
+      #c0c0c0 0 1px,
+      #333333 1px calc(var(--s-drum) - 1px),
+      #000000 calc(var(--s-drum) - 1px) var(--s-drum)
+    );
+  background-color: #000000;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: calc(100% - 0.6em) 100%;
+  border: 4px ridge var(--s-face);
+  color: #ffffff;
+  content: "0000" counter(freehost-n, decimal-leading-zero);
+  content: "0000" counter(freehost-n, decimal-leading-zero) / "";
+  counter-reset: freehost-n var(--n);
+  font-family: var(--s-digit-font);
+  font-size: min(1.5rem, 10vw);
+  font-weight: bold;
+  letter-spacing: 0.6em;
+  line-height: 1.5;
+  text-indent: 0.6em;
+  white-space: nowrap;
+}
+
+/* An empty list has no last item, so the counter says it all. */
+html[data-skin="freehost"] .items[data-count="0"]::after {
+  background: #000000;
+  content: "no items yet";
+  content: "no items yet" / "";
+  letter-spacing: normal;
+  padding: 0 0.5rem;
+  text-indent: 0;
+}
+
+/* ---------- 12. The text of an item ---------- */
+
+html[data-skin="freehost"] .item-text p,
+html[data-skin="freehost"] .item-text pre {
+  margin: 0 0 0.75rem;
+}
+
+html[data-skin="freehost"] .item-text > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-skin="freehost"] .item-quote {
+  line-height: 1.5;
+}
+
+html[data-skin="freehost"] .item-text .item-subhead {
+  margin: 1rem 0 0.375rem;
+  color: var(--s-strong);
+  font-family: var(--s-fun-font);
+  font-size: 1.125em;
+  line-height: 1.3;
+}
+
+html[data-skin="freehost"] .item-text .item-subhead:first-child {
+  margin-top: 0;
+}
+
+html[data-skin="freehost"] .about-bio code,
+html[data-skin="freehost"] .about-bio pre,
+html[data-skin="freehost"] .item-text code,
+html[data-skin="freehost"] .item-text pre {
+  color: #00ff00;
+  background: #000000;
+  font-family: var(--s-digit-font);
+  font-size: 0.9375em;
+  font-weight: bold;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="freehost"] .about-bio code,
+html[data-skin="freehost"] .item-text code {
+  padding: 0 0.25em;
+}
+
+html[data-skin="freehost"] .about-bio pre,
+html[data-skin="freehost"] .item-text pre {
+  padding: 0.5rem 0.625rem;
+  border: 2px inset var(--s-face);
+  line-height: 1.4;
+}
+
+html[data-skin="freehost"] .about-bio pre code {
+  padding: 0;
+}
+
+/* ---------- 13. Loading, error and 404 ---------- */
+
+html[data-skin="freehost"] .page-status {
+  margin: 1.5rem 0 0;
+  color: var(--s-strong);
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+html[data-skin="freehost"] .page-status--error {
+  padding: 0.75rem;
+  color: var(--s-hot);
+  background: var(--s-cell);
+  border: 3px inset var(--s-face);
+}
+
+html[data-skin="freehost"] .page-status-detail {
+  display: block;
+  color: var(--s-text);
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+html[data-skin="freehost"] .ornament--status,
+html[data-skin="freehost"] .ornament--busy {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  background: #ffcc00;
+  clip-path: var(--s-star);
+}
+
+html[data-skin="freehost"] .page-status--error .ornament--status {
+  display: none;
+}
+
+html[data-skin="freehost"] .ornament--status {
+  margin-left: 0.375rem;
+}
+
+html[data-skin="freehost"] .ornament--busy {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+html[data-skin="freehost"] .site-busy {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.25rem;
+  line-height: 0;
+  background: #000033;
+  border: 2px outset var(--s-face);
+}
+
+html[data-skin="freehost"] .page-action {
+  margin: 1rem 0 0;
+}
+
+/* Lost in cyberspace: a planet with a ring, a saucer, and an endless grid. The
+   scene is black in both looks. The words of the page stay in the h1. */
+html[data-skin="freehost"] .page--not-found .page-head {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  background: #000000;
+}
+
+/* The sky: the near half of the ring, the light on the planet, the planet, the
+   far half of the ring, and the stars. */
+html[data-skin="freehost"] .page--not-found .page-head::before {
+  display: block;
+  height: 15rem;
+  background:
+    radial-gradient(
+        ellipse 5rem 1.25rem at 50% 0,
+        transparent 62%,
+        #ffcc66 64% 78%,
+        #cc8833 80% 96%,
+        transparent
+      )
+      78% 4rem / 10rem 1.25rem no-repeat,
+    radial-gradient(
+        closest-side,
+        rgba(255, 255, 255, 0.8),
+        rgba(255, 255, 255, 0)
+      )
+      calc(78% - 1.5rem) 1.75rem / 2.5rem 2.5rem no-repeat,
+    radial-gradient(
+        closest-side,
+        #ff6699 20%,
+        #cc3388 60%,
+        #660066 97%,
+        transparent
+      )
+      78% 1.25rem / 5.5rem 5.5rem no-repeat,
+    radial-gradient(
+        ellipse 5rem 1.25rem at 50% 100%,
+        transparent 62%,
+        #ffcc66 64% 78%,
+        #cc8833 80% 96%,
+        transparent
+      )
+      78% 2.75rem / 10rem 1.25rem no-repeat,
+    radial-gradient(circle at 12% 20%, #ffffff 1px, transparent 2px),
+    radial-gradient(circle at 30% 42%, #99ccff 1px, transparent 2px),
+    radial-gradient(circle at 44% 12%, #ffffff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 56% 34%, #ffff99 1px, transparent 2px),
+    radial-gradient(circle at 94% 12%, #ffffff 1px, transparent 2px),
+    radial-gradient(circle at 6% 48%, #ffffff 1px, transparent 2px),
+    radial-gradient(circle at 21% 8%, #ff99ff 1px, transparent 2px),
+    radial-gradient(circle at 38% 52%, #ffffff 1px, transparent 2px),
+    linear-gradient(to bottom, #000000, #1a0033 50%, #6600aa 64%, #000000 64%);
+  content: "";
+  content: "" / "";
+}
+
+/* The grid: rows that come closer together, and lines that meet on the horizon.
+   It is a flat drawing, because not every browser draws it in 3D. */
+html[data-skin="freehost"] .page--not-found .page-head::after {
+  position: absolute;
+  top: 9.5rem;
+  right: 0;
+  left: 0;
+  height: 5.5rem;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0, #00ffff 0 calc(0rem + 1px), transparent calc(0rem + 1px),
+      transparent 0.45rem, #00ffff 0.45rem calc(0.45rem + 1px), transparent calc(0.45rem + 1px),
+      transparent 1.05rem, #00ffff 1.05rem calc(1.05rem + 1.5px), transparent calc(1.05rem + 1.5px),
+      transparent 1.9rem, #00ffff 1.9rem calc(1.9rem + 2px), transparent calc(1.9rem + 2px),
+      transparent 3.1rem, #00ffff 3.1rem calc(3.1rem + 2.5px), transparent calc(3.1rem + 2.5px),
+      transparent 4.9rem, #00ffff 4.9rem calc(4.9rem + 3px), transparent calc(4.9rem + 3px)
+    ),
+    conic-gradient(
+      from 90deg at 50% 0,
+      transparent 8.5deg, #00ffff 8.5deg 8.8deg, transparent 8.8deg,
+      transparent 9.3deg, #00ffff 9.3deg 9.6deg, transparent 9.6deg,
+      transparent 10.2deg, #00ffff 10.2deg 10.5deg, transparent 10.5deg,
+      transparent 11.4deg, #00ffff 11.4deg 11.7deg, transparent 11.7deg,
+      transparent 12.7deg, #00ffff 12.7deg 13.1deg, transparent 13.1deg,
+      transparent 14.5deg, #00ffff 14.5deg 14.8deg, transparent 14.8deg,
+      transparent 16.8deg, #00ffff 16.8deg 17.2deg, transparent 17.2deg,
+      transparent 20.0deg, #00ffff 20.0deg 20.3deg, transparent 20.3deg,
+      transparent 24.4deg, #00ffff 24.4deg 24.8deg, transparent 24.8deg,
+      transparent 31.2deg, #00ffff 31.2deg 31.7deg, transparent 31.7deg,
+      transparent 42.2deg, #00ffff 42.2deg 42.8deg, transparent 42.8deg,
+      transparent 61.0deg, #00ffff 61.0deg 61.8deg, transparent 61.8deg,
+      transparent 89.5deg, #00ffff 89.5deg 90.5deg, transparent 90.5deg,
+      transparent 118.2deg, #00ffff 118.2deg 119.0deg, transparent 119.0deg,
+      transparent 137.2deg, #00ffff 137.2deg 137.8deg, transparent 137.8deg,
+      transparent 148.3deg, #00ffff 148.3deg 148.8deg, transparent 148.8deg,
+      transparent 155.2deg, #00ffff 155.2deg 155.6deg, transparent 155.6deg,
+      transparent 159.7deg, #00ffff 159.7deg 160.0deg, transparent 160.0deg,
+      transparent 162.8deg, #00ffff 162.8deg 163.2deg, transparent 163.2deg,
+      transparent 165.2deg, #00ffff 165.2deg 165.5deg, transparent 165.5deg,
+      transparent 166.9deg, #00ffff 166.9deg 167.3deg, transparent 167.3deg,
+      transparent 168.3deg, #00ffff 168.3deg 168.6deg, transparent 168.6deg,
+      transparent 169.5deg, #00ffff 169.5deg 169.8deg, transparent 169.8deg,
+      transparent 170.4deg, #00ffff 170.4deg 170.7deg, transparent 170.7deg,
+      transparent 171.2deg, #00ffff 171.2deg 171.5deg, transparent 171.5deg
+    );
+  content: "";
+  content: "" / "";
+}
+
+html[data-skin="freehost"] .page--not-found .page-title {
+  position: relative;
+  padding: 0.75rem 0.5rem;
+  color: #ff6666;
+  font-size: 2.25rem;
+}
+
+/* The saucer: three lamps, a hull and a dome */
+html[data-skin="freehost"] .page--not-found .page-title::before {
+  position: absolute;
+  top: -12rem;
+  left: 14%;
+  width: 7rem;
+  height: 3.25rem;
+  background:
+    radial-gradient(circle, #ff3333 2.5px, transparent 3.5px) -2rem 0.5rem / 100%
+      100% no-repeat,
+    radial-gradient(circle, #ffff00 2.5px, transparent 3.5px) 0 0.625rem / 100%
+      100% no-repeat,
+    radial-gradient(circle, #33ff33 2.5px, transparent 3.5px) 2rem 0.5rem / 100%
+      100% no-repeat,
+    radial-gradient(
+        closest-side,
+        #ffffff,
+        #c0c0c0 50%,
+        #606060 96%,
+        transparent
+      )
+      0 100% / 100% 1.75rem no-repeat,
+    radial-gradient(
+        closest-side,
+        #e6ffff,
+        #33cccc 70%,
+        #006666 97%,
+        transparent
+      )
+      50% 0 / 3.25rem 3.25rem no-repeat;
+  content: "";
+  content: "" / "";
+}
+
+html[data-skin="freehost"] .page--not-found .page-title::after {
+  content: none;
+}
+
+html[data-skin="freehost"] .page--not-found .page-action::before {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--s-strong);
+  content: "~ you are lost in cyberspace ~";
+  content: "~ you are lost in cyberspace ~" / "";
+  font-family: var(--s-fun-font);
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+html[data-skin="freehost"] .page--error .page-title {
+  color: #ffffff;
+}
+
+/* ---------- 14. The web ring ---------- */
+
+html[data-skin="freehost"] .site-foot {
+  margin-top: auto;
+  padding: 0.375rem;
+  border-top: 4px outset var(--s-face);
+}
+
+html[data-skin="freehost"] .skin-picker:empty::before {
+  flex: 1;
+  color: var(--s-tile-text);
+  content: "~ thanks for stopping by ~";
+  content: "~ thanks for stopping by ~" / "";
+  font-style: italic;
+}
+
+html[data-skin="freehost"] .skin-picker {
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+html[data-skin="freehost"] .site .skin-picker-button,
+html[data-skin="freehost"] .site .skin-picker-step {
+  min-height: 2rem;
+  padding: 0 0.5rem;
+}
+
+html[data-skin="freehost"] .site .skin-picker-step {
+  min-width: min(2.5rem, 11vw);
+}
+
+html[data-skin="freehost"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-button {
+  border-style: inset;
+}
+
+html[data-skin="freehost"] .skin-picker-label::after {
+  content: ":";
+  content: ":" / "";
+}
+
+html[data-skin="freehost"] .skin-picker-button::after {
+  flex: none;
+  content: "\25B2";
+  content: "\25B2" / "";
+  font-size: 0.625rem;
+}
+
+html[data-skin="freehost"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-button::after {
+  content: "\25BC";
+  content: "\25BC" / "";
+}
+
+html[data-skin="freehost"] .skin-picker-step-icon {
+  display: none;
+}
+
+html[data-skin="freehost"] .skin-picker-step--previous::before {
+  content: "<<";
+  content: "<<" / "";
+}
+
+html[data-skin="freehost"] .skin-picker-step--next::before {
+  content: ">>";
+  content: ">>" / "";
+}
+
+/* A die that shows five */
+html[data-skin="freehost"] .skin-picker-step--random::before {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  background:
+    radial-gradient(circle at 25% 25%, #cc0000 12%, transparent 15%),
+    radial-gradient(circle at 75% 25%, #cc0000 12%, transparent 15%),
+    radial-gradient(circle at 50% 50%, #cc0000 12%, transparent 15%),
+    radial-gradient(circle at 25% 75%, #cc0000 12%, transparent 15%),
+    radial-gradient(circle at 75% 75%, #cc0000 12%, transparent 15%), #ffffff;
+  border: 1px solid #000000;
+  border-radius: 3px;
+  content: "";
+  content: "" / "";
+  vertical-align: middle;
+}
+
+/* The member list of the ring */
+html[data-skin="freehost"] .skin-picker-panel {
+  width: min(100%, 44rem);
+  padding: 0.5rem;
+  color: var(--s-text);
+  background: var(--s-panel);
+  border: 4px outset var(--s-face);
+  box-shadow: 0 0 0 1px #000000, 0 0 1.5rem rgba(0, 0, 0, 0.6);
+  font-family: var(--s-body-font);
+  text-align: center;
+}
+
+html[data-skin="freehost"] .skin-picker-panel::before {
+  display: block;
+  color: var(--s-strong);
+  content: "~*~ The Skin Ring ~*~";
+  content: "~*~ The Skin Ring ~*~" / "";
+  font-family: var(--s-fun-font);
+  font-size: 1.375rem;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+html[data-skin="freehost"] .skin-picker-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 0.375rem;
+  align-items: start;
+}
+
+html[data-skin="freehost"] .skin-picker-groups::before {
+  grid-column: 1 / -1;
+  content: "pick a site, any site:";
+  content: "pick a site, any site:" / "";
+  font-style: italic;
+}
+
+html[data-skin="freehost"] .skin-picker-group {
+  border: 2px outset var(--s-face);
+}
+
+html[data-skin="freehost"] .skin-picker-group:not([data-era]) {
+  grid-column: 1 / -1;
+}
+
+html[data-skin="freehost"] .skin-picker-era {
+  margin: 0;
+  padding: 0.125rem 0.375rem;
+  color: #ffff00;
+  background: var(--s-bar);
+  font-weight: bold;
+  text-align: left;
+}
+
+html[data-skin="freehost"] .skin-picker-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="freehost"] .skin-picker-item {
+  border-top: 1px inset var(--s-face);
+}
+
+html[data-skin="freehost"] .skin-picker-item:first-child {
+  border-top: 0;
+}
+
+html[data-skin="freehost"] .skin-picker-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+  padding: 0.1875rem 0.375rem;
+  background: var(--s-cell);
+  text-align: left;
+}
+
+html[data-skin="freehost"] .site a.skin-picker-link {
+  text-decoration: none;
+}
+
+html[data-skin="freehost"] .skin-picker-name {
+  text-decoration: underline;
+}
+
+html[data-skin="freehost"] .skin-picker-year {
+  flex: none;
+  color: var(--s-meta);
+  font-family: var(--s-digit-font);
+  font-size: 0.9375rem;
+  font-weight: bold;
+}
+
+html[data-skin="freehost"] .skin-picker-link:hover .skin-picker-year {
+  color: inherit;
+}
+
+html[data-skin="freehost"] .site .skin-picker-link:focus-visible {
+  outline-offset: -3px;
+}
+
+html[data-skin="freehost"] .site .skin-picker-link[aria-current="true"] {
+  color: var(--s-strong);
+  font-weight: bold;
+}
+
+html[data-skin="freehost"] .site .skin-picker-link[aria-current="true"]:hover {
+  color: var(--s-hover);
+}
+
+html[data-skin="freehost"] .skin-picker-link[aria-current="true"] .skin-picker-name::after {
+  content: " <-- you are here";
+  content: " <-- you are here" / "";
+  font-style: italic;
+  font-weight: normal;
+}
+
+html[data-skin="freehost"] .page-keys-switch {
+  margin-top: 0.5rem;
+  border-top: 2px groove var(--s-face);
+  text-align: center;
+}
+
+/* ---------- 15. Phone ---------- */
+
+@media (max-width: 47.99em) {
+  /* The room goes to the name of the skin. */
+  html[data-skin="freehost"] .skin-picker-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Three badges and two below them. */
+  html[data-skin="freehost"] .page {
+    grid-template-columns:
+      minmax(0, 1fr) repeat(6, minmax(0, 3rem))
+      minmax(0, 1fr);
+    padding: 0.5rem;
+  }
+
+  html[data-skin="freehost"] .ornament--page-bottom::after {
+    grid-column: 3 / span 2;
+    margin-top: 0.5rem;
+  }
+
+  html[data-skin="freehost"] .page::after {
+    grid-column: 5 / span 2;
+    margin-top: 0.5rem;
+  }
+
+  html[data-skin="freehost"] .about-bio,
+  html[data-skin="freehost"] .item-text {
+    padding: 0.5rem 0.625rem;
+  }
+
+  html[data-skin="freehost"] .item-title {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- 16. From a small tablet up ---------- */
+
+@media (min-width: 48em) {
+  html[data-skin="freehost"] .page {
+    padding: 1rem;
+  }
+
+  html[data-skin="freehost"] .site .site-nav-link {
+    font-size: 1.0625rem;
+  }
+
+  /* The picture on the left, the links and the words beside it. */
+  html[data-skin="freehost"] .page--about:has(.about-picture) .about-picture {
+    grid-row: 2 / span 2;
+    grid-column: 1 / span 5;
+    align-self: start;
+    justify-self: start;
+  }
+
+  html[data-skin="freehost"] .page--about:has(.about-picture) .about-links {
+    grid-row: 2;
+    grid-column: 6 / -1;
+  }
+
+  html[data-skin="freehost"] .page--about:has(.about-picture) .about-bio {
+    grid-row: 3;
+    grid-column: 6 / -1;
+    align-self: start;
+  }
+
+  html[data-skin="freehost"] .skin-picker-step--previous::before {
+    content: "<< prev";
+    content: "<< prev" / "";
+  }
+
+  html[data-skin="freehost"] .skin-picker-step--next::before {
+    content: "next >>";
+    content: "next >>" / "";
+  }
+
+  html[data-skin="freehost"] .skin-picker-step--random::after {
+    margin-left: 0.375rem;
+    content: "random";
+    content: "random" / "";
+  }
+
+  /* One table: what the ring says, and its buttons. */
+  html[data-skin="freehost"] .site-foot:has(.skin-picker-button) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  html[data-skin="freehost"] .site-foot:has(.skin-picker-button) .ornament--foot {
+    display: block;
+    color: var(--s-tile-text);
+    font-family: var(--s-fun-font);
+    font-size: 0.9375rem;
+    font-weight: bold;
+    line-height: 1.1;
+  }
+
+  html[data-skin="freehost"] .site-foot:has(.skin-picker-button) .ornament--foot::before {
+    content: "This site is a member\a of The Skin Ring";
+    content: "This site is a member\a of The Skin Ring" / "";
+    white-space: pre;
+  }
+}
+
+/* ---------- 17. The frameset ---------- */
+
+/* Not on a low screen, such as a phone on its side. */
+@media (min-width: 64em) and (min-height: 30em) {
+  html[data-skin="freehost"] {
+    --s-head-height: 1rem;
+    --s-foot-height: 3.75rem;
+    --s-frame: 14rem;
+    /* The gray bar between two frames, as the stops of a gradient */
+    --s-frame-edge:
+      #ffffff 1px, #e0e0e0 1px 2px, #c0c0c0 2px 6px, #808080 6px 7px,
+      #404040 7px;
+  }
+
+  html[data-skin="freehost"] .site {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) var(--s-foot-height);
+    grid-template-columns: var(--s-frame) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  /* One box that holds the menu: a sticky element in a column that is as high
+     as the page. */
+  html[data-skin="freehost"] .site-head,
+  html[data-skin="freehost"] .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+    top: 0;
+    grid-row: 1 / -1;
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+    align-self: start;
+    height: 100vh;
+    height: 100dvh;
+    padding: 1.25rem calc(1rem + 8px) 1.25rem 1rem;
+    overflow: hidden auto;
+    border: 0;
+    background:
+      linear-gradient(to right, var(--s-frame-edge)) right / 8px 100% no-repeat,
+      var(--s-weave);
+  }
+
+  html[data-skin="freehost"] .site-title {
+    align-self: center;
+    font-size: 3.25rem;
+    line-height: 0.95;
+  }
+
+  html[data-skin="freehost"] .site-title::after {
+    margin-top: 0.5rem;
+    line-height: 1.2;
+  }
+
+  /* The rainbow line between the name and the menu */
+  html[data-skin="freehost"] .site-nav {
+    padding-top: 1.25rem;
+    background: var(--s-rainbow) top / 100% 5px no-repeat;
+  }
+
+  html[data-skin="freehost"] .site-nav-list {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  html[data-skin="freehost"] .site .site-nav-link {
+    justify-content: start;
+    gap: 0.625rem;
+    min-height: 2.5rem;
+    padding: 0.25rem 0.625rem;
+    font-size: 1.125rem;
+  }
+
+  html[data-skin="freehost"] .site-nav-link::before {
+    width: 1rem;
+    height: 1rem;
+    background: radial-gradient(
+      circle at 35% 30%,
+      #ffffff,
+      var(--s-ball-color, #ff3333) 45%,
+      #000000 120%
+    );
+    border-radius: 50%;
+    content: "";
+    content: "" / "";
+  }
+
+  html[data-skin="freehost"] .site-nav-link[data-page="posts"] {
+    --s-ball-color: #33aa33;
+  }
+
+  html[data-skin="freehost"] .site-nav-link[data-page="projects"] {
+    --s-ball-color: #3366ff;
+  }
+
+  html[data-skin="freehost"] .site-nav-link[data-page="readings"] {
+    --s-ball-color: #cc33cc;
+  }
+
+  html[data-skin="freehost"] .site .site-logout {
+    order: 3;
+    align-self: stretch;
+  }
+
+  html[data-skin="freehost"] .site .mode-toggle {
+    order: 2;
+    justify-content: start;
+    padding: 0.25rem 0.625rem;
+  }
+
+  html[data-skin="freehost"] .mode-toggle-icon {
+    gap: 0.625rem;
+  }
+
+  html[data-skin="freehost"] .mode-toggle-icon::after {
+    content: "switch to\a " var(--s-other-name);
+    content: "switch to\a " var(--s-other-name) / "";
+    font-size: 1rem;
+    line-height: 1.1;
+    text-align: left;
+    white-space: pre;
+  }
+
+  /* The day of the build is the day of the upload. */
+  html[data-skin="freehost"] .site[data-build-date] .ornament--head {
+    order: 4;
+    display: block;
+    margin-top: auto;
+    font-size: 0.9375rem;
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  html[data-skin="freehost"] .site[data-build-date] .ornament--head::before {
+    content: "this site was last uploaded on " var(--build-date);
+    content: "this site was last uploaded on " var(--build-date) / "";
+  }
+
+  html[data-skin="freehost"] .ornament--site-top {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 1.25rem;
+  }
+
+  html[data-skin="freehost"] .ornament--site-top::before {
+    content: "*** Welcome to the homepage of " attr(data-title)
+      " *** pick a page from the menu *** thanks for stopping by ***";
+    content: "*** Welcome to the homepage of " attr(data-title)
+      " *** pick a page from the menu *** thanks for stopping by ***" /
+      "";
+  }
+
+  html[data-skin="freehost"] .page {
+    grid-row: 2;
+    grid-column: 2;
+    align-self: start;
+    width: calc(100% - 2rem);
+    margin: 1.25rem auto;
+  }
+
+  /* The bottom frame. Its area is the whole column, so that it can stick. The
+     last row keeps the end of the page out from under it. */
+  html[data-skin="freehost"] .site-foot {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    align-self: end;
+    padding-top: calc(0.375rem + 8px);
+    border: 0;
+    background:
+      linear-gradient(to bottom, var(--s-frame-edge)) top / 100% 8px no-repeat,
+      var(--s-weave);
+  }
+
+  html[data-skin="freehost"] .skin-picker-panel {
+    left: var(--s-frame);
+  }
+
+  html[data-skin="freehost"] .ornament--site-bottom {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* A few bright stars behind the page */
+  html[data-skin="freehost"][data-look="default"] .ornament--site-bottom {
+    background-image:
+      radial-gradient(ellipse 2px 13px at 120px 90px, #ffffff, transparent),
+      radial-gradient(ellipse 13px 2px at 120px 90px, #ffffff, transparent),
+      radial-gradient(ellipse 1.5px 9px at 290px 250px, #ffff99, transparent),
+      radial-gradient(ellipse 9px 1.5px at 290px 250px, #ffff99, transparent),
+      radial-gradient(ellipse 1.5px 10px at 40px 330px, #99ccff, transparent),
+      radial-gradient(ellipse 10px 1.5px at 40px 330px, #99ccff, transparent);
+    background-size: 370px 410px;
+  }
+}
+
+/* ---------- 18. Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* From the right edge to the left edge, measured from the centered place. The
+     delay lets the line start with its first words in view. */
+  html[data-skin="freehost"] .ornament--site-top::before {
+    white-space: nowrap;
+    animation: freehost-marquee 22s linear -4s infinite;
+  }
+
+  /* It stops for the mouse, and as long as the keyboard holds the focus. */
+  html[data-skin="freehost"] .ornament--site-top:hover::before,
+  html[data-skin="freehost"] .site:has(:focus-visible) .ornament--site-top::before {
+    animation-play-state: paused;
+  }
+
+  html[data-skin="freehost"] .site-title::after {
+    animation: freehost-blink 1.6s steps(1, end) infinite;
+  }
+
+  html[data-skin="freehost"] .item:first-child .item-title::after {
+    animation: freehost-pulse 2.4s ease-in-out infinite;
+  }
+
+  html[data-skin="freehost"] .page--not-found .page-title::before {
+    animation: freehost-hover 5s ease-in-out infinite;
+  }
+
+  html[data-skin="freehost"] .ornament--status,
+  html[data-skin="freehost"] .ornament--busy {
+    animation: freehost-spin 4s linear infinite;
+  }
+
+  html[data-skin="freehost"] .ornament--site-bottom {
+    animation: freehost-twinkle 7s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="freehost"] .ornament--site-top::before,
+  html[data-skin="freehost"] .site-title::after,
+  html[data-skin="freehost"] .item:first-child .item-title::after,
+  html[data-skin="freehost"] .page--not-found .page-title::before,
+  html[data-skin="freehost"] .ornament--status,
+  html[data-skin="freehost"] .ornament--busy,
+  html[data-skin="freehost"] .ornament--site-bottom {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes freehost-marquee {
+  from {
+    transform: translateX(calc(50cqw + 50%));
+  }
+
+  to {
+    transform: translateX(calc(-50cqw - 50%));
+  }
+}
+
+@keyframes freehost-blink {
+  0% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0;
+  }
+}
+
+@keyframes freehost-pulse {
+  50% {
+    transform: rotate(-8deg) scale(1.12);
+  }
+}
+
+@keyframes freehost-hover {
+  50% {
+    transform: translate(1.5rem, 0.75rem) rotate(4deg);
+  }
+}
+
+@keyframes freehost-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes freehost-twinkle {
+  50% {
+    opacity: 0.15;
+  }
+}

@@ -1,0 +1,13 @@
+html[data-skin="demo"] .site-nav ul { display: none; }
+html[data-skin="demo"] .site-nav li { display: none; }
+html[data-skin="demo"] .items > li { display: none; }
+html[data-skin="demo"] .site [data-kind="post"] { display: none; }
+html[data-skin="demo"] .site-head > :first-child { display: none; }
+html[data-skin="demo"] .site-title * { display: none; }
+html[data-skin="demo"] .site-nav-list { opacity: 0; }
+html[data-skin="demo"] .site-head { opacity: 0; }
+html[data-skin="demo"] .site { pointer-events: none; }
+html[data-skin="demo"] .site-head { pointer-events: none; }
+html[data-skin="demo"] .site-nav-item { visibility: hidden; }
+html[data-skin="demo"] .page--posts { display: none; }
+html[data-skin="demo"] .site-nav-link { font-size: 0; }

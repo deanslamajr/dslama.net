@@ -1,0 +1,1727 @@
+/*
+ * Bento grid, 2024. The page is one tray of rounded cells in mixed sizes: one
+ * gap, one radius, soft tints, no shadows. The two bars are pills that float
+ * over the tray.
+ */
+
+/* Tokens */
+
+html[data-skin="bento"] {
+  color-scheme: light;
+  background: var(--s-ground);
+  --s-ground: #f1f1ec;
+  --s-cell: #ffffff;
+  --s-line: rgba(26, 28, 31, 0.1);
+  --s-text: #1a1c1f;
+  --s-muted: #50555d;
+  --s-accent: #2f5bd8;
+  --s-accent-low: rgba(47, 91, 216, 0.25);
+  --s-on-accent: #ffffff;
+  /* The first post: the one cell with a full color. */
+  --s-feature: #2f5bd8;
+  --s-on-feature: #ffffff;
+  --s-on-feature-soft: #e6edff;
+  --s-tint-blue: #dfe9ff;
+  --s-tint-green: #e2f3e4;
+  --s-tint-peach: #fde8d7;
+  --s-tint-lilac: #efe4fb;
+  /* A cell in a cell. It works on every tint. */
+  --s-inset: rgba(26, 28, 31, 0.045);
+  --s-code: #1f2228;
+  --s-on-code: #ecedef;
+  --s-bar: rgba(255, 255, 255, 0.86);
+  /* The heights of the two bars, for the scroll padding in base.css. */
+  --s-head-height: 4.5rem;
+  --s-foot-height: 3.75rem;
+}
+
+html[data-skin="bento"][data-mode="dark"] {
+  color-scheme: dark;
+  --s-ground: #0c0d0f;
+  --s-cell: #191b1f;
+  --s-line: rgba(236, 237, 239, 0.1);
+  --s-text: #ecedef;
+  --s-muted: #a3a8b0;
+  --s-accent: #8fb0ff;
+  --s-accent-low: rgba(143, 176, 255, 0.25);
+  --s-on-accent: #10131a;
+  --s-feature: #264392;
+  --s-on-feature: #ffffff;
+  --s-on-feature-soft: #d5dfff;
+  --s-tint-blue: #1b2336;
+  --s-tint-green: #1a2a20;
+  --s-tint-peach: #30231a;
+  --s-tint-lilac: #262035;
+  --s-inset: rgba(236, 237, 239, 0.05);
+  --s-code: #08090a;
+  --s-bar: rgba(30, 32, 37, 0.86);
+}
+
+html[data-skin="bento"] body {
+  background: var(--s-ground);
+}
+
+/* The tray */
+
+html[data-skin="bento"] .site {
+  --s-gap: 0.75rem;
+  --s-r: 1.25rem;
+  --s-r-in: 0.875rem;
+  --s-pad: 1.125rem;
+  --s-bar-r: 1.375rem;
+  --s-mono: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  /* Flex, not grid: a sticky bar in a grid can be held in its own row. */
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-gap);
+  max-width: 76.5rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  /* The same space as the sticky offset of the footer, so that it never jumps. */
+  padding: 0 var(--s-gap) 0.5rem;
+  color: var(--s-text);
+  /* system-ui is late: on some Linux systems it is a font without a bold. */
+  font-family:
+    -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans",
+    system-ui, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+html[data-skin="bento"]
+  :where(.site h1, .site h2, .site p, .site ul, .site ol, .site blockquote) {
+  margin: 0;
+}
+
+html[data-skin="bento"] :where(.site a) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--s-muted);
+  text-underline-offset: 0.2em;
+}
+
+html[data-skin="bento"] .site a:hover {
+  text-decoration-color: currentColor;
+}
+
+html[data-skin="bento"] .site a:focus-visible,
+html[data-skin="bento"] .site button:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 2px;
+}
+
+html[data-skin="bento"] .skip-link:focus {
+  top: var(--s-gap);
+  left: var(--s-gap);
+  border-radius: var(--s-r);
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+  font-weight: 600;
+}
+
+/* Every cell */
+
+html[data-skin="bento"] .page-head,
+html[data-skin="bento"] .page-status,
+html[data-skin="bento"] .about-picture,
+html[data-skin="bento"] .about-link,
+html[data-skin="bento"] .about-bio,
+html[data-skin="bento"] .item {
+  position: relative;
+  min-width: 0;
+  padding: var(--s-pad);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r);
+  background-color: var(--s-cell);
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Head. On a phone, the title is a large line on the tray that scrolls away,
+ * and the pill with the mode toggle and the four links stays. The pill is a
+ * pseudo-element, because the head holds both rows.
+ */
+
+html[data-skin="bento"] .site-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: 3rem auto;
+  column-gap: 0.25rem;
+  /* The pill stays 0.5rem below the top of the screen. */
+  top: -2.5rem;
+  padding: 0;
+  backdrop-filter: none;
+}
+
+/* Back in view for the keyboard. */
+html[data-skin="bento"] .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+  top: 0;
+}
+
+html[data-skin="bento"] .site-head::before {
+  content: "";
+  position: absolute;
+  inset: 3rem 0 0;
+  z-index: -1;
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-bar-r);
+  background: var(--s-cell);
+}
+
+html[data-skin="bento"] .site-title {
+  grid-area: 1 / 1 / 2 / -1;
+  justify-self: start;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0 0.375rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+html[data-skin="bento"] .site .site-title:focus-visible {
+  outline-offset: -2px;
+}
+
+html[data-skin="bento"] .site-title:has(~ .site-logout) {
+  grid-column-end: 3;
+}
+
+html[data-skin="bento"] .site-logout {
+  grid-area: 1 / 3;
+  align-self: center;
+  min-height: 2rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--s-line);
+  border-radius: 999px;
+  background: var(--s-cell);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-skin="bento"] .mode-toggle {
+  grid-area: 2 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  margin: 0.25rem 0 0.25rem 0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-skin="bento"] .mode-toggle:hover {
+  background: var(--s-inset);
+}
+
+html[data-skin="bento"] .mode-toggle-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+}
+
+html[data-skin="bento"] .mode-toggle[data-target="dark"] .mode-toggle-icon {
+  box-shadow: inset -0.3rem -0.2rem 0 0 currentColor;
+}
+
+/* The rays need room, so the disc is smaller than the icon box. */
+html[data-skin="bento"] .mode-toggle[data-target="light"] .mode-toggle-icon {
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: 0.25rem;
+  background: currentColor;
+  outline: 2px dotted currentColor;
+  outline-offset: 2px;
+}
+
+html[data-skin="bento"] .site-nav {
+  grid-area: 2 / 2 / 3 / -1;
+  min-width: 0;
+}
+
+html[data-skin="bento"] .mode-toggle ~ .site-nav {
+  margin-left: 0;
+}
+
+/* The four links are one segmented control. */
+html[data-skin="bento"] .site-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  list-style: none;
+}
+
+html[data-skin="bento"] .site-nav-item {
+  flex: 1 1 auto;
+}
+
+html[data-skin="bento"] .site-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border-radius: 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+}
+
+html[data-skin="bento"] .site-nav-link:hover {
+  background: var(--s-inset);
+}
+
+html[data-skin="bento"] .site-nav-link[aria-current="page"] {
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+}
+
+/*
+ * Footer: a floating pill, only while the picker is in it. The panel is a sheet
+ * with one small cell per skin.
+ */
+
+html[data-skin="bento"] .site-foot {
+  min-width: 0;
+}
+
+html[data-skin="bento"] .site-foot:has(.skin-picker-button) {
+  bottom: 0.5rem;
+  align-self: center;
+  max-width: 100%;
+  margin-top: auto;
+  padding: 0.25rem;
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-bar-r);
+  background: var(--s-cell);
+  backdrop-filter: none;
+}
+
+/* Glass where the browser can blur it. Without the blur, the pills are solid. */
+@supports (backdrop-filter: blur(1rem)) {
+  html[data-skin="bento"] .site-head::before,
+  html[data-skin="bento"] .site-foot:has(.skin-picker-button) {
+    background: var(--s-bar);
+    backdrop-filter: blur(1rem) saturate(1.6);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-skin="bento"] .site-head::before,
+  html[data-skin="bento"] .site-foot:has(.skin-picker-button) {
+    background: var(--s-cell);
+    backdrop-filter: none;
+  }
+}
+
+html[data-skin="bento"] .skin-picker {
+  gap: 0.125rem;
+}
+
+html[data-skin="bento"] .skin-picker-button,
+html[data-skin="bento"] .skin-picker-step {
+  min-height: 2.25rem;
+  border: 0;
+  border-radius: 1.125rem;
+  background: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+html[data-skin="bento"] .skin-picker-button {
+  padding: 0 0.875rem;
+  background: var(--s-inset);
+}
+
+html[data-skin="bento"] .skin-picker-step {
+  min-width: min(2.5rem, 11vw);
+  padding: 0;
+  font-size: 1rem;
+}
+
+html[data-skin="bento"] .skin-picker-step:hover {
+  background: var(--s-inset);
+}
+
+html[data-skin="bento"] .skin-picker-label {
+  color: var(--s-muted);
+  font-weight: 500;
+}
+
+html[data-skin="bento"] .skin-picker-button::after {
+  content: "\25B4";
+  content: "\25B4" / "";
+  flex: none;
+  color: var(--s-muted);
+}
+
+html[data-skin="bento"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-button {
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+}
+
+html[data-skin="bento"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-label,
+html[data-skin="bento"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-button::after {
+  color: inherit;
+}
+
+html[data-skin="bento"]
+  .skin-picker:has(.skin-picker-panel:popover-open)
+  .skin-picker-button::after {
+  content: "\25BE";
+  content: "\25BE" / "";
+}
+
+html[data-skin="bento"] .skin-picker-panel {
+  width: min(calc(100% - 1.5rem), 46rem);
+  margin-bottom: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--s-muted);
+  border-radius: 1.5rem;
+  background: var(--s-ground);
+  color: var(--s-text);
+  scrollbar-width: thin;
+}
+
+/* The eras wrap, and the last one of a row grows, so a row has no hole. */
+html[data-skin="bento"] .skin-picker-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 0.5rem;
+}
+
+html[data-skin="bento"] .skin-picker-group {
+  flex: 1 1 calc(50% - 0.5rem);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+html[data-skin="bento"] .skin-picker-group:not([data-era]),
+html[data-skin="bento"] .skin-picker-group:has(.skin-picker-item + .skin-picker-item) {
+  flex-basis: 100%;
+}
+
+html[data-skin="bento"] .skin-picker-era {
+  padding: 0 0.375rem 0.25rem;
+  color: var(--s-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+html[data-skin="bento"] .skin-picker-list {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="bento"] .skin-picker-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.125rem;
+  height: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r-in);
+  background: var(--s-cell);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+html[data-skin="bento"] .skin-picker-link:hover {
+  background: var(--s-tint-blue);
+}
+
+html[data-skin="bento"] .site .skin-picker-link:focus-visible {
+  outline-offset: -2px;
+}
+
+html[data-skin="bento"] .skin-picker-year {
+  order: -1;
+  color: var(--s-muted);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+html[data-skin="bento"] .skin-picker-link[aria-current="true"] {
+  border-color: var(--s-accent);
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+}
+
+html[data-skin="bento"] .site .skin-picker-link[aria-current="true"]:focus-visible {
+  outline-color: var(--s-on-accent);
+  outline-offset: -4px;
+}
+
+html[data-skin="bento"] .skin-picker-link[aria-current="true"] .skin-picker-year {
+  color: inherit;
+}
+
+html[data-skin="bento"] .page-keys-switch {
+  min-height: 2.5rem;
+  margin-top: 0.75rem;
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r-in);
+  color: var(--s-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* Pages: the top of the tray holds the statement and the number cells. */
+
+html[data-skin="bento"] .page {
+  flex: 1 0 auto;
+  display: grid;
+  /* Only the two number cells sit side by side, and only if both have room. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: var(--s-gap);
+  align-content: start;
+  counter-reset: bento-items;
+}
+
+html[data-skin="bento"] .page-head,
+html[data-skin="bento"] .page-status,
+html[data-skin="bento"] .items,
+html[data-skin="bento"] .about-picture,
+html[data-skin="bento"] .about-links,
+html[data-skin="bento"] .about-bio {
+  grid-column: 1 / -1;
+}
+
+html[data-skin="bento"] .page-head {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+html[data-skin="bento"] .page-title {
+  color: var(--s-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+html[data-skin="bento"] .page-summary {
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/*
+ * Number cells. The first ornament holds the day of the build. The last one
+ * comes after the list, so it can print the number of items.
+ */
+
+html[data-skin="bento"] .page:has(.items) .ornament--page-bottom,
+html[data-skin="bento"] .site[data-build-date] .page:has(.items, .about-bio) .ornament--page-top {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: var(--s-pad);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r);
+}
+
+html[data-skin="bento"] .ornament--page-top {
+  order: 1;
+  background-color: var(--s-tint-peach);
+}
+
+html[data-skin="bento"] .ornament--page-bottom {
+  order: 1;
+  background-color: var(--s-tint-green);
+}
+
+html[data-skin="bento"] .page-status,
+html[data-skin="bento"] .items,
+html[data-skin="bento"] .about-picture,
+html[data-skin="bento"] .about-links,
+html[data-skin="bento"] .about-bio {
+  order: 2;
+}
+
+html[data-skin="bento"] .ornament--page-top::before,
+html[data-skin="bento"] .ornament--page-bottom::after {
+  color: var(--s-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+html[data-skin="bento"] .ornament--page-top::before {
+  content: "This site";
+  content: "This site" / "";
+}
+
+html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
+  /*
+   * The date is one string. With a word before it, the balanced break is always
+   * after the weekday: "Updated Thursday, / 1 January 2026".
+   */
+  content: "Updated " var(--build-date);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* A fallback above it does not work for a value with var(). */
+@supports (content: "a" / "b") {
+  html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
+    content: "Updated " var(--build-date) / "";
+  }
+}
+
+html[data-skin="bento"] .page:has(.items) .ornament--page-bottom {
+  flex-direction: column-reverse;
+}
+
+html[data-skin="bento"] .ornament--page-bottom::before {
+  content: counter(bento-items);
+  content: counter(bento-items) / "";
+  font-size: 3.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+}
+
+html[data-skin="bento"] .ornament--page-bottom::after {
+  content: "In this list";
+  content: "In this list" / "";
+}
+
+html[data-skin="bento"] .page--posts .ornament--page-bottom::after {
+  content: "Posts";
+  content: "Posts" / "";
+}
+
+html[data-skin="bento"] .page--projects .ornament--page-bottom::after {
+  content: "Projects";
+  content: "Projects" / "";
+}
+
+html[data-skin="bento"] .page--readings .ornament--page-bottom::after {
+  content: "Readings";
+  content: "Readings" / "";
+}
+
+/* The arrow in the corner of a cell that is one link. Two borders and a line. */
+
+html[data-skin="bento"] .about-link .link::before,
+html[data-skin="bento"] .item:has(> .item-title .item-link) .ornament--item-top {
+  display: block;
+  position: absolute;
+  top: calc(var(--s-pad) + 0.125rem);
+  right: calc(var(--s-pad) + 0.125rem);
+  width: 0.75rem;
+  height: 0.75rem;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  background: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 1px),
+    currentColor calc(50% - 1px) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+}
+
+/* About: the photo, the statement, the links and the bio, a cell for each. */
+
+html[data-skin="bento"] .page--about {
+  grid-auto-flow: row;
+}
+
+html[data-skin="bento"] .about-picture {
+  min-height: 20rem;
+  background-image: var(--picture);
+  background-origin: border-box;
+  background-position: center;
+  background-size: cover;
+}
+
+html[data-skin="bento"] .about-picture-img {
+  display: none;
+}
+
+html[data-skin="bento"] .site[data-build-date] .page--about .ornament--page-top {
+  grid-column: 1 / -1;
+  order: 3;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+html[data-skin="bento"] .about-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-gap);
+  padding: 0;
+  list-style: none;
+}
+
+/* The link fills its cell, so the whole cell is the target. */
+html[data-skin="bento"] .about-link {
+  padding: 0;
+}
+
+/* An odd number of links: the first one is wide, so the cells have no hole. */
+html[data-skin="bento"] .about-link:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+html[data-skin="bento"] .about-link:nth-child(3n + 1) {
+  background-color: var(--s-tint-blue);
+}
+
+html[data-skin="bento"] .about-link:nth-child(3n + 2) {
+  background-color: var(--s-tint-lilac);
+}
+
+html[data-skin="bento"] .about-link:nth-child(3n) {
+  background-color: var(--s-tint-green);
+}
+
+html[data-skin="bento"] .about-link .link {
+  display: block;
+  align-content: end;
+  height: 100%;
+  min-height: 7rem;
+  padding: var(--s-pad);
+  padding-top: calc(var(--s-pad) + 1.25rem);
+  border-radius: var(--s-r);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+html[data-skin="bento"] .about-link .link::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+}
+
+html[data-skin="bento"] .about-link .link::after {
+  content: attr(data-host);
+  content: attr(data-host) / "";
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--s-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html[data-skin="bento"] .about-bio {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+html[data-skin="bento"]
+  .about-bio
+  > :where(p, ul, ol, pre, blockquote, table, h2, h3, h4, h5, h6) {
+  margin: 0 0 1rem;
+}
+
+html[data-skin="bento"] .about-bio > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-skin="bento"] .about-bio :where(h2, h3, h4, h5, h6) {
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+html[data-skin="bento"] .about-bio blockquote {
+  padding: 0.875rem 1rem;
+  border-radius: var(--s-r-in);
+  background: var(--s-inset);
+}
+
+html[data-skin="bento"] .about-bio table {
+  display: block;
+  overflow-x: auto;
+}
+
+/* Lists of items */
+
+html[data-skin="bento"] .items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-gap);
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="bento"] .item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  counter-increment: bento-items;
+}
+
+/* The small label above the title: the year of a reading, the host of a link. */
+html[data-skin="bento"] .page--readings .item::before {
+  content: attr(data-year);
+  content: attr(data-year) / "";
+  color: var(--s-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+html[data-skin="bento"] .page--readings .item:not([data-year])::before {
+  display: none;
+}
+
+html[data-skin="bento"] .item-title {
+  font-size: 1.1875rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+html[data-skin="bento"] .page--readings .item:not([data-year]) .item-title {
+  padding-right: 1.5rem;
+}
+
+html[data-skin="bento"] .item-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  border-radius: 0.25rem;
+  text-decoration: none;
+}
+
+html[data-skin="bento"] .item-link:hover,
+html[data-skin="bento"] .item-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+html[data-skin="bento"] .item-link::after {
+  content: attr(data-host);
+  content: attr(data-host) / "";
+  order: -1;
+  padding-right: 1.5rem;
+  color: var(--s-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.25rem;
+}
+
+/* A reading names its publication, so it does not need the host too. */
+html[data-skin="bento"] .page--readings .item-link::after {
+  display: none;
+}
+
+html[data-skin="bento"] .item-text {
+  font-size: 0.9375rem;
+}
+
+html[data-skin="bento"] .item-meta {
+  margin-top: auto;
+  color: var(--s-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+html[data-skin="bento"] .item-found {
+  display: none;
+}
+
+/*
+ * Posts. A dense mosaic in the order of the list: the first post is the large
+ * cell, and every row is full for any number of posts.
+ */
+
+/* The link covers its cell, so the whole cell is the target. */
+html[data-skin="bento"] .page--posts .item-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--s-r);
+}
+
+html[data-skin="bento"] .site .page--posts .item-link:focus-visible {
+  outline: none;
+}
+
+html[data-skin="bento"] .page--posts .item-link:focus-visible::before {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 2px;
+}
+
+html[data-skin="bento"] .page--posts .item-text {
+  color: var(--s-muted);
+}
+
+@media (hover: hover) {
+  html[data-skin="bento"] .page--posts .item:has(.item-link):hover,
+  html[data-skin="bento"] .about-link:hover {
+    border-color: var(--s-muted);
+  }
+}
+
+html[data-skin="bento"] .page--posts .item:nth-child(6n + 2) {
+  background-color: var(--s-tint-lilac);
+}
+
+html[data-skin="bento"] .page--posts .item:nth-child(6n + 5) {
+  background-color: var(--s-tint-blue);
+}
+
+html[data-skin="bento"] .page--posts .item:nth-child(6n) {
+  background-color: var(--s-tint-green);
+}
+
+html[data-skin="bento"] .page--posts .item:nth-child(6n + 9) {
+  background-color: var(--s-tint-peach);
+}
+
+/* The first post is the one cell with a full color. */
+html[data-skin="bento"] .page--posts .item:first-child {
+  border-color: transparent;
+  background-color: var(--s-feature);
+  color: var(--s-on-feature);
+}
+
+html[data-skin="bento"] .page--posts .item:first-child .item-link::after,
+html[data-skin="bento"] .page--posts .item:first-child .item-text,
+html[data-skin="bento"] .page--posts .item:first-child .item-meta {
+  color: var(--s-on-feature-soft);
+}
+
+html[data-skin="bento"] .page--posts .item:first-child .item-title {
+  font-size: clamp(1.625rem, 3.2vw, 2.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+html[data-skin="bento"] .page--posts .item:first-child .item-text {
+  font-size: 1.0625rem;
+}
+
+/* Projects: each one is a large cell. */
+
+html[data-skin="bento"] .page--projects .item {
+  gap: 0.75rem;
+}
+
+html[data-skin="bento"] .page--projects .item:nth-child(4n + 1) {
+  background-color: var(--s-tint-blue);
+}
+
+html[data-skin="bento"] .page--projects .item:nth-child(4n + 4) {
+  background-color: var(--s-tint-lilac);
+}
+
+html[data-skin="bento"] .page--projects .item-title {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+html[data-skin="bento"] .item-lede {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* The date is the bottom line, below the source link. */
+html[data-skin="bento"] .page--projects .item-meta {
+  order: 1;
+}
+
+html[data-skin="bento"] .item-links {
+  margin-top: auto;
+}
+
+html[data-skin="bento"] .page--projects .item:has(.item-links) .item-meta {
+  margin-top: 0;
+}
+
+html[data-skin="bento"] .item-links .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.25rem 1rem;
+  border-radius: 999px;
+  background: var(--s-text);
+  color: var(--s-cell);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html[data-skin="bento"] .item-links .link:hover {
+  text-decoration: underline;
+}
+
+/* Readings: one calm column. The quote is a cell in the cell. */
+
+html[data-skin="bento"] .item-quote {
+  padding: 0.875rem 1rem;
+  border-radius: var(--s-r-in);
+  background: var(--s-inset);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+html[data-skin="bento"] .page--readings .item:nth-child(6n + 1) {
+  background-color: var(--s-tint-blue);
+}
+
+html[data-skin="bento"] .page--readings .item:nth-child(6n + 4) {
+  background-color: var(--s-tint-peach);
+}
+
+html[data-skin="bento"] .page--readings .item-title {
+  font-size: 1.25rem;
+}
+
+html[data-skin="bento"] .item-author {
+  color: var(--s-text);
+  font-weight: 600;
+}
+
+/* The date is always at the start of the last line of the cell. */
+html[data-skin="bento"] .page--readings .item-date {
+  display: block;
+}
+
+/* The blocks in an item text, and in the bio. */
+
+html[data-skin="bento"] .item-text :where(p, ul, ol, pre, h2, h3, h4) {
+  margin: 0 0 0.75rem;
+}
+
+html[data-skin="bento"] .item-text > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-skin="bento"] .item-text .item-subhead {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+html[data-skin="bento"] .item-text > .item-subhead:first-child {
+  margin-top: 0;
+}
+
+html[data-skin="bento"] .site :where(.about-bio) :where(ul, ol) {
+  padding-left: 1.25rem;
+}
+
+html[data-skin="bento"] .site :where(.item-text, .about-bio) :where(code, pre) {
+  font-family: var(--s-mono);
+  font-size: 0.875em;
+}
+
+html[data-skin="bento"] .site :where(.item-text, .about-bio) :where(p, li) code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.375rem;
+  background: var(--s-inset);
+}
+
+html[data-skin="bento"] .site :where(.item-text, .about-bio) pre {
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.625rem;
+  background: var(--s-code);
+  color: var(--s-on-code);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 404 and error: one cell in the middle of the screen. */
+
+html[data-skin="bento"] .page--not-found,
+html[data-skin="bento"] .page--error {
+  flex: 0 1 auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  justify-items: center;
+  width: min(100%, 36rem);
+  margin: auto;
+  padding: 2.5rem 1.25rem;
+  border: 1px solid var(--s-line);
+  border-radius: 1.75rem;
+  background: var(--s-cell);
+  text-align: center;
+}
+
+html[data-skin="bento"] .site[data-page="not-found"] .site-foot:has(.skin-picker-button),
+html[data-skin="bento"] .site[data-page="error"] .site-foot:has(.skin-picker-button) {
+  margin-top: 0;
+}
+
+html[data-skin="bento"] .page--not-found::before,
+html[data-skin="bento"] .page--error::before {
+  content: "404";
+  content: "404" / "";
+  color: var(--s-muted);
+  font-size: clamp(6rem, 30vw, 11rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 0.85;
+  opacity: 0.35;
+}
+
+html[data-skin="bento"] .page--error::before {
+  content: attr(data-status);
+  content: attr(data-status) / "";
+}
+
+html[data-skin="bento"] .page--not-found .page-head,
+html[data-skin="bento"] .page--error .page-head {
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+html[data-skin="bento"] .page--not-found .page-title,
+html[data-skin="bento"] .page--error .page-title {
+  color: var(--s-text);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+html[data-skin="bento"] .page--error .page-summary {
+  color: var(--s-muted);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+html[data-skin="bento"] .page-action .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 1.375rem;
+  border-radius: 999px;
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html[data-skin="bento"] .page-action .link:hover {
+  text-decoration: underline;
+}
+
+/* Loading and error states */
+
+html[data-skin="bento"] .page-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+html[data-skin="bento"] .page-status--error {
+  border: 2px solid currentColor;
+  font-weight: 600;
+}
+
+html[data-skin="bento"] .page-status-detail {
+  flex-basis: 100%;
+  font-family: var(--s-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+/* Three squares: the element in the middle, a pseudo-element on each side */
+html[data-skin="bento"] .page[data-state="loading"] .ornament--status {
+  display: block;
+  position: relative;
+  margin: 0 0.75rem;
+}
+
+html[data-skin="bento"] .page[data-state="loading"] .ornament--status,
+html[data-skin="bento"] .page[data-state="loading"] .ornament--status::before,
+html[data-skin="bento"] .page[data-state="loading"] .ornament--status::after {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 0.15rem;
+  background-color: var(--s-accent);
+}
+
+html[data-skin="bento"] .page[data-state="loading"] .ornament--status::before,
+html[data-skin="bento"] .page[data-state="loading"] .ornament--status::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -0.75rem;
+}
+
+html[data-skin="bento"] .page[data-state="loading"] .ornament--status::after {
+  left: 0.75rem;
+}
+
+html[data-skin="bento"] .site-busy {
+  position: fixed;
+  top: 0.25rem;
+  right: 0.25rem;
+  z-index: 10;
+}
+
+html[data-skin="bento"] .ornament--busy {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--s-accent);
+  outline: 3px solid var(--s-ground);
+}
+
+/* Phone and tablet: the sign on the toggle is enough to see. */
+
+@media (max-width: 47.99em) {
+  /* A screen reader still reads the word. */
+  html[data-skin="bento"] .mode-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 22.49em) {
+  html[data-skin="bento"] .site-nav-link {
+    padding: 0 0.25rem;
+    font-size: 0.75rem;
+  }
+
+  html[data-skin="bento"] .skin-picker-button {
+    padding: 0 0.75rem;
+  }
+}
+
+/* Tablet: one row in the head, two columns of cells */
+
+@media (min-width: 48em) {
+  html[data-skin="bento"] .site {
+    --s-gap: 0.875rem;
+    --s-r: 1.5rem;
+    --s-pad: 1.25rem;
+    --s-bar-r: 1.625rem;
+    padding-top: 0.5rem;
+  }
+
+  html[data-skin="bento"] .site-head,
+  html[data-skin="bento"] .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+    top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+  }
+
+  html[data-skin="bento"] .site-head::before {
+    inset: 0;
+  }
+
+  html[data-skin="bento"] .site-title {
+    flex: 0 1 auto;
+    min-height: 2.5rem;
+    margin-right: auto;
+    padding: 0 0.875rem;
+    border-radius: 1.25rem;
+    font-size: 1.25rem;
+  }
+
+  html[data-skin="bento"] .site-title:hover {
+    background: var(--s-inset);
+  }
+
+  html[data-skin="bento"] .mode-toggle,
+  html[data-skin="bento"] .site-logout {
+    min-height: 2.5rem;
+    margin: 0;
+    padding: 0 0.875rem;
+  }
+
+  html[data-skin="bento"] .site-nav-list {
+    gap: 0.125rem;
+    padding: 0;
+  }
+
+  html[data-skin="bento"] .site-nav-link {
+    min-height: 2.5rem;
+    padding: 0 1.125rem;
+    border-radius: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  html[data-skin="bento"] .page {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  html[data-skin="bento"] .page:has(.items) .page-head {
+    grid-column: span 2;
+  }
+
+  html[data-skin="bento"] .skin-picker-group,
+  html[data-skin="bento"] .skin-picker-group:has(.skin-picker-item + .skin-picker-item) {
+    flex-basis: calc(25% - 0.5rem);
+  }
+
+  html[data-skin="bento"] .skin-picker-group:has(.skin-picker-item + .skin-picker-item) {
+    flex-basis: calc(50% - 0.5rem);
+  }
+
+  html[data-skin="bento"] .skin-picker-group:not([data-era]) {
+    flex-basis: 100%;
+  }
+
+  /* Posts in two columns: the first cell is wide, and a last one without a pair. */
+  html[data-skin="bento"] .page--posts .items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html[data-skin="bento"] .page--posts .item:first-child {
+    grid-column: span 2;
+  }
+
+  html[data-skin="bento"] .page--readings .item {
+    gap: 0.5rem;
+    padding: 1.125rem;
+  }
+
+  html[data-skin="bento"] .page--readings .item-title {
+    font-size: 1.3125rem;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  html[data-skin="bento"] .item-quote {
+    padding: 0.875rem 1.125rem;
+    line-height: 1.55;
+  }
+
+  /* A long line of text is hard to read. */
+  html[data-skin="bento"] .item-quote > :where(p, pre) {
+    max-width: 44rem;
+  }
+
+  html[data-skin="bento"] .page--readings .item-date {
+    display: inline;
+  }
+
+  html[data-skin="bento"] .page--readings .item-date::before {
+    content: "\B7";
+    content: "\B7" / "";
+    margin: 0 0.5rem;
+  }
+
+  html[data-skin="bento"] .page--not-found,
+  html[data-skin="bento"] .page--error {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 3.5rem 2rem;
+  }
+}
+
+/*
+ * Readings in one column: the year is a label beside the text, and it stays in
+ * view. From 75em there are two columns, and the year is above the title.
+ */
+@media (min-width: 48em) and (max-width: 74.99em) {
+  html[data-skin="bento"] .page--readings .item {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+  }
+
+  html[data-skin="bento"] .page--readings .item > :where(.item-title, .item-quote, .item-meta) {
+    grid-column: 2;
+  }
+
+  html[data-skin="bento"] .page--readings .item::before {
+    grid-row: 1 / span 3;
+    grid-column: 1;
+    position: sticky;
+    top: calc(var(--s-head-height) + 1rem);
+    align-self: start;
+    color: var(--s-text);
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+
+  html[data-skin="bento"] .page--readings .item-title {
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 75em) {
+  /* Each row reads from left to right, in the order of the list. */
+  html[data-skin="bento"] .page--readings .items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html[data-skin="bento"] .page--readings .item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* The quote takes the free space, so the sources of a row are on one line. */
+  html[data-skin="bento"] .item-quote {
+    flex: 1;
+  }
+}
+
+@media (min-width: 48em) and (max-width: 63.99em) {
+  html[data-skin="bento"] .page--posts .item:last-child:nth-child(even) {
+    grid-column: span 2;
+  }
+
+  /* About: the photo beside the statement and the date, then a row of links. */
+  html[data-skin="bento"] .page--about:has(.about-picture) .page-head {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  html[data-skin="bento"] .site[data-build-date] .page--about:has(.about-picture) .ornament--page-top {
+    grid-area: 2 / 1 / 3 / 3;
+    flex-direction: column;
+  }
+
+  html[data-skin="bento"] .page--about .about-picture {
+    grid-area: 1 / 3 / 3 / -1;
+    min-height: 22rem;
+  }
+
+  html[data-skin="bento"] .page--about .about-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html[data-skin="bento"] .page--about .about-link:first-child:nth-last-child(odd) {
+    grid-column: auto;
+  }
+
+  html[data-skin="bento"] .page--about .about-bio {
+    font-size: 1.1875rem;
+  }
+}
+
+/* Desktop: the full tray, four columns */
+
+@media (min-width: 64em) {
+  html[data-skin="bento"] .site {
+    --s-gap: 1rem;
+    --s-r: 1.75rem;
+    --s-pad: 1.5rem;
+  }
+
+  html[data-skin="bento"] .ornament--page-bottom::before {
+    font-size: 5rem;
+  }
+
+  html[data-skin="bento"] .site[data-build-date] .ornament--page-top::after {
+    font-size: clamp(1.125rem, 1.75vw, 1.375rem);
+  }
+
+  /*
+   * Posts. Rows one and two: the large cell, two small cells and a wide one.
+   * After that, each row is a wide cell and two small ones, and the wide cell
+   * changes its side. The last row has special rules for one and two cells.
+   */
+  html[data-skin="bento"] .page--posts .items {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  html[data-skin="bento"] .page--posts .item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  html[data-skin="bento"] .page--posts .item:nth-child(4),
+  html[data-skin="bento"] .page--posts .item:nth-child(6n + 5),
+  html[data-skin="bento"] .page--posts .item:nth-child(6n + 9) {
+    grid-column: span 2;
+  }
+
+  /* A last row with two cells, and with one. */
+  html[data-skin="bento"] .page--posts .item:nth-child(3n + 5):nth-last-child(2),
+  html[data-skin="bento"] .page--posts .item:nth-child(3n + 6):last-child {
+    grid-column: span 2;
+  }
+
+  html[data-skin="bento"] .page--posts .item:nth-child(3n + 5):last-child,
+  html[data-skin="bento"] .page--posts .item:only-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Fewer than four posts. */
+  html[data-skin="bento"] .page--posts .item:nth-child(2):last-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  html[data-skin="bento"] .page--posts .item:nth-child(2):nth-last-child(2),
+  html[data-skin="bento"] .page--posts .item:nth-child(3):last-child {
+    grid-column: span 2;
+  }
+
+  html[data-skin="bento"] .page--posts .item:nth-child(4) .item-title,
+  html[data-skin="bento"] .page--posts .item:nth-child(6n + 5) .item-title,
+  html[data-skin="bento"] .page--posts .item:nth-child(6n + 9) .item-title,
+  html[data-skin="bento"] .page--posts .item:nth-child(3n + 5):nth-last-child(2) .item-title,
+  html[data-skin="bento"] .page--posts .item:nth-child(3n + 6):last-child .item-title {
+    font-size: 1.625rem;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  /* The title at the top, the text at the bottom: no hole at the end. */
+  html[data-skin="bento"] .page--posts .item:first-child {
+    gap: 1.25rem;
+  }
+
+  html[data-skin="bento"] .page--posts .item:first-child .item-title {
+    font-size: 3.75rem;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  html[data-skin="bento"] .page--posts .item:first-child .item-link {
+    gap: 1rem;
+  }
+
+  html[data-skin="bento"] .page--posts .item:first-child .item-text {
+    margin-top: auto;
+    font-size: 1.1875rem;
+  }
+
+  html[data-skin="bento"] .page--posts .item:first-child .item-meta {
+    margin-top: 0;
+  }
+
+  /* Projects: a wide and a narrow cell, then a narrow and a wide one. */
+  html[data-skin="bento"] .page--projects .items {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  html[data-skin="bento"] .page--projects .item {
+    grid-column: span 5;
+  }
+
+  html[data-skin="bento"] .page--projects .item:nth-child(4n + 1),
+  html[data-skin="bento"] .page--projects .item:nth-child(4n) {
+    grid-column: span 7;
+  }
+
+  html[data-skin="bento"] .page--projects .item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* The name at the top, the text at the bottom of the cell. */
+  html[data-skin="bento"] .page--projects .item {
+    min-height: 29rem;
+  }
+
+  html[data-skin="bento"] .page--projects .item-title {
+    font-size: 3.5rem;
+    letter-spacing: -0.05em;
+  }
+
+  html[data-skin="bento"] .page--projects .item-lede {
+    margin-top: auto;
+    font-size: 1.5rem;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  html[data-skin="bento"] .page--projects .item-text {
+    max-width: 42rem;
+    font-size: 1rem;
+  }
+
+  html[data-skin="bento"] .page--projects .item-links {
+    margin-top: 0.5rem;
+  }
+
+  /* About: the photo on the right, three rows high. */
+  html[data-skin="bento"] .page--about {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+  }
+
+  html[data-skin="bento"] .page--about .page-head {
+    grid-area: 1 / 1 / 2 / 5;
+  }
+
+  html[data-skin="bento"] .site[data-build-date] .page--about .ornament--page-top {
+    grid-area: 1 / 5 / 2 / 8;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  html[data-skin="bento"] .page--about .about-picture {
+    grid-area: 1 / 8 / 4 / -1;
+    min-height: 34rem;
+  }
+
+  html[data-skin="bento"] .page--about .about-links {
+    grid-area: 2 / 1 / 3 / 8;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html[data-skin="bento"] .page--about .about-link:first-child:nth-last-child(odd) {
+    grid-column: auto;
+  }
+
+  html[data-skin="bento"] .page--about .about-link .link {
+    min-height: 10rem;
+  }
+
+  html[data-skin="bento"] .page--about .about-bio {
+    grid-area: 3 / 1 / 4 / 8;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.45;
+  }
+
+  /* A bio of one paragraph is a statement, and it fills its cell. */
+  html[data-skin="bento"] .page--about .about-bio:not(:has(> :nth-child(2))) {
+    font-size: 1.75rem;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+  }
+
+  /* Without a photo, the cells use the whole width. */
+  html[data-skin="bento"] .page--about:not(:has(.about-picture)) .page-head {
+    grid-column-end: 9;
+  }
+
+  html[data-skin="bento"] .site[data-build-date] .page--about:not(:has(.about-picture)) .ornament--page-top {
+    grid-column: 9 / -1;
+  }
+
+  html[data-skin="bento"] .page--about:not(:has(.about-picture)) :where(.about-links, .about-bio) {
+    grid-column-end: -1;
+  }
+}
+
+/* Motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin="bento"] .item,
+  html[data-skin="bento"] .about-link,
+  html[data-skin="bento"] .skin-picker-link {
+    transition:
+      transform 180ms ease,
+      background-color 180ms ease;
+  }
+
+  html[data-skin="bento"] .about-link .link::before,
+  html[data-skin="bento"] .ornament--item-top {
+    transition: transform 180ms ease;
+  }
+
+  html[data-skin="bento"] .page[data-state="loading"] .ornament--status,
+  html[data-skin="bento"] .page[data-state="loading"] .ornament--status::before,
+  html[data-skin="bento"] .page[data-state="loading"] .ornament--status::after,
+  html[data-skin="bento"] .ornament--busy {
+    animation: bento-pulse 1.2s ease-in-out infinite;
+  }
+
+  html[data-skin="bento"] .page[data-state="loading"] .ornament--status {
+    animation-delay: 150ms;
+  }
+
+  html[data-skin="bento"] .page[data-state="loading"] .ornament--status::after {
+    animation-delay: 300ms;
+  }
+}
+
+/* Not on a touch screen, which keeps the hover state after a tap. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  html[data-skin="bento"] .page--posts .item:has(.item-link):hover,
+  html[data-skin="bento"] .about-link:hover {
+    transform: translateY(-2px);
+  }
+
+  html[data-skin="bento"] .skin-picker-link:hover {
+    transform: translateY(-1px);
+  }
+
+  html[data-skin="bento"] .page--posts .item:hover .ornament--item-top,
+  html[data-skin="bento"] .item:has(.item-link:hover) .ornament--item-top,
+  html[data-skin="bento"] .about-link .link:hover::before {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* A color, not an opacity: the middle square is the parent of the others. */
+@keyframes bento-pulse {
+  0%,
+  100% {
+    background-color: var(--s-accent-low);
+  }
+
+  50% {
+    background-color: var(--s-accent);
+  }
+}

@@ -1,123 +1,92 @@
-import { NextPage } from 'next';
-import {
-  Anchor,
-  Box,
-  Card,
-  CardBody,
-  CardHeader,
-  CardFooter,
-  Grid,
-  ResponsiveContext,
-  Text,
-} from 'grommet';
-
-import { formatDate } from '../utils';
 import { appTitle } from '../constants';
-import { useState as useEditModeState } from '../contexts/EditModeState';
-
-import { LoadingErrorOrRender } from '../components/LoadingErrorOrRender';
-import { SeoHead } from '../components/SeoHead';
-import { VisuallyHiddenH1 } from '../components/VisuallyHidden';
+import { safeUrl } from '../contentPolicy';
+import { formatDate } from '../utils';
+import { EditorPortal } from '../components/EditorRoot';
 import { ReadingsPageEditModal } from '../components/editModals/readings';
-
+import { SeoHead } from '../components/SeoHead';
+import { DateText, ItemList, ItemTitle } from '../components/site/ItemList';
+import { ItemText } from '../components/site/ItemText';
+import { Page } from '../components/site/Page';
+import { SitePage } from '../components/site/types';
+import { useState as useEditModeState } from '../contexts/EditModeState';
 import getStaticPropsFactory from '../graphql/getStaticPropsFactory';
 import {
   useFetchReadingsQuery,
-  FetchReadingsQuery,
   FetchReadingsDocument,
+  FetchReadingsQuery,
 } from '../graphql/generated/ops';
 
-const ReadingsPage: NextPage = () => {
-  const { data, loading, error } = useFetchReadingsQuery();
+type Reading = FetchReadingsQuery['readingsPage']['readings'][number];
+
+const ReadingMeta: React.FC<{ reading: Reading }> = ({ reading }) => {
+  const { author, publication, publishDate } = reading;
+  const hasSource = Boolean(author || publication);
+  const hasDate = Boolean(formatDate(publishDate));
+  if (!hasSource && !hasDate) return null;
+
+  return (
+    <p className="item-meta">
+      {author && <span className="item-author">{author}</span>}
+      {author && publication && <span className="item-sep"> @ </span>}
+      {publication && <span className="item-publication">{publication}</span>}
+      {hasSource && hasDate && ' '}
+      <DateText className="item-date" date={publishDate} />
+    </p>
+  );
+};
+
+const ReadingBody: React.FC<{ reading: Reading }> = ({ reading }) => (
+  <>
+    <ItemTitle title={reading.title} url={reading.url} kind="reading" />
+    <ItemText text={reading.quote} isQuote cite={safeUrl(reading.url)} />
+    <ReadingMeta reading={reading} />
+    {formatDate(reading.foundDate) && (
+      <p className="item-found">
+        found <DateText date={reading.foundDate} />
+      </p>
+    )}
+  </>
+);
+
+const ReadingsPage: SitePage = () => {
+  const { data, error } = useFetchReadingsQuery();
   const [editModeState] = useEditModeState();
+  const page = data?.readingsPage;
 
   return (
     <>
       <SeoHead
         title={`${appTitle} - readings`}
-        description={data?.readingsPage.summary || ''}
+        description={page?.summary || ''}
         path="/readings"
       />
-      <LoadingErrorOrRender<FetchReadingsQuery>
+      <Page
+        name="readings"
+        title="readings"
+        summary={page?.summary}
         error={error}
-        isLoading={loading}
-        queryResult={data}
-        render={({ queryResult }) => {
-          const { readings, summary } = queryResult.readingsPage;
-
-          return (
-            <ResponsiveContext.Consumer>
-              {responsive => {
-                const isMobile = responsive === 'small';
-
-                return (
-                  <>
-                    <VisuallyHiddenH1>readings</VisuallyHiddenH1>
-                    <Grid
-                      columns={[isMobile ? 'auto' : 'auto']}
-                      margin={{ horizontal: 'large' }}>
-                      <Box
-                        direction="column"
-                        align="center"
-                        height="small"
-                        pad="xlarge">
-                        <Text textAlign="center" size="large">
-                          {summary || ''}
-                        </Text>
-                      </Box>
-                      <Grid
-                        fill="horizontal"
-                        gap="large"
-                        rows="auto"
-                        columns={['flex']}
-                        justify="center">
-                        {readings &&
-                          readings.map((reading, index) => (
-                            <Card
-                              key={reading?.id || `reading-${index}`}
-                              height="full"
-                              width={isMobile ? 'auto' : 'full'}
-                              background="light-1">
-                              <CardHeader alignSelf="center" pad="large">
-                                <Anchor
-                                  href={reading?.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  label={reading?.title}
-                                  size="xlarge"
-                                  style={{ textAlign: 'center' }}
-                                />
-                              </CardHeader>
-                              <CardBody pad="medium">
-                                <Text textAlign="justify" size="medium">
-                                  {reading?.quote || ''}
-                                </Text>
-                              </CardBody>
-                              <CardFooter
-                                pad={{ horizontal: 'small' }}
-                                background="light-2">
-                                <div>{`${reading?.author} @ ${reading?.publication}`}</div>
-                                <div>{formatDate(reading?.publishDate)}</div>
-                              </CardFooter>
-                            </Card>
-                          ))}
-                      </Grid>
-                    </Grid>
-                    {editModeState.showModal && (
-                      <ReadingsPageEditModal
-                        initialValues={queryResult.readingsPage}
-                      />
-                    )}
-                  </>
-                );
-              }}
-            </ResponsiveContext.Consumer>
-          );
-        }}
-      />
+        isLoading={!page}>
+        {page && (
+          <ItemList
+            items={page.readings.map(reading => ({
+              id: reading.id,
+              date: reading.publishDate,
+              text: reading.quote,
+              body: <ReadingBody reading={reading} />,
+            }))}
+          />
+        )}
+      </Page>
+      {page && !error && editModeState.showModal && (
+        <EditorPortal>
+          <ReadingsPageEditModal initialValues={page} />
+        </EditorPortal>
+      )}
     </>
   );
 };
+
+ReadingsPage.pageName = 'readings';
 
 export const getStaticProps = getStaticPropsFactory(FetchReadingsDocument);
 

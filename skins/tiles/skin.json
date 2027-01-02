@@ -1,0 +1,26 @@
+{
+  "contract": 1,
+  "id": "tiles",
+  "name": "Flat live tiles",
+  "era": "Flat and responsive",
+  "year": 2013,
+  "modes": ["light", "dark"],
+  "status": "draft",
+  "fonts": [
+    {
+      "family": "tiles-sans",
+      "file": "assets/open-sans-light.woff2",
+      "weight": "300",
+      "style": "normal",
+      "license": "OFL-1.1"
+    },
+    {
+      "family": "tiles-sans",
+      "file": "assets/open-sans-regular.woff2",
+      "weight": "400",
+      "style": "normal",
+      "license": "OFL-1.1"
+    }
+  ],
+  "notes": "The flat design of about 2013, a reaction to gloss and fake leather. Square tiles of pure color, thin large type, no shadows and no gradients. The grid and the typography carry everything, and the layout reflows from desktop to phone."
+}

@@ -1,0 +1,20 @@
+{
+  "contract": 1,
+  "id": "gloss",
+  "name": "Glossy gradient",
+  "era": "Web 2.0",
+  "year": 2006,
+  "modes": ["light", "dark"],
+  "looks": ["sky", "pro"],
+  "status": "draft",
+  "fonts": [
+    {
+      "family": "gloss-round",
+      "file": "assets/nunito-extrabold.woff2",
+      "weight": "800",
+      "style": "normal",
+      "license": "OFL-1.1"
+    }
+  ],
+  "notes": "The glossy look of about 2006. Buttons shine as wet gel, the name mirrors itself on a shiny floor, and a starburst says that the page is still in beta. Big round type, rounded corners and tags made the web feel friendly. The switch beside the tabs changes the sky for the black gloss of the \"pro\" version."
+}

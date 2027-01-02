@@ -1,0 +1,5 @@
+html[data-skin="demo"] .site { color: red; }
+html[data-skin="demo"] { color: red; }
+html[data-skin="demo"] .item { color: red !important; }
+html[data-skin="demo"] .item * { color: red; }
+html[data-skin="demo"] .item div { color: red; }

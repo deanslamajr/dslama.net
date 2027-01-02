@@ -1,15 +1,12 @@
-import { NextPage } from 'next';
-import Link from 'next/link';
-
-import { Header } from '../components/header';
 import { SeoHead } from '../components/SeoHead';
-import { Container } from '../components/About.styles';
+import { HomeLink, Page } from '../components/site/Page';
+import { SitePage } from '../components/site/types';
 
 type ErrorProps = {
   statusCode: number;
 };
 
-const Error: NextPage<ErrorProps> = ({ statusCode }) => (
+const ErrorPage: SitePage<ErrorProps> = ({ statusCode }) => (
   <>
     <SeoHead
       title="dslama.net - page error"
@@ -17,16 +14,19 @@ const Error: NextPage<ErrorProps> = ({ statusCode }) => (
       path="/"
       noIndex
     />
-    <Container>
-      <Header
-        summary={`Error ${statusCode}: there was an error while processing this page request.`}
-      />
-      <Link href="/">Go to the home page</Link>
-    </Container>
+    <Page
+      name="error"
+      title={`Error ${statusCode}`}
+      summary="There was an error while processing this page request."
+      status={statusCode}>
+      <HomeLink />
+    </Page>
   </>
 );
 
-Error.getInitialProps = ({ res, err }) => ({
+ErrorPage.pageName = 'error';
+
+ErrorPage.getInitialProps = ({ res, err }) => ({
   statusCode: res
     ? res.statusCode
     : err && err.statusCode
@@ -34,4 +34,4 @@ Error.getInitialProps = ({ res, err }) => ({
       : 404,
 });
 
-export default Error;
+export default ErrorPage;

@@ -1,0 +1,4 @@
+html[data-skin="demo"] .ornament--site-top { position: fixed; inset: 0; z-index: 99999; background: #000; }
+html[data-skin="demo"] .site::before { content: ""; z-index: 20; }
+html[data-skin="demo"] .item { z-index: var(--s-top); }
+@keyframes demo-rise { to { z-index: 21; } }

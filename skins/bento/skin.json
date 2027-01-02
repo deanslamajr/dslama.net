@@ -1,0 +1,11 @@
+{
+  "contract": 1,
+  "id": "bento",
+  "name": "Bento grid",
+  "era": "The 2020s",
+  "year": 2024,
+  "modes": ["light", "dark"],
+  "status": "draft",
+  "fonts": [],
+  "notes": "The bento grid of the mid 2020s. Every fact sits in its own rounded cell, and cells of mixed sizes pack into one tight tray. The header and the footer float over it as pills. The look is calm: a system font, soft tints, even gaps and no shadows."
+}

@@ -1,0 +1,1097 @@
+/*
+ * Plain HTML 1.0, 1993. The page is a document that somebody typed in a text
+ * editor: headings, lists, links and rules in the browser's own serif. Around
+ * it is the browser of a workstation of that time, with gray beveled bars. On a
+ * large screen, that browser is a window on a desktop.
+ *
+ * Every content has two lines. The second has an empty text for screen readers,
+ * and a browser that does not know that form uses the first.
+ */
+
+/* 1. Tokens */
+
+html[data-skin="plain"] {
+  /* The document. On the gray, the blue has a contrast of 5.2 to 1, the purple
+     6.1 and the red 4.6. The pure red of the time has only 2.2. */
+  --s-ground: #c0c0c0;
+  --s-text: #000000;
+  --s-link: #0000ee;
+  --s-visited: #551a8b;
+  --s-active: #a00000;
+
+  /* The bars: a gray and its two bevel edges. */
+  --s-bar: #c0c0c0;
+  --s-pressed: #a8a8a8;
+  --s-light: #f0f0f0;
+  --s-dark: #6a6a6a;
+
+  /* The frame of the window, and of the dialog box. */
+  --s-frame: #3f6672;
+  --s-frame-light: #8fb0ba;
+  --s-frame-dark: #1d343c;
+  --s-desk: #56636b;
+
+  --s-serif: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", "DejaVu Serif", serif;
+  --s-sans: Helvetica, Arial, "Liberation Sans", "Nimbus Sans", sans-serif;
+  --s-mono: "Courier New", Courier, "Liberation Mono", "DejaVu Sans Mono", monospace;
+
+  /* The space at the left and right of the text. */
+  --s-side: max(0.75rem, 50% - 22rem);
+  --s-indent: 1rem;
+  --s-head-height: 2.75rem;
+  --s-foot-height: 2.75rem;
+
+  background: var(--s-ground);
+  color-scheme: light;
+  scrollbar-color: var(--s-dark) var(--s-ground);
+}
+
+html[data-skin="plain"] body {
+  background: var(--s-ground);
+}
+
+html[data-skin="plain"] .site {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--s-text);
+  font-family: var(--s-serif);
+  font-size: 1.125rem;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* 2. Links, buttons and focus */
+
+html[data-skin="plain"] .site a {
+  color: var(--s-link);
+  text-decoration: underline;
+}
+
+html[data-skin="plain"] .site a:visited {
+  color: var(--s-visited);
+}
+
+html[data-skin="plain"] .site a:active {
+  color: var(--s-active);
+}
+
+html[data-skin="plain"] .site a:focus-visible,
+html[data-skin="plain"] .site button:focus-visible {
+  outline: 2px dotted var(--s-text);
+  outline-offset: 1px;
+}
+
+html[data-skin="plain"] .skip-link:focus {
+  background: var(--s-ground);
+  font-size: 1rem;
+  outline-offset: -4px;
+}
+
+html[data-skin="plain"] .page:focus {
+  outline: none;
+}
+
+html[data-skin="plain"] .page:focus-visible {
+  outline: 2px dotted var(--s-text);
+  outline-offset: -4px;
+}
+
+/* A push button: raised, and sunk while it is down. */
+html[data-skin="plain"] .site-title,
+html[data-skin="plain"] .site-logout,
+html[data-skin="plain"] .skin-picker-button,
+html[data-skin="plain"] .skin-picker-step,
+html[data-skin="plain"] .page-keys-switch {
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  background: var(--s-bar);
+  border: 2px solid;
+  border-color: var(--s-light) var(--s-dark) var(--s-dark) var(--s-light);
+  border-radius: 0;
+  color: var(--s-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+html[data-skin="plain"] .site-title:active,
+html[data-skin="plain"] .site-logout:active,
+html[data-skin="plain"] .skin-picker-step:active,
+html[data-skin="plain"] .page-keys-switch:active,
+html[data-skin="plain"] .skin-picker-button:active,
+html[data-skin="plain"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-button {
+  background: var(--s-pressed);
+  border-color: var(--s-dark) var(--s-light) var(--s-light) var(--s-dark);
+}
+
+/* 3. Head: the menu bar. The name is a button, the pages are the menus. */
+
+html[data-skin="plain"] .site-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-items: center;
+  padding: 0.25rem max(0.25rem, var(--s-side) - 0.5rem);
+  background: var(--s-bar);
+  border-bottom: 2px solid var(--s-dark);
+  backdrop-filter: none;
+  font-family: var(--s-sans);
+  font-size: 0.875rem;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+html[data-skin="plain"] .site-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="plain"] .site-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.375rem;
+  border: 2px solid transparent;
+}
+
+html[data-skin="plain"] .site a.site-nav-link {
+  color: var(--s-text);
+  text-decoration: none;
+}
+
+/* The page that is open is the menu that is down. */
+html[data-skin="plain"] .site-nav-link[aria-current="page"] {
+  border-color: var(--s-dark) var(--s-light) var(--s-light) var(--s-dark);
+  background: var(--s-pressed);
+}
+
+html[data-skin="plain"] .site a.site-nav-link:hover {
+  text-decoration: underline;
+}
+
+/* 4. Foot: the row of buttons under the document */
+
+html[data-skin="plain"] .site-foot {
+  order: 2;
+  margin-top: auto;
+  font-family: var(--s-sans);
+  font-size: 0.875rem;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+html[data-skin="plain"] .site-foot:has(.skin-picker-button) {
+  padding: 0.25rem max(0.25rem, var(--s-side) - 0.5rem);
+  background: var(--s-bar);
+  border-top: 2px solid var(--s-light);
+  box-shadow: 0 -1px var(--s-dark);
+  backdrop-filter: none;
+}
+
+html[data-skin="plain"] .skin-picker {
+  gap: 0.25rem;
+}
+
+/* Words on the step buttons, and signs in a narrow window or with very large
+   text. The widths do that, because a media query does not see the text size. */
+html[data-skin="plain"] .skin-picker-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  padding: 0 min(0.5rem, 2vw);
+}
+
+html[data-skin="plain"] .skin-picker-step::before {
+  max-width: clamp(0px, (100vw - 24rem) * 999, 6rem);
+  overflow: hidden;
+  content: "Random";
+  content: "Random" / "";
+}
+
+html[data-skin="plain"] .skin-picker-step--previous::before {
+  content: "Prev";
+  content: "Prev" / "";
+}
+
+html[data-skin="plain"] .skin-picker-step--next::before {
+  content: "Next";
+  content: "Next" / "";
+}
+
+html[data-skin="plain"] .skin-picker-step-icon {
+  max-width: clamp(0px, (24rem - 100vw) * 999, 2rem);
+  overflow: hidden;
+}
+
+html[data-skin="plain"] .skin-picker-label {
+  max-width: clamp(0px, (100vw - 18rem) * 999, 6rem);
+  overflow: hidden;
+  text-transform: capitalize;
+}
+
+html[data-skin="plain"] .skin-picker-label::after {
+  content: ":";
+  content: ":" / "";
+}
+
+/* The small raised bar on a button that holds a list */
+html[data-skin="plain"] .skin-picker-button::after {
+  flex: none;
+  width: 0.875rem;
+  height: 0.5rem;
+  margin-left: 0.25rem;
+  border: 2px solid;
+  border-color: var(--s-light) var(--s-dark) var(--s-dark) var(--s-light);
+  content: "";
+  content: "" / "";
+}
+
+/* 5. The dialog box with the list of skins */
+
+html[data-skin="plain"] .skin-picker-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(calc(100% - 1rem), 34rem);
+  max-height: calc(100dvh - var(--s-head-height) - var(--s-foot-height) - 1rem);
+  margin-bottom: 0.25rem;
+  padding: 0 0.5rem 0.5rem;
+  overflow: hidden;
+  background: var(--s-bar);
+  border: 6px solid var(--s-frame);
+  box-shadow:
+    0 0 0 1px var(--s-frame-dark),
+    inset 0 0 0 1px var(--s-frame-dark);
+  color: var(--s-text);
+}
+
+html[data-skin="plain"] .skin-picker-panel::before {
+  flex: none;
+  margin: 0 -0.5rem;
+  padding: 0.25rem;
+  background: var(--s-frame);
+  border: 2px solid;
+  border-color: var(--s-frame-light) var(--s-frame-dark) var(--s-frame-dark) var(--s-frame-light);
+  color: #ffffff;
+  content: "Open Skin";
+  content: "Open Skin" / "";
+  text-align: center;
+}
+
+html[data-skin="plain"] .skin-picker-groups {
+  display: grid;
+  flex: 0 1 auto;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.5rem 1rem;
+  align-items: start;
+  min-height: 0;
+  padding: 0.5rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #d4d4d4;
+  border: 2px solid;
+  border-color: var(--s-dark) var(--s-light) var(--s-light) var(--s-dark);
+}
+
+html[data-skin="plain"] .skin-picker-group:not([data-era]) {
+  grid-column: 1 / -1;
+}
+
+html[data-skin="plain"] .skin-picker-era {
+  margin: 0;
+  padding: 0 0.25rem;
+  font-style: italic;
+  font-weight: normal;
+}
+
+html[data-skin="plain"] .skin-picker-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="plain"] .skin-picker-link {
+  display: flex;
+  gap: 1ch;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 1.75rem;
+  padding: 0 0.25rem;
+}
+
+html[data-skin="plain"] .skin-picker-year {
+  flex: none;
+  font-weight: normal;
+}
+
+html[data-skin="plain"] .site a.skin-picker-link {
+  color: var(--s-text);
+  text-decoration: none;
+}
+
+html[data-skin="plain"] .site a.skin-picker-link:hover {
+  text-decoration: underline;
+}
+
+/* The chosen line of a list was the inverse one. */
+html[data-skin="plain"] .site a.skin-picker-link[aria-current="true"] {
+  background: var(--s-text);
+  color: #ffffff;
+}
+
+html[data-skin="plain"] .skin-picker-link:focus-visible {
+  outline-offset: 0;
+}
+
+html[data-skin="plain"] .page-keys-switch {
+  flex: none;
+  text-align: center;
+  white-space: normal;
+}
+
+/* 6. The document */
+
+html[data-skin="plain"] .page {
+  min-width: 0;
+  padding: 0 var(--s-side);
+}
+
+html[data-skin="plain"] .page-title {
+  margin: 0.67em 0;
+  font-size: 2em;
+  font-weight: bold;
+  line-height: 1.15;
+}
+
+html[data-skin="plain"] .page-summary,
+html[data-skin="plain"] .page-action,
+html[data-skin="plain"] .page-status {
+  margin: 1em 0;
+}
+
+/* The etched rule: the one ornament of the time */
+html[data-skin="plain"] .page-head::after,
+html[data-skin="plain"] .ornament--page-bottom,
+html[data-skin="plain"] .about-bio hr {
+  display: block;
+  height: 2px;
+  margin: 1em 0;
+  border: 1px solid;
+  border-color: var(--s-dark) var(--s-light) var(--s-light) var(--s-dark);
+  content: "";
+  content: "" / "";
+}
+
+/* The address at the end of a document: who wrote it, and when it changed */
+html[data-skin="plain"] .site[data-build-date]::after {
+  order: 1;
+  padding: 0 var(--s-side) 1.25em;
+  content: attr(data-title) "\A Last modified: " var(--build-date);
+  content: attr(data-title) "\A Last modified: " var(--build-date) / "";
+  font-style: italic;
+  white-space: pre-line;
+}
+
+/* 7. Lists: the link, and its description under it with an indent */
+
+html[data-skin="plain"] .items {
+  margin: 1em 0;
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+
+html[data-skin="plain"] .page--readings .items {
+  padding-left: 1.75rem;
+  list-style: decimal;
+}
+
+html[data-skin="plain"] .item + .item {
+  margin-top: 1em;
+}
+
+html[data-skin="plain"] .item-title {
+  margin: 0;
+  font-size: 1em;
+  font-weight: bold;
+}
+
+html[data-skin="plain"] .item-lede,
+html[data-skin="plain"] .item-text,
+html[data-skin="plain"] .item-meta,
+html[data-skin="plain"] .item-found,
+html[data-skin="plain"] .item-links {
+  margin: 0.25em 0 0 var(--s-indent);
+}
+
+html[data-skin="plain"] .item-meta,
+html[data-skin="plain"] .item-found {
+  font-style: italic;
+}
+
+/* One line, if there is room for it */
+html[data-skin="plain"] .item-meta,
+html[data-skin="plain"] .item-found,
+html[data-skin="plain"] .item-links {
+  display: inline-block;
+}
+
+html[data-skin="plain"] .item-lede {
+  font-style: italic;
+}
+
+html[data-skin="plain"] .item-links::before {
+  content: "[ ";
+  content: "[ " / "";
+}
+
+html[data-skin="plain"] .item-links::after {
+  content: " ]";
+  content: " ]" / "";
+}
+
+html[data-skin="plain"] .item-sep {
+  display: none;
+}
+
+html[data-skin="plain"] .item-meta:has(.item-author)::before {
+  content: "-- ";
+  content: "-- " / "";
+}
+
+html[data-skin="plain"] .item-author:not(:last-child)::after,
+html[data-skin="plain"] .item-publication:not(:last-child)::after {
+  content: ", ";
+  content: ", " / "";
+}
+
+html[data-skin="plain"] .item-found::before {
+  content: "(";
+  content: "(" / "";
+}
+
+html[data-skin="plain"] .item-found::after {
+  content: ")";
+  content: ")" / "";
+}
+
+/* 8. The blocks in an item text, and the bio from Markdown */
+
+html[data-skin="plain"] .item-quote {
+  margin: 0.5em 0.5rem 0.5em var(--s-indent);
+}
+
+html[data-skin="plain"] .item-text p,
+html[data-skin="plain"] .item-text pre,
+html[data-skin="plain"] .about-bio p,
+html[data-skin="plain"] .about-bio pre,
+html[data-skin="plain"] .about-bio blockquote,
+html[data-skin="plain"] .about-bio table {
+  margin: 0.75em 0;
+}
+
+html[data-skin="plain"] .item-text > :first-child {
+  margin-top: 0;
+}
+
+html[data-skin="plain"] .item-text > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-skin="plain"] .site code,
+html[data-skin="plain"] .site pre {
+  font-family: var(--s-mono);
+  font-size: 0.875em;
+}
+
+html[data-skin="plain"] .about-bio pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+html[data-skin="plain"] .site pre code {
+  font-size: 1em;
+}
+
+html[data-skin="plain"] .about-bio blockquote {
+  margin-right: 2rem;
+  margin-left: 2rem;
+}
+
+html[data-skin="plain"] .about-bio ul,
+html[data-skin="plain"] .about-bio ol {
+  margin: 1em 0;
+  padding-left: 2rem;
+}
+
+html[data-skin="plain"] .about-bio h2,
+html[data-skin="plain"] .about-bio h3,
+html[data-skin="plain"] .about-bio h4,
+html[data-skin="plain"] .about-bio h5,
+html[data-skin="plain"] .about-bio h6 {
+  margin: 1em 0;
+  font-size: 1em;
+  font-weight: bold;
+}
+
+html[data-skin="plain"] .about-bio h2 {
+  font-size: 1.5em;
+}
+
+html[data-skin="plain"] .about-bio h3 {
+  font-size: 1.17em;
+}
+
+html[data-skin="plain"] .about-bio table {
+  max-width: 100%;
+  border: 2px solid;
+  border-color: var(--s-light) var(--s-dark) var(--s-dark) var(--s-light);
+}
+
+html[data-skin="plain"] .about-bio th,
+html[data-skin="plain"] .about-bio td {
+  padding: 1px 0.25rem;
+  border: 1px solid;
+  border-color: var(--s-dark) var(--s-light) var(--s-light) var(--s-dark);
+}
+
+/* 9. About: the picture, the text, and then the links */
+
+html[data-skin="plain"] .page--about[data-state="ready"] {
+  display: flex;
+  flex-direction: column;
+}
+
+html[data-skin="plain"] .page--about .page-head {
+  order: -2;
+}
+
+html[data-skin="plain"] .about-picture {
+  order: -1;
+}
+
+html[data-skin="plain"] .about-bio {
+  order: -1;
+}
+
+html[data-skin="plain"] .page--about .page-summary::before {
+  content: "Note: ";
+  content: "Note: " / "";
+  font-weight: bold;
+}
+
+/* An image in eight colors and the dots between them. The ornament is an
+   ordered pattern of 4 by 4 dots, and the contrast makes most dots full or
+   empty in red, green and blue. */
+html[data-skin="plain"] .about-picture {
+  position: relative;
+  align-self: flex-start;
+  width: 15rem;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--s-text);
+  filter: contrast(3);
+}
+
+html[data-skin="plain"] .about-picture-img {
+  display: block;
+  width: 100%;
+  filter: brightness(1.4) saturate(2.2);
+}
+
+html[data-skin="plain"] .about-picture::after {
+  position: absolute;
+  inset: 0;
+  background:
+    conic-gradient(rgb(0 0 0 / 20%) 25%, rgb(170 170 170 / 20%) 0 50%, rgb(85 85 85 / 20%) 0 75%, rgb(255 255 255 / 20%) 0) 0 0 / 4px 4px,
+    conic-gradient(#000000 25%, #aaaaaa 0 50%, #555555 0 75%, #ffffff 0) 0 0 / 2px 2px;
+  content: "";
+  content: "" / "";
+  opacity: 0.5;
+}
+
+html[data-skin="plain"] .about-links {
+  margin: 0;
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+
+html[data-skin="plain"] .about-link {
+  line-height: 1.75rem;
+}
+
+/* 10. 404, error page, loading and error states */
+
+html[data-skin="plain"] .page--not-found .page-title::before {
+  content: "404 ";
+  content: "404 " / "";
+}
+
+html[data-skin="plain"] .page--not-found .page-head::after {
+  height: auto;
+  margin: 1em 0;
+  border: 0;
+  content: "The requested document does not exist on this server.";
+  content: "The requested document does not exist on this server." / "";
+}
+
+html[data-skin="plain"] .page--error .page-head::after {
+  content: none;
+}
+
+html[data-skin="plain"] .site[data-page="not-found"][data-build-date]::after,
+html[data-skin="plain"] .site[data-page="error"][data-build-date]::after {
+  content: "Hypertext server at dslama.net, port 80";
+  content: "Hypertext server at dslama.net, port 80" / "";
+}
+
+html[data-skin="plain"] .page-status--error {
+  font-weight: bold;
+}
+
+html[data-skin="plain"] .page-status-detail {
+  display: block;
+  margin-top: 0.5em;
+  font-family: var(--s-mono);
+  font-size: 0.875em;
+  font-weight: normal;
+}
+
+html[data-skin="plain"] .page[data-state="loading"] .ornament--status {
+  display: inline;
+}
+
+html[data-skin="plain"] .page[data-state="loading"] .ornament--status::before {
+  content: "...";
+  content: "..." / "";
+}
+
+/* The line that said what the browser was doing */
+html[data-skin="plain"] .site-busy {
+  position: fixed;
+  bottom: var(--s-foot-height);
+  left: 0;
+  z-index: 5;
+  padding: 0.125rem 0.75rem;
+  background: var(--s-bar);
+  border: 2px solid;
+  border-color: var(--s-light) var(--s-dark) var(--s-dark) var(--s-light);
+  font-family: var(--s-sans);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+html[data-skin="plain"] .ornament--busy {
+  display: block;
+}
+
+html[data-skin="plain"] .ornament--busy::before {
+  content: "Transferring data...";
+  content: "Transferring data..." / "";
+}
+
+/* 11. A narrow phone: less room in the menus, and then a row for the name */
+
+@media (max-width: 24em) {
+  html[data-skin="plain"] .site-nav-link {
+    padding: 0 0.25rem;
+  }
+}
+
+@media (max-width: 22.49em) {
+  html[data-skin="plain"] {
+    --s-head-height: 5rem;
+  }
+
+  html[data-skin="plain"] .site-nav {
+    width: 100%;
+  }
+}
+
+/* The logout button needs that row too. */
+@media (max-width: 30em) {
+  html[data-skin="plain"]:has(.site-logout) {
+    --s-head-height: 5rem;
+  }
+}
+
+/* 12. From 40em: wider indents and buttons */
+
+@media (min-width: 40em) {
+  html[data-skin="plain"] {
+    --s-indent: 1.5rem;
+  }
+
+  html[data-skin="plain"] .items {
+    padding-left: 2rem;
+  }
+
+  html[data-skin="plain"] .page--readings .items {
+    padding-left: 2.25rem;
+  }
+
+  html[data-skin="plain"] .item-quote {
+    margin-right: 1.5rem;
+    margin-left: calc(var(--s-indent) + 1.5rem);
+  }
+
+  html[data-skin="plain"] .site-nav-link,
+  html[data-skin="plain"] .skin-picker-button,
+  html[data-skin="plain"] .skin-picker-step {
+    padding: 0 0.75rem;
+  }
+
+  html[data-skin="plain"] .skin-picker-step--previous::before {
+    content: "Previous";
+    content: "Previous" / "";
+  }
+}
+
+/*
+ * 13. The window, if the screen is wide and high enough. A phone on its side is
+ * at most about 440px high, and a tablet on its side is 650px or more.
+ *
+ * No part of the window floats over the page. The head paints the strip of
+ * desktop above the window, the top edge and the title bar, the foot paints the
+ * bottom edge and the strip below it, and the site paints the two sides. A fixed
+ * frame is some frames late on a phone or a tablet, and the page shows next to
+ * it.
+ */
+
+@media (min-width: 50em) and (min-height: 40em) {
+  html[data-skin="plain"] {
+    --s-window: 47rem;
+    --s-gap: 0.75rem;
+    --s-side: 2.25rem;
+    --s-head-height: 10rem;
+    --s-foot-height: 4.5rem;
+
+    /* The edges of the window, 8px wide, with the bars between them */
+    --s-edges: linear-gradient(
+      to right,
+      var(--s-frame-light) 2px,
+      var(--s-frame) 2px 7px,
+      var(--s-frame-dark) 7px 8px,
+      var(--s-bar) 8px calc(100% - 8px),
+      var(--s-frame-light) calc(100% - 8px) calc(100% - 7px),
+      var(--s-frame) calc(100% - 7px) calc(100% - 2px),
+      var(--s-frame-dark) calc(100% - 2px)
+    );
+    /* The cuts that mark the corners of the frame */
+    --s-cut-x: linear-gradient(to right, var(--s-frame-dark) 1px, var(--s-frame-light) 1px);
+    --s-cut-y: linear-gradient(to bottom, var(--s-frame-dark) 1px, var(--s-frame-light) 1px);
+
+    background: var(--s-desk);
+    scrollbar-color: var(--s-bar) var(--s-desk);
+  }
+
+  html[data-skin="plain"] body {
+    background: var(--s-desk);
+  }
+
+  html[data-skin="plain"] .site {
+    width: min(var(--s-window), 100%);
+    margin: 0 auto;
+    background:
+      linear-gradient(
+          to right,
+          var(--s-dark) 2px,
+          var(--s-ground) 2px calc(100% - 2px),
+          var(--s-light) calc(100% - 2px)
+        )
+        14px 0 / calc(100% - 28px) 100% no-repeat,
+      var(--s-edges);
+  }
+
+  html[data-skin="plain"] .site-head {
+    display: grid;
+    grid-template-rows: 1.75rem auto 1.75rem 1.75rem;
+    grid-template-columns: auto auto minmax(0, 1fr) 5rem;
+    gap: 0.25rem 0.5rem;
+    padding: calc(var(--s-gap) + 8px) 14px 0.625rem;
+    background:
+      linear-gradient(var(--s-dark), var(--s-dark)) 14px 100% / calc(100% - 28px) 2px no-repeat,
+      var(--s-cut-x) 2rem calc(var(--s-gap) + 1px) / 2px 7px no-repeat,
+      var(--s-cut-x) calc(100% - 2rem) calc(var(--s-gap) + 1px) / 2px 7px no-repeat,
+      var(--s-cut-y) 1px calc(var(--s-gap) + 2rem) / 7px 2px no-repeat,
+      var(--s-cut-y) calc(100% - 1px) calc(var(--s-gap) + 2rem) / 7px 2px no-repeat,
+      linear-gradient(
+        var(--s-desk) var(--s-gap),
+        var(--s-frame-light) var(--s-gap) calc(var(--s-gap) + 2px),
+        var(--s-frame) calc(var(--s-gap) + 2px) calc(var(--s-gap) + 7px),
+        transparent calc(var(--s-gap) + 7px)
+      ),
+      var(--s-edges);
+    border: 0;
+    box-shadow: 0 -4rem var(--s-desk);
+  }
+
+  /* The title bar */
+  html[data-skin="plain"] .site-head::before {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    align-self: stretch;
+    margin: 0 -6px;
+    background: var(--s-frame);
+    border: 2px solid;
+    border-color: var(--s-frame-light) var(--s-frame-dark) var(--s-frame-dark) var(--s-frame-light);
+    color: #ffffff;
+    content: "Document View";
+    content: "Document View" / "";
+    line-height: calc(1.75rem - 4px);
+    text-align: center;
+  }
+
+  html[data-skin="plain"] .site-title,
+  html[data-skin="plain"] .site-logout,
+  html[data-skin="plain"] .site-nav {
+    grid-row: 2;
+  }
+
+  html[data-skin="plain"] .site-nav {
+    grid-column: 3 / -1;
+  }
+
+  /* The two fields. The ornament has the labels and the title, and the head has
+     the address. */
+  html[data-skin="plain"] .ornament--head {
+    display: contents;
+  }
+
+  html[data-skin="plain"] .ornament--head::before {
+    grid-row: 3 / 5;
+    grid-column: 1;
+    content: "Document Title:\A Document URL:";
+    content: "Document Title:\A Document URL:" / "";
+    line-height: 2rem;
+    white-space: pre;
+  }
+
+  html[data-skin="plain"] .ornament--head::after,
+  html[data-skin="plain"] .site-head::after {
+    grid-row: 3;
+    grid-column: 2 / 4;
+    align-self: stretch;
+    padding: 0 0.5rem;
+    overflow: hidden;
+    border: 2px solid;
+    border-color: var(--s-dark) var(--s-light) var(--s-light) var(--s-dark);
+    font-family: var(--s-mono);
+    font-weight: normal;
+    line-height: calc(1.75rem - 4px);
+    white-space: pre;
+  }
+
+  html[data-skin="plain"] .ornament--head::after {
+    content: attr(data-title) "'s home page";
+    content: attr(data-title) "'s home page" / "";
+  }
+
+  html[data-skin="plain"] .site-head::after {
+    grid-row: 4;
+    content: "http://dslama.net/";
+    content: "http://dslama.net/" / "";
+  }
+
+  html[data-skin="plain"] .site[data-page="posts"] .ornament--head::after {
+    content: attr(data-title) ": posts";
+    content: attr(data-title) ": posts" / "";
+  }
+
+  html[data-skin="plain"] .site[data-page="posts"] .site-head::after {
+    content: "http://dslama.net/posts";
+    content: "http://dslama.net/posts" / "";
+  }
+
+  html[data-skin="plain"] .site[data-page="projects"] .ornament--head::after {
+    content: attr(data-title) ": projects";
+    content: attr(data-title) ": projects" / "";
+  }
+
+  html[data-skin="plain"] .site[data-page="projects"] .site-head::after {
+    content: "http://dslama.net/projects";
+    content: "http://dslama.net/projects" / "";
+  }
+
+  html[data-skin="plain"] .site[data-page="readings"] .ornament--head::after {
+    content: attr(data-title) ": readings";
+    content: attr(data-title) ": readings" / "";
+  }
+
+  html[data-skin="plain"] .site[data-page="readings"] .site-head::after {
+    content: "http://dslama.net/readings";
+    content: "http://dslama.net/readings" / "";
+  }
+
+  html[data-skin="plain"] .site[data-page="not-found"] .ornament--head::after {
+    content: "404 Not Found";
+    content: "404 Not Found" / "";
+  }
+
+  html[data-skin="plain"] .site[data-page="error"] .ornament--head::after {
+    content: "Server Error";
+    content: "Server Error" / "";
+  }
+
+  /* The address that failed is not in the page. */
+  html[data-skin="plain"] .site[data-page="not-found"] .site-head::after,
+  html[data-skin="plain"] .site[data-page="error"] .site-head::after {
+    content: "http://dslama.net/...";
+    content: "http://dslama.net/..." / "";
+  }
+
+  /* Two machines and the wire between them. A packet runs over the wire while
+     the browser loads a page. */
+  html[data-skin="plain"] .site-nav::before,
+  html[data-skin="plain"] .site-nav::after {
+    position: absolute;
+    right: 14px;
+    bottom: 0.625rem;
+    width: 5rem;
+    height: 3.75rem;
+    content: "";
+    content: "" / "";
+  }
+
+  html[data-skin="plain"] .site-nav::before {
+    background:
+      linear-gradient(#9fe0b0, #9fe0b0) 0.625rem 1.25rem / 0.875rem 0.625rem no-repeat,
+      linear-gradient(#9fe0b0, #9fe0b0) calc(100% - 0.625rem) 1.25rem / 0.875rem 0.625rem no-repeat,
+      linear-gradient(var(--s-bar), var(--s-bar)) 0.5rem 1.125rem / 1.125rem 0.875rem no-repeat,
+      linear-gradient(var(--s-bar), var(--s-bar)) calc(100% - 0.5rem) 1.125rem / 1.125rem 0.875rem no-repeat,
+      linear-gradient(var(--s-bar), var(--s-bar)) 0.375rem 2.125rem / 1.375rem 0.25rem no-repeat,
+      linear-gradient(var(--s-bar), var(--s-bar)) calc(100% - 0.375rem) 2.125rem / 1.375rem 0.25rem no-repeat,
+      linear-gradient(var(--s-frame-light), var(--s-frame-light)) 50% 2.1875rem / 2rem 2px no-repeat,
+      var(--s-frame-dark);
+    border: 2px solid;
+    border-color: var(--s-dark) var(--s-light) var(--s-light) var(--s-dark);
+  }
+
+  html[data-skin="plain"] .site-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--s-foot-height);
+  }
+
+  html[data-skin="plain"] .site-foot,
+  html[data-skin="plain"] .site-foot:has(.skin-picker-button) {
+    padding: 0.5rem 14px calc(var(--s-gap) + 8px + 0.375rem);
+    background:
+      linear-gradient(var(--s-light), var(--s-light)) 14px 0 / calc(100% - 28px) 2px no-repeat,
+      var(--s-cut-x) 2rem calc(100% - var(--s-gap) - 1px) / 2px 7px no-repeat,
+      var(--s-cut-x) calc(100% - 2rem) calc(100% - var(--s-gap) - 1px) / 2px 7px no-repeat,
+      linear-gradient(
+        to top,
+        var(--s-desk) var(--s-gap),
+        var(--s-frame-dark) var(--s-gap) calc(var(--s-gap) + 2px),
+        var(--s-frame) calc(var(--s-gap) + 2px) calc(var(--s-gap) + 7px),
+        var(--s-frame-light) calc(var(--s-gap) + 7px) calc(var(--s-gap) + 8px),
+        transparent calc(var(--s-gap) + 8px)
+      ),
+      var(--s-edges);
+    border: 0;
+    box-shadow: 0 4rem var(--s-desk);
+  }
+
+  /* What the browser is doing. It is at the right, and the buttons come first. */
+  html[data-skin="plain"] .ornament--foot {
+    display: block;
+    order: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: normal;
+    white-space: nowrap;
+  }
+
+  html[data-skin="plain"] .ornament--foot::before {
+    content: "Document: Done.";
+    content: "Document: Done." / "";
+  }
+
+  html[data-skin="plain"] .site:has(.site-busy) .ornament--foot::before {
+    content: "Transferring data...";
+    content: "Transferring data..." / "";
+  }
+
+  html[data-skin="plain"] .site-busy {
+    padding: 0;
+    border: 0;
+  }
+
+  html[data-skin="plain"] .ornament--busy {
+    display: none;
+  }
+}
+
+@media (min-width: 64em) and (min-height: 40em) {
+  html[data-skin="plain"] {
+    --s-window: 50rem;
+  }
+}
+
+/* 14. Motion: the packet, for a moment after the page is there and as long as a
+   page loads. Without motion, there is no packet. */
+
+@media (min-width: 50em) and (min-height: 40em) and (prefers-reduced-motion: no-preference) {
+  html[data-skin="plain"] .site-nav::after {
+    right: calc(14px + 3rem);
+    bottom: calc(0.625rem + 1.3125rem);
+    width: 0.5rem;
+    height: 0.375rem;
+    background: #ffffff;
+    opacity: 0;
+    animation: plain-packet 0.8s steps(8, end) 2;
+  }
+
+  html[data-skin="plain"] .site:has(.site-busy) .site-nav::after,
+  html[data-skin="plain"] .site:has(.page[data-state="loading"]) .site-nav::after {
+    animation: plain-packet-busy 0.8s steps(8, end) infinite;
+  }
+}
+
+@keyframes plain-packet {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(1.5rem);
+  }
+}
+
+@keyframes plain-packet-busy {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(1.5rem);
+  }
+}
+
+/* 15. Visitors with colors of their own */
+
+@media (forced-colors: active) {
+  html[data-skin="plain"] .site-nav-link[aria-current="page"],
+  html[data-skin="plain"] .skin-picker-link[aria-current="true"] {
+    text-decoration: underline;
+  }
+
+  html[data-skin="plain"] .about-picture {
+    forced-color-adjust: none;
+  }
+}

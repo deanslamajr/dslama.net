@@ -1,0 +1,20 @@
+{
+  "contract": 1,
+  "id": "freehost",
+  "name": "Free-host homepage",
+  "era": "Homepage era",
+  "year": 1997,
+  "modes": ["light", "dark"],
+  "looks": ["night sky", "clouds"],
+  "status": "draft",
+  "fonts": [
+    {
+      "family": "freehost-comic",
+      "file": "assets/comic-neue-bold.woff2",
+      "weight": "700",
+      "style": "normal",
+      "license": "OFL-1.1"
+    }
+  ],
+  "notes": "A personal homepage on a free host in the late 1990s. A menu in its own frame, a tiled wallpaper, beveled tables, a scrolling welcome line, a counter and a web ring. Some pages are never finished. Every part was made by hand, and it shows. The switch in the menu changes the night sky for clouds."
+}

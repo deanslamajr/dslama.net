@@ -1,16 +1,22 @@
 import { NextPage } from 'next';
 import Router from 'next/router';
-import { Box, Button, Text } from 'grommet';
+import { Box, Button, Main, Text } from 'grommet';
 import { Form as FinalForm } from 'react-final-form';
+import styled from 'styled-components';
 
-import { Header } from './header';
 import { SeoHead } from './SeoHead';
-import { Container } from './About.styles';
 import { initialLoginValues, LoginFields, useLogin } from './LoginForm';
 import {
   useFetchViewerQuery,
   useLogoutMutation,
 } from '../graphql/generated/ops';
+
+const Heading = styled.h1`
+  margin: 3rem 2rem 2rem;
+  font-size: 1.1rem;
+  font-weight: normal;
+  text-align: center;
+`;
 
 export const LoginPage: NextPage = () => {
   const { data: viewerData } = useFetchViewerQuery({
@@ -30,8 +36,8 @@ export const LoginPage: NextPage = () => {
         path="/login"
         noIndex
       />
-      <Container>
-        <Header summary="login" />
+      <Main align="center">
+        <Heading>login</Heading>
         {viewerData?.viewer ? (
           <Box gap="medium" align="center">
             <Text>Logged in as {viewerData.viewer.username}.</Text>
@@ -56,7 +62,7 @@ export const LoginPage: NextPage = () => {
             )}
           />
         )}
-      </Container>
+      </Main>
     </>
   );
 };

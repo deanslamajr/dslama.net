@@ -22,14 +22,16 @@ You need Node 22.23.4 (see `.nvmrc`), nvm, and Docker.
 | Dev server with codegen and typecheck in watch mode | `npm run dev` |
 | Dev server with the Node inspector on port 9229 | `npm run dev:debug` |
 | Generate GraphQL types and hooks | `npm run codegen` |
+| Check the skins and copy them to `public/`, drafts included | `npm run skins:build` |
 | Lint | `npm run lint` |
 | Lint and fix | `npm run lint:fix` |
 | Typecheck (run `npm run codegen` first) | `npm run typecheck` |
 | Unit and component tests | `npm test` |
 | Integration tests against the local Postgres | `npm run test:integration` |
-| Production build | `npm run build` |
+| Production build, without draft skins | `npm run build` |
 | Check the built pages against the Content Security Policy | `npm run check:csp` |
 | Start the built server against the test database and check that pages hold data | `npm run smoke:server` |
+| Screenshot and accessibility tests of the skins, in Docker (makes its own build) | `npm run test:skins` |
 | Serve the production build on port 8080 | `npm start` |
 | Prisma Studio on port 5555 | `npm run studio` |
 | Drop the local database and replay all migrations | `npm run migrate` |
@@ -38,9 +40,72 @@ You need Node 22.23.4 (see `.nvmrc`), nvm, and Docker.
 
 `npm run migrate` deletes all data. If `DATABASE_URL_LOCAL_USE_ONLY` does not point at the local database on port 5433, it refuses to run.
 
+## Skin tests
+
+`npm run test:skins` (`scripts/test-skins.js`) takes screenshots of the four pages and the 404 page, at 1280 and 390 pixels wide and at most 3000 pixels high, in each mode that a skin declares. It compares them with the references in `test/skins/screenshots/<skin>/<mode>/`, and it runs axe on each page at 1280. `npm run test:skins -- <skin-id>` tests one skin. The command first makes a production build with the draft skins and the skin picker, and that build replaces the one in `.next`. It then empties `dslama_test`, seeds it with `test/fixtures/live-content.json`, starts a copy of the build on port 8082, and runs Playwright in the official Docker image of the pinned `@playwright/test` version, so fonts render the same on every machine. The command takes no lock. If several agents share the machine, wrap it in the machine's browser lock and the database lock.
+
+The suite reads `id`, `modes`, and `status` from each `skins/*/skin.json`. A `frozen` skin fails on a screenshot difference, on a page that shows another skin or mode, and on a serious or critical axe violation. A `draft` skin never fails, and the run only lists its findings. The `house` skin is frozen, because it is the default look of the site.
+
+The suite also checks the header bar, the footer bar and the skin picker on `/readings` (`test/skins/bars.spec.ts`): the controls stay on screen, the focus is never under a bar, and the panel opens inside the screen. `npm run test:skins -- --bars [skin-id]` runs only these checks, which leave screenshots in `test/skins/results/bars/`. After a change of a `skin.css` only, skip the build: `SKIN_DRAFTS=1 npm run skins:build && node scripts/test-skins.js --bars [skin-id]`.
+
+While `skins/` holds no skin, the suite tests the plain site as `reference-today`, whose axe violations are only listed. The HTML report, the difference images, and the axe results are in `test/skins/results/` (gitignored).
+
+To update the references after an intended change, run `npm run test:skins -- --update [skin-id]`, look at the changed images, and commit them. In a screenshot of a long page, the footer bar is at the bottom of the first screen, not at the end of the image. `node scripts/compare-skin-screenshots.js <skinA> <skinB>` compares the references of two skins and writes difference images to `test/skins/results/diff/`.
+
+`test/skins/remote-image.png` replaces every image from another host, and the browser clock is fixed, so a run does not depend on the network or the date. The build for the tests sets `NEXT_PUBLIC_BUILD_DATE=2026-01-01`, because a skin can show the day of the build.
+
 ## Night mode
 
-The site follows the system light or dark setting. The sun or moon button in the navbar switches the mode and stores the choice in the browser. The server always renders light, so a visitor in dark mode sees the light page for a moment before it switches.
+The site follows the system light or dark setting. The mode button in the navbar switches the mode and stores the choice in the browser. A small script sets the mode before the first paint, so a visitor in dark mode does not see the light page first. If a skin has only one mode, the page shows that mode and no button.
+
+## Skins
+
+A skin is a stylesheet for the whole site. `skins/CONTRACT.md` describes the markup that a skin can use. Open a page with `?skin=<id>` to select a skin. The browser stores the choice.
+
+To add a skin:
+
+1. Create the folder `skins/<id>/` with `skin.json` and `skin.css`. Put fonts and images in `skins/<id>/assets/`. The folder name and the `id` in `skin.json` must be the same.
+2. Run `npm run skins:build`. It checks each `skin.json` and stops with a message if a file is wrong.
+3. Run `npm run dev` and open `/?skin=<id>`.
+
+`npm run skins:build` copies the skins to `public/skins/`. It also writes `public/skin-boot.js` and `src/generated/skins.json`. Git ignores all three. The `dev`, `dev:debug`, `build`, `typecheck`, `test` and `test:skins` scripts run it first. If you change a skin while the dev server runs, run `npm run skins:build` again and reload the page.
+
+`skin-boot.js` runs before the first paint. It takes the skin from `?skin=`, then from the stored choice, and then uses the `house` skin. If the site does not have the stored skin, the script removes that choice. Without JavaScript, the page shows the `house` skin.
+
+### Draft skins and production
+
+A skin has the status `draft` or `frozen` in its `skin.json`. A production build holds only the frozen skins and the default skin (`house`). The files of a draft are not in the build, and `?skin=<draft>` shows the `house` skin.
+
+| Command | Draft skins |
+|---|---|
+| `npm run dev`, `npm run dev:debug`, `npm run skins:build` | Yes |
+| `npm run build` | No |
+| `SKIN_DRAFTS=1 npm run build` | Yes |
+| `npm run test:skins` | Yes |
+
+`npm run typecheck` and `npm test` also write the drafts to `public/`. To serve a production build with `npm start`, run `npm run build` last.
+
+### Skin picker
+
+The footer bar can show a skin picker: a button with the name of the skin, a panel that lists the skins by era, and buttons for the previous, the next and a random skin. It offers only the skins that the build holds. While the picker is off, the footer is not a bar and stays at the end of the page. It is off by default. To turn it on, set `NEXT_PUBLIC_SKIN_PICKER=1` in `.env` or in the command, for `npm run build` or `npm run dev`.
+
+### Skin flags in the production image
+
+The build reads `SKIN_DRAFTS` and `NEXT_PUBLIC_SKIN_PICKER`. The running server does not, so a variable on the server changes nothing.
+
+The production image runs its own `npm run build` and does not get `.env`. It uses a flag only if the image build passes it to that command, as a build argument. The Dockerfile is outside this repository, and today it passes neither flag. A flag in the shell that runs `npm run publish:*` changes only the local build.
+
+With neither flag, a production build has no picker. While every other skin is a draft, it serves only the `house` skin.
+
+### Build date
+
+Each page carries the day of the build, which a skin can show (`skins/CONTRACT.md`, section 7.5). `next.config.js` sets it to the current day in UTC. To use another day, set `NEXT_PUBLIC_BUILD_DATE=YYYY-MM-DD` in the command, for `npm run build` or `npm run dev`.
+
+### Skin lab
+
+`npm run dev`, then open `/skin-lab?skin=<id>`. The lab shows the four pages and the 404 page of one skin in frames that are 1280 px wide (scaled to fit) and 390 px wide. A production build answers 404 for `/skin-lab`.
+
+The frames load the real routes with `?skin=<id>`, and the boot script stores that choice. So the skin that you view in the lab becomes your own choice on that dev server, until you choose another. The light and dark switch, which shows only for a skin with both modes, stores the mode in the same way as the toggle on the site.
 
 ## Edit mode
 

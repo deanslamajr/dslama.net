@@ -1,0 +1,1500 @@
+/*
+ * Neubrutalism, about 2019. A flat loud ground, raw blocks with thick black
+ * outlines, hard shadows without blur, and one heavy typeface. Every control is
+ * a sticker: it lifts on hover and goes down into its own shadow on press.
+ *
+ * 1 Font, 2 Tokens, 3 Shell, 4 Press, 5 Head, 6 Ticker, 7 Page head, 8 About,
+ * 9 Cards, 10 Item text, 11 Errors and states, 12 Footer, 13 Panel, 14 Wide,
+ * 15 Narrow, 16 Motion
+ */
+
+/* ---------- 1. Font ---------- */
+
+@font-face {
+  font-family: "brutal-black";
+  src: url("assets/archivo-black.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- 2. Tokens ---------- */
+
+/* Black on each of these colors has a contrast of 9 or more. */
+html[data-skin="brutal"] {
+  --s-ground: #ffd93b;
+  --s-pink: #ff8ad8;
+  --s-sky: #7cd9ff;
+  --s-lime: #a4f04a;
+  --s-orange: #ff9a3d;
+  --s-plum: #c3a6ff;
+  --s-card: #ffffff;
+  --s-paper: #fff6d1;
+  --s-ink: #000000;
+  --s-focus: #1a22ff;
+  --s-other: #5b3df5;
+  --s-heavy: "brutal-black", "Arial Black", "Helvetica Neue", "Segoe UI Black", "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+  --s-mono: Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* The heights of the two bars as they stay on screen. */
+  --s-head-height: 3.5rem;
+  --s-foot-height: 3.125rem;
+  background: var(--s-ground);
+  color-scheme: light;
+}
+
+html[data-skin="brutal"][data-look="alternate"] {
+  --s-ground: #5b3df5;
+  --s-plum: #ffe14a;
+  --s-paper: #efeaff;
+  --s-other: #ffd93b;
+}
+
+html[data-skin="brutal"] body {
+  background: var(--s-ground);
+}
+
+/* ---------- 3. Shell ---------- */
+
+html[data-skin="brutal"] .site {
+  --s-b: 3px solid var(--s-ink);
+  --s-drop: 6px;
+  --s-page: var(--s-pink);
+  --s-word: "about";
+  /* With very large text, the width of the screen limits the two bars. */
+  --s-key: min(2.125rem, 11vw);
+  --s-key-text: min(0.875rem, 4.6vw);
+  --s-side: max(min(1rem, 4.2vw), calc((100% - 74rem) / 2));
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", "DejaVu Sans", sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--s-ink);
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+html[data-skin="brutal"] .site[data-page="posts"] {
+  --s-page: var(--s-sky);
+  --s-word: "posts";
+}
+
+html[data-skin="brutal"] .site[data-page="projects"] {
+  --s-page: var(--s-lime);
+  --s-word: "projects";
+}
+
+html[data-skin="brutal"] .site[data-page="readings"] {
+  --s-page: var(--s-orange);
+  --s-word: "readings";
+}
+
+html[data-skin="brutal"] .site[data-page="not-found"] {
+  --s-word: "404";
+}
+
+html[data-skin="brutal"] .site[data-page="error"] {
+  --s-word: "error";
+}
+
+html[data-skin="brutal"] .site a {
+  color: var(--s-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.15em;
+}
+
+html[data-skin="brutal"] .item-text a:hover,
+html[data-skin="brutal"] .about-bio a:hover {
+  background: var(--s-ink);
+  color: var(--s-card);
+  text-decoration: none;
+}
+
+html[data-skin="brutal"] .site a:focus-visible,
+html[data-skin="brutal"] .site button:focus-visible {
+  outline: 4px solid var(--s-focus);
+  outline-offset: 2px;
+}
+
+/* On the violet ground the blue line is too dark, on a card it is right. */
+html[data-skin="brutal"][data-look="alternate"] .site-head,
+html[data-skin="brutal"][data-look="alternate"] .skin-picker,
+html[data-skin="brutal"][data-look="alternate"] .about-links,
+html[data-skin="brutal"][data-look="alternate"] .page-action {
+  --s-focus: #ffffff;
+}
+
+html[data-skin="brutal"][data-look="alternate"] .skin-picker-panel {
+  --s-focus: #1a22ff;
+}
+
+html[data-skin="brutal"] .site .skip-link:focus {
+  border: var(--s-b);
+  background: var(--s-card);
+  font-weight: 700;
+  outline-offset: -8px;
+}
+
+/* ---------- 4. Press ---------- */
+
+/* --s-lift is the length of the hard shadow of a control. */
+html[data-skin="brutal"] .site-title,
+html[data-skin="brutal"] .site-logout,
+html[data-skin="brutal"] .mode-toggle,
+html[data-skin="brutal"] .site .site-nav-link,
+html[data-skin="brutal"] .site .page .link,
+html[data-skin="brutal"] .skin-picker-button,
+html[data-skin="brutal"] .skin-picker-step,
+html[data-skin="brutal"] .site .skin-picker-link,
+html[data-skin="brutal"] .page-keys-switch {
+  --s-lift: 3px;
+  position: relative;
+  border: var(--s-b);
+  border-radius: 0;
+  box-shadow: var(--s-lift) var(--s-lift) 0 0 var(--s-ink);
+  font-family: var(--s-heavy);
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A control that lifts must not slip away from under the pointer. */
+html[data-skin="brutal"] .site-title::before,
+html[data-skin="brutal"] .site-nav-link::before,
+html[data-skin="brutal"] .page .link::before,
+html[data-skin="brutal"] .skin-picker-step::before,
+html[data-skin="brutal"] .skin-picker-link::before {
+  content: "";
+  position: absolute;
+  inset: -3px -6px -6px -3px;
+}
+
+@media (hover: hover) {
+  html[data-skin="brutal"] .site-title:hover,
+  html[data-skin="brutal"] .site-logout:hover,
+  html[data-skin="brutal"] .mode-toggle:hover,
+  html[data-skin="brutal"] .site .site-nav-link:not([aria-current]):hover,
+  html[data-skin="brutal"] .site .page .link:hover,
+  html[data-skin="brutal"] .skin-picker-button:hover,
+  html[data-skin="brutal"] .skin-picker-step:hover,
+  html[data-skin="brutal"] .site .skin-picker-link:not([aria-current]):hover,
+  html[data-skin="brutal"] .page-keys-switch:hover {
+    translate: -2px -2px;
+    box-shadow: calc(var(--s-lift) + 2px) calc(var(--s-lift) + 2px) 0 0 var(--s-ink);
+  }
+
+  html[data-skin="brutal"] .item:has(.item-link:hover) {
+    translate: -3px -3px;
+    box-shadow: calc(var(--s-drop) + 4px) calc(var(--s-drop) + 4px) 0 0 var(--s-ink);
+  }
+}
+
+html[data-skin="brutal"] .site .site-title:active,
+html[data-skin="brutal"] .site .site-logout:active,
+html[data-skin="brutal"] .site .mode-toggle:active,
+html[data-skin="brutal"] .site .site-nav-link:not([aria-current]):active,
+html[data-skin="brutal"] .site .page .link:active,
+html[data-skin="brutal"] .site .skin-picker-button:active,
+html[data-skin="brutal"] .site .skin-picker-step:active,
+html[data-skin="brutal"] .site .skin-picker-link:not([aria-current]):active,
+html[data-skin="brutal"] .site .page-keys-switch:active {
+  translate: var(--s-lift) var(--s-lift);
+  box-shadow: 0 0 0 0 var(--s-ink);
+}
+
+html[data-skin="brutal"] .site .item:has(.item-link:active) {
+  translate: var(--s-drop) var(--s-drop);
+  box-shadow: 0 0 0 0 var(--s-ink);
+}
+
+/* ---------- 5. Head ---------- */
+
+/* The row of the name scrolls away, and the row of the pages stays. */
+html[data-skin="brutal"] .site-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title logout" "nav toggle";
+  align-items: center;
+  column-gap: 0.5rem;
+  order: -2;
+  top: -4.25rem;
+  padding: 0 var(--s-side);
+  border-bottom: var(--s-b);
+  background: var(--s-ground);
+  backdrop-filter: none;
+}
+
+/* Back in view for the keyboard. */
+html[data-skin="brutal"] .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+  top: 0;
+}
+
+/* The heights here add up to the negative top of the head. */
+html[data-skin="brutal"] .site-title {
+  --s-lift: 5px;
+  grid-area: title;
+  justify-self: start;
+  height: 2.875rem;
+  margin: 0.875rem 0 0.5rem;
+  padding: 0 0.875rem;
+  background: var(--s-plum);
+  font-size: min(1.625rem, 10vw);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  rotate: -2deg;
+}
+
+html[data-skin="brutal"] .site-logout {
+  grid-area: 1 / 1 / 2 / -1;
+  justify-self: end;
+  margin-right: 3px;
+  height: 2.125rem;
+  padding: 0 0.625rem;
+  background: var(--s-card);
+  font-size: 0.875rem;
+}
+
+/* The button shows the ground that a press brings. */
+html[data-skin="brutal"] .mode-toggle {
+  display: block;
+  grid-area: toggle;
+  width: var(--s-key);
+  height: var(--s-key);
+  margin-right: 3px;
+  padding: 0;
+  background: var(--s-other);
+}
+
+html[data-skin="brutal"] .mode-toggle-icon {
+  position: absolute;
+  inset: 0;
+  background: var(--s-card);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+html[data-skin="brutal"] .mode-toggle-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--s-ink);
+  clip-path: polygon(calc(100% - 3px) 0, 100% 0, 0 100%, 0 calc(100% - 3px));
+}
+
+html[data-skin="brutal"] .mode-toggle-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+html[data-skin="brutal"] .site-nav {
+  grid-area: nav;
+  min-width: 0;
+}
+
+html[data-skin="brutal"] .site-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.5rem;
+  margin: 0;
+  padding: 0.3125rem 3px 0.5rem 0;
+  list-style: none;
+}
+
+html[data-skin="brutal"] .site-nav-item {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+html[data-skin="brutal"] .site .site-nav-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--s-key);
+  padding: 0 0.25rem;
+  background: var(--s-pink);
+  font-size: var(--s-key-text);
+  line-height: 1;
+}
+
+html[data-skin="brutal"] .site .site-nav-link[data-page="posts"] {
+  background: var(--s-sky);
+}
+
+html[data-skin="brutal"] .site .site-nav-link[data-page="projects"] {
+  background: var(--s-lime);
+}
+
+html[data-skin="brutal"] .site .site-nav-link[data-page="readings"] {
+  background: var(--s-orange);
+}
+
+/* The current page is pressed in. */
+html[data-skin="brutal"] .site .site-nav-link[aria-current="page"] {
+  translate: 2px 2px;
+  background: var(--s-ink);
+  box-shadow: none;
+  color: var(--s-card);
+}
+
+/* ---------- 6. Ticker ---------- */
+
+html[data-skin="brutal"] .ornament--site-top {
+  display: flex;
+  flex: none;
+  order: -1;
+  overflow: hidden;
+  border-bottom: var(--s-b);
+  background: var(--s-ink);
+  color: var(--s-page);
+  font-family: var(--s-heavy);
+  font-size: 1rem;
+  line-height: 2.125rem;
+  white-space: pre;
+}
+
+/* Two equal halves. Each is wider than any screen, so the loop has no gap. */
+html[data-skin="brutal"] .ornament--site-top::before,
+html[data-skin="brutal"] .ornament--site-top::after {
+  --s-t: " \2022  " var(--s-word) " \2022  ";
+  content: attr(data-title) var(--s-t) attr(data-title) var(--s-t) attr(data-title) var(--s-t) attr(data-title) var(--s-t) attr(data-title) var(--s-t) attr(data-title) var(--s-t) attr(data-title) var(--s-t) attr(data-title) var(--s-t) attr(data-title) var(--s-t) attr(data-title) var(--s-t) attr(data-title) var(--s-t) attr(data-title) var(--s-t) attr(data-title) var(--s-t) attr(data-title) var(--s-t) / "";
+  flex: none;
+}
+
+/* ---------- 7. Page head ---------- */
+
+html[data-skin="brutal"] .page {
+  width: 100%;
+  padding: 1.75rem var(--s-side) 3rem;
+}
+
+html[data-skin="brutal"] .page-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 0 2.75rem;
+}
+
+html[data-skin="brutal"] .page-title {
+  max-width: 100%;
+  margin: 0;
+  padding: 0.02em 0.16em 0.14em;
+  border: var(--s-b);
+  background: var(--s-page);
+  box-shadow: var(--s-drop) var(--s-drop) 0 0 var(--s-ink);
+  font-family: var(--s-heavy);
+  font-size: min(16vw, 8rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  rotate: -1deg;
+}
+
+html[data-skin="brutal"] .page-summary {
+  position: relative;
+  max-width: 34rem;
+  margin: -0.25rem 0 0 1.25rem;
+  padding: 0.625rem 0.875rem;
+  border: var(--s-b);
+  background: var(--s-card);
+  box-shadow: 4px 4px 0 0 var(--s-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ---------- 8. About ---------- */
+
+html[data-skin="brutal"] .about-picture {
+  position: relative;
+  width: min(100%, 19rem);
+  aspect-ratio: 1;
+  margin: 0 auto 2.75rem;
+  border: var(--s-b);
+  padding: 0.75rem;
+  background: var(--s-card);
+  box-shadow: 8px 8px 0 0 var(--s-ink);
+  rotate: 2deg;
+}
+
+html[data-skin="brutal"] .about-picture-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: var(--s-b);
+  object-fit: cover;
+}
+
+html[data-skin="brutal"] .about-picture::after {
+  content: "hello!" / "";
+  position: absolute;
+  left: -0.75rem;
+  bottom: -1rem;
+  padding: 0.25rem 0.875rem 0.375rem;
+  border: var(--s-b);
+  background: var(--s-lime);
+  box-shadow: 4px 4px 0 0 var(--s-ink);
+  font-family: var(--s-heavy);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  rotate: -8deg;
+}
+
+html[data-skin="brutal"] .about-links {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="brutal"] .about-link {
+  display: flex;
+}
+
+html[data-skin="brutal"] .site .page .about-link .link {
+  --s-lift: 6px;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--s-sky);
+  font-size: 1.375rem;
+  line-height: 1.1;
+}
+
+html[data-skin="brutal"] .about-link .link::after {
+  content: "";
+  flex: none;
+  width: 1.625rem;
+  height: 1.25rem;
+  background: var(--s-ink);
+  clip-path: polygon(100% 50%, 50% 0, 50% 33%, 0 33%, 0 67%, 50% 67%, 50% 100%);
+}
+
+html[data-skin="brutal"] .site .page .about-link:nth-child(3n + 2) .link {
+  background: var(--s-orange);
+}
+
+html[data-skin="brutal"] .site .page .about-link:nth-child(3n) .link {
+  background: var(--s-plum);
+}
+
+html[data-skin="brutal"] .about-bio {
+  padding: 1.25rem;
+  border: var(--s-b);
+  background: var(--s-card);
+  box-shadow: var(--s-drop) var(--s-drop) 0 0 var(--s-ink);
+  font-size: 1.1875rem;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="brutal"] .about-bio > :first-child {
+  margin-top: 0;
+}
+
+html[data-skin="brutal"] .about-bio > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-skin="brutal"] .about-bio h2,
+html[data-skin="brutal"] .about-bio h3,
+html[data-skin="brutal"] .about-bio h4 {
+  font-family: var(--s-heavy);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+html[data-skin="brutal"] .about-bio blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0.75rem 1rem;
+  border: var(--s-b);
+  background: var(--s-paper);
+}
+
+html[data-skin="brutal"] .about-bio img {
+  border: var(--s-b);
+}
+
+html[data-skin="brutal"] .about-bio table {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: normal;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+html[data-skin="brutal"] .about-bio th,
+html[data-skin="brutal"] .about-bio td {
+  padding: 0.25rem 0.5rem;
+  border: 2px solid var(--s-ink);
+}
+
+html[data-skin="brutal"] .about-bio hr {
+  border: 0;
+  border-top: var(--s-b);
+}
+
+/* ---------- 9. Cards ---------- */
+
+html[data-skin="brutal"] .items {
+  display: grid;
+  gap: 2.5rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="brutal"] .item {
+  --s-fill: var(--s-pink);
+  position: relative;
+  min-width: 0;
+  border: var(--s-b);
+  background: var(--s-card);
+  box-shadow: var(--s-drop) var(--s-drop) 0 0 var(--s-ink);
+}
+
+html[data-skin="brutal"] .item:nth-child(5n + 2) {
+  --s-fill: var(--s-lime);
+}
+
+html[data-skin="brutal"] .item:nth-child(5n + 3) {
+  --s-fill: var(--s-orange);
+}
+
+html[data-skin="brutal"] .item:nth-child(5n + 4) {
+  --s-fill: var(--s-sky);
+}
+
+html[data-skin="brutal"] .item:nth-child(5n) {
+  --s-fill: var(--s-plum);
+}
+
+html[data-skin="brutal"] .item-title {
+  margin: 0;
+  padding: 1.25rem 1rem 0.875rem;
+  border-bottom: var(--s-b);
+  background: var(--s-fill);
+  font-family: var(--s-heavy);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="brutal"] .site .item-link {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+html[data-skin="brutal"] .site .item-link:hover {
+  text-decoration-thickness: 4px;
+}
+
+html[data-skin="brutal"] .item-lede {
+  margin: 1rem 1rem 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="brutal"] .item-text {
+  margin: 1rem;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="brutal"] .item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  margin: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+html[data-skin="brutal"] .item-author,
+html[data-skin="brutal"] .item-publication {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A tag with the name of the place */
+html[data-skin="brutal"] .item-publication,
+html[data-skin="brutal"] .page--posts .item-link::after,
+html[data-skin="brutal"] .page--projects .item-link::after {
+  padding: 0.0625rem 0.625rem;
+  border: 2px solid var(--s-ink);
+  border-radius: 999px;
+  background: var(--s-card);
+}
+
+html[data-skin="brutal"] .page--posts .item-link::after,
+html[data-skin="brutal"] .page--projects .item-link::after {
+  content: attr(data-host) / "";
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", "DejaVu Sans", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-skin="brutal"] .page--projects .item-title:has(.item-link) {
+  position: relative;
+  padding-bottom: 2.875rem;
+}
+
+html[data-skin="brutal"] .page--projects .item-link::after {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.875rem;
+  max-width: calc(100% - 2rem);
+}
+
+/* The date is a sticker over the corner of the card. */
+html[data-skin="brutal"] .item-date {
+  position: absolute;
+  top: -1.0625rem;
+  right: 0.625rem;
+  padding: 0.125rem 0.5rem;
+  border: var(--s-b);
+  background: var(--s-card);
+  box-shadow: 3px 3px 0 0 var(--s-ink);
+  font-family: var(--s-heavy);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  rotate: 2deg;
+}
+
+html[data-skin="brutal"] .item:nth-child(even) .item-date {
+  rotate: -2deg;
+}
+
+html[data-skin="brutal"] .item-sep,
+html[data-skin="brutal"] .item-found {
+  display: none;
+}
+
+/* A post is a block of one raw color. */
+html[data-skin="brutal"] .page--posts .item {
+  padding-bottom: 3.25rem;
+  background: var(--s-fill);
+}
+
+html[data-skin="brutal"] .page--posts .item-title {
+  padding-bottom: 0;
+  border-bottom: 0;
+  background: none;
+}
+
+html[data-skin="brutal"] .page--posts .item-text {
+  margin: 0.75rem 1rem 0;
+}
+
+html[data-skin="brutal"] .page--posts .item-meta {
+  margin: 0;
+}
+
+html[data-skin="brutal"] .page--posts .item-link::after {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.875rem;
+  max-width: calc(100% - 2rem);
+}
+
+html[data-skin="brutal"] .page--projects .item-meta {
+  margin: 0;
+}
+
+html[data-skin="brutal"] .item-links {
+  margin: 1.25rem 1rem;
+}
+
+html[data-skin="brutal"] .site .item-links .link {
+  --s-lift: 4px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  background: var(--s-fill);
+  font-size: 1rem;
+}
+
+/* ---------- 10. Item text ---------- */
+
+html[data-skin="brutal"] .item-text p,
+html[data-skin="brutal"] .item-text pre {
+  margin: 0 0 0.875rem;
+}
+
+html[data-skin="brutal"] .item-text > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-skin="brutal"] .item-quote {
+  position: relative;
+  margin: 1.5rem 0.75rem 1rem;
+  padding: 1.375rem 0.875rem 1rem;
+  border: var(--s-b);
+  background: var(--s-paper);
+}
+
+html[data-skin="brutal"] .item-quote::before {
+  content: "\201C" / "";
+  position: absolute;
+  top: -1.125rem;
+  left: -0.625rem;
+  width: 2.25rem;
+  height: 2.125rem;
+  overflow: hidden;
+  border: var(--s-b);
+  background: var(--s-fill);
+  box-shadow: 3px 3px 0 0 var(--s-ink);
+  font-family: var(--s-heavy);
+  font-size: 3rem;
+  line-height: 3.125rem;
+  text-align: center;
+  rotate: -5deg;
+}
+
+html[data-skin="brutal"] .item-text .item-subhead {
+  margin-top: 1.25rem;
+  line-height: 1.6;
+}
+
+html[data-skin="brutal"] .item-text .item-subhead:first-child {
+  margin-top: 0;
+}
+
+html[data-skin="brutal"] .item-subhead strong {
+  padding: 0.125rem 0.5rem;
+  background: var(--s-fill);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-family: var(--s-heavy);
+  font-weight: 400;
+}
+
+html[data-skin="brutal"] .site code {
+  padding: 0.0625rem 0.3125rem;
+  background: var(--s-ink);
+  color: #b6ff5c;
+  font-family: var(--s-mono);
+  font-size: 0.875em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+html[data-skin="brutal"] .site pre {
+  padding: 0.875rem 1rem;
+  border: var(--s-b);
+  background: var(--s-ink);
+  box-shadow: 5px 5px 0 0 var(--s-fill, var(--s-page));
+  color: #b6ff5c;
+  font-family: var(--s-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="brutal"] .site pre code {
+  padding: 0;
+  font-size: inherit;
+}
+
+/* ---------- 11. Errors and states ---------- */
+
+html[data-skin="brutal"] .page--not-found .page-head,
+html[data-skin="brutal"] .page--error .page-head {
+  margin-bottom: 2rem;
+}
+
+html[data-skin="brutal"] .page--not-found .page-head::before,
+html[data-skin="brutal"] .page--error .page-head::before {
+  content: "404" / "";
+  max-width: 100%;
+  margin-bottom: 1rem;
+  padding: 0 0.08em 0.06em 0.04em;
+  border: var(--s-b);
+  background: var(--s-sky);
+  box-shadow: 8px 8px 0 0 var(--s-ink);
+  color: var(--s-card);
+  font-family: var(--s-heavy);
+  font-size: min(38vw, 17rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0.04em 0.04em 0 var(--s-ink);
+  -webkit-text-stroke: 0.045em var(--s-ink);
+  paint-order: stroke fill;
+  rotate: -2deg;
+}
+
+html[data-skin="brutal"] .page--error .page-head::before {
+  content: "oops" / "";
+  background: var(--s-orange);
+  font-size: min(28vw, 15rem);
+}
+
+html[data-skin="brutal"] .page--not-found .page-title,
+html[data-skin="brutal"] .page--error .page-title {
+  position: relative;
+  margin: -0.5rem 0 0 0.75rem;
+  background: var(--s-pink);
+  font-size: min(9vw, 3.5rem);
+  letter-spacing: -0.03em;
+  rotate: 1deg;
+}
+
+html[data-skin="brutal"] .page--error .page-summary {
+  margin-top: 1rem;
+}
+
+html[data-skin="brutal"] .page-action {
+  margin: 2rem 0;
+}
+
+html[data-skin="brutal"] .site .page-action .link {
+  --s-lift: 6px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0.5rem 1.25rem;
+  background: var(--s-lime);
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+html[data-skin="brutal"] .page-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem;
+  border: var(--s-b);
+  background: var(--s-card);
+  box-shadow: var(--s-drop) var(--s-drop) 0 0 var(--s-ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="brutal"] .page-status--error {
+  background: var(--s-orange);
+}
+
+html[data-skin="brutal"] .page .ornament--status {
+  display: block;
+  width: 10rem;
+  height: 1.25rem;
+  overflow: hidden;
+  border: var(--s-b);
+  background: var(--s-card);
+}
+
+html[data-skin="brutal"] .page .ornament--status::before {
+  content: "";
+  display: block;
+  width: 20%;
+  height: 100%;
+  background: var(--s-ink);
+}
+
+html[data-skin="brutal"] .page-status--error .ornament--status {
+  display: none;
+}
+
+html[data-skin="brutal"] .site-busy {
+  position: fixed;
+  bottom: calc(var(--s-foot-height) + 0.75rem);
+  right: 1rem;
+  z-index: 10;
+  pointer-events: none;
+}
+
+html[data-skin="brutal"] .ornament--busy {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: var(--s-b);
+  background: conic-gradient(var(--s-ink) 25%, var(--s-card) 0);
+}
+
+/* ---------- 12. Footer ---------- */
+
+html[data-skin="brutal"] .site-foot {
+  margin-top: auto;
+}
+
+html[data-skin="brutal"] .site-foot:has(.skin-picker-button) {
+  padding: 0.3125rem var(--s-side) 0.5rem;
+  border-top: var(--s-b);
+  background: var(--s-ground);
+  backdrop-filter: none;
+}
+
+html[data-skin="brutal"] .skin-picker {
+  justify-content: center;
+  gap: min(0.5rem, 2.2vw);
+  padding-right: 3px;
+}
+
+html[data-skin="brutal"] .skin-picker-button,
+html[data-skin="brutal"] .skin-picker-step {
+  height: var(--s-key);
+  padding: 0;
+  background: var(--s-card);
+  font-size: var(--s-key-text);
+  line-height: 1;
+}
+
+html[data-skin="brutal"] .skin-picker-button {
+  flex: 0 1 auto;
+  gap: min(0.5rem, 2.2vw);
+  align-items: stretch;
+  padding-right: min(0.625rem, 2.6vw);
+  line-height: calc(var(--s-key) - 6px);
+}
+
+/* The word is a black label at the start of the button. */
+html[data-skin="brutal"] .skin-picker-label {
+  flex: none;
+  padding: 0 min(0.5rem, 2.2vw);
+  background: var(--s-ink);
+  color: var(--s-card);
+}
+
+html[data-skin="brutal"] .skin-picker-button::after {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: min(0.75rem, 3.2vw);
+  height: min(0.5rem, 2.2vw);
+  background: var(--s-ink);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+html[data-skin="brutal"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-button {
+  translate: 3px 3px;
+  box-shadow: none;
+}
+
+html[data-skin="brutal"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-button::after {
+  rotate: 180deg;
+}
+
+html[data-skin="brutal"] .skin-picker-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(2.75rem, 12vw);
+}
+
+html[data-skin="brutal"] .skin-picker-step--previous {
+  background: var(--s-sky);
+}
+
+html[data-skin="brutal"] .skin-picker-step--next {
+  background: var(--s-lime);
+}
+
+html[data-skin="brutal"] .skin-picker-step--random {
+  background: var(--s-pink);
+}
+
+/* Drawn signs: two fat arrows and a die. */
+html[data-skin="brutal"] .skin-picker-step-icon {
+  display: block;
+  width: 1.25rem;
+  height: 1rem;
+  overflow: hidden;
+  background: var(--s-ink);
+  clip-path: polygon(0 50%, 50% 0, 50% 32%, 100% 32%, 100% 68%, 50% 68%, 50% 100%);
+  color: transparent;
+  font-size: 0;
+}
+
+html[data-skin="brutal"] .skin-picker-step--next .skin-picker-step-icon {
+  scale: -1 1;
+}
+
+html[data-skin="brutal"] .skin-picker-step--random .skin-picker-step-icon {
+  --s-dot: var(--s-ink) 2px, transparent 2.5px;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--s-ink);
+  background:
+    radial-gradient(circle at 25% 25%, var(--s-dot)),
+    radial-gradient(circle at 75% 25%, var(--s-dot)),
+    radial-gradient(circle at 50% 50%, var(--s-dot)),
+    radial-gradient(circle at 25% 75%, var(--s-dot)),
+    radial-gradient(circle at 75% 75%, var(--s-dot)),
+    var(--s-card);
+  clip-path: none;
+  rotate: -8deg;
+}
+
+/* ---------- 13. Panel ---------- */
+
+html[data-skin="brutal"] .skin-picker-panel {
+  width: min(calc(100% - 2rem), 56rem);
+  max-height: calc(100dvh - var(--s-head-height) - var(--s-foot-height) - 1.5rem);
+  margin-bottom: 0.875rem;
+  padding: 1rem;
+  border: 4px solid var(--s-ink);
+  background: var(--s-paper);
+  box-shadow: 8px 8px 0 0 var(--s-ink);
+  color: var(--s-ink);
+}
+
+html[data-skin="brutal"] .skin-picker-panel::before {
+  content: "pick a skin" / "";
+  display: block;
+  width: fit-content;
+  margin: 0 0 1rem;
+  padding: 0.125rem 0.625rem 0.25rem;
+  border: var(--s-b);
+  background: var(--s-pink);
+  box-shadow: 4px 4px 0 0 var(--s-ink);
+  font-family: var(--s-heavy);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  rotate: -1.5deg;
+}
+
+html[data-skin="brutal"] .skin-picker-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  gap: 1.125rem 1.25rem;
+}
+
+html[data-skin="brutal"] .skin-picker-group:not([data-era]) {
+  grid-column: 1 / -1;
+}
+
+html[data-skin="brutal"] .skin-picker-group {
+  --s-fill: var(--s-sky);
+  min-width: 0;
+}
+
+html[data-skin="brutal"] .skin-picker-group:nth-child(4n + 2) {
+  --s-fill: var(--s-lime);
+}
+
+html[data-skin="brutal"] .skin-picker-group:nth-child(4n + 3) {
+  --s-fill: var(--s-orange);
+}
+
+html[data-skin="brutal"] .skin-picker-group:nth-child(4n) {
+  --s-fill: var(--s-plum);
+}
+
+html[data-skin="brutal"] .skin-picker-era {
+  width: fit-content;
+  margin: 0 0 0.5rem;
+  padding: 0 0.5rem;
+  background: var(--s-fill);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+html[data-skin="brutal"] .skin-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0 4px 4px 0;
+  list-style: none;
+}
+
+html[data-skin="brutal"] .site .skin-picker-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--s-card);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+html[data-skin="brutal"] .skin-picker-year {
+  flex: none;
+  font-size: 0.875rem;
+}
+
+html[data-skin="brutal"] .site .skin-picker-link[aria-current="true"] {
+  translate: 3px 3px;
+  background: var(--s-ink);
+  box-shadow: none;
+  color: var(--s-card);
+}
+
+html[data-skin="brutal"] .page-keys-switch {
+  width: calc(100% - 4px);
+  min-height: 2.5rem;
+  margin: 1.25rem 0 0.25rem;
+  background: var(--s-card);
+  font-size: 0.875rem;
+}
+
+/* ---------- 14. Wide ---------- */
+
+@media (min-width: 44em) {
+  html[data-skin="brutal"] .page--posts .items,
+  html[data-skin="brutal"] .page--projects .items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html[data-skin="brutal"] .page--projects .items {
+    align-items: start;
+  }
+
+  html[data-skin="brutal"] .page--posts .item:nth-child(5n + 1) {
+    rotate: -1deg;
+  }
+
+  html[data-skin="brutal"] .page--posts .item:nth-child(5n + 3) {
+    rotate: 1deg;
+  }
+
+  html[data-skin="brutal"] .about-links {
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  }
+}
+
+@media (min-width: 60em) {
+  html[data-skin="brutal"] {
+    --s-head-height: 4.75rem;
+  }
+
+  html[data-skin="brutal"] .site {
+    --s-drop: 8px;
+  }
+
+  /* One row, and all of it stays. */
+  html[data-skin="brutal"] .site-head {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "title logout nav toggle";
+    column-gap: 0.875rem;
+    top: 0;
+  }
+
+  html[data-skin="brutal"] .site-title {
+    margin: 0.75rem 0;
+    font-size: 1.75rem;
+  }
+
+  html[data-skin="brutal"] .site-logout {
+    grid-area: logout;
+  }
+
+  html[data-skin="brutal"] .site-nav-list {
+    gap: 0.875rem;
+  }
+
+  html[data-skin="brutal"] .site .site-nav-link {
+    --s-lift: 4px;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    font-size: 1.125rem;
+  }
+
+  html[data-skin="brutal"] .mode-toggle {
+    --s-lift: 4px;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  html[data-skin="brutal"] .ornament--site-top {
+    font-size: 1.125rem;
+    line-height: 2.5rem;
+  }
+
+  html[data-skin="brutal"] .page {
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+  }
+
+  html[data-skin="brutal"] .page-summary {
+    margin-left: 2.5rem;
+    font-size: 1.25rem;
+  }
+
+  /* A starburst next to the page title counts the items. */
+  html[data-skin="brutal"] .items[data-count] {
+    position: relative;
+  }
+
+  html[data-skin="brutal"] .items[data-count]::before,
+  html[data-skin="brutal"] .items[data-count]::after {
+    content: "";
+    position: absolute;
+    top: -16rem;
+    right: 1rem;
+    width: 12rem;
+    height: 12rem;
+    background: var(--s-ink);
+    clip-path: polygon(50.0% 0.0%, 58.9% 11.0%, 71.7% 5.0%, 74.9% 18.7%, 89.1% 18.8%, 86.0% 32.6%, 98.7% 38.9%, 90.0% 50.0%, 98.7% 61.1%, 86.0% 67.4%, 89.1% 81.2%, 74.9% 81.3%, 71.7% 95.0%, 58.9% 89.0%, 50.0% 100.0%, 41.1% 89.0%, 28.3% 95.0%, 25.1% 81.3%, 10.9% 81.2%, 14.0% 67.4%, 1.3% 61.1%, 10.0% 50.0%, 1.3% 38.9%, 14.0% 32.6%, 10.9% 18.8%, 25.1% 18.7%, 28.3% 5.0%, 41.1% 11.0%);
+    translate: 3px 3px;
+    rotate: 8deg;
+    scale: 1.11;
+  }
+
+  html[data-skin="brutal"] .items[data-count]::after {
+    content: attr(data-count) "\A" var(--s-word) / "";
+    display: grid;
+    place-content: center;
+    background: var(--s-pink);
+    font-family: var(--s-heavy);
+    font-size: 1.75rem;
+    line-height: 1;
+    text-align: center;
+    white-space: pre;
+    translate: none;
+    scale: 1;
+  }
+
+  html[data-skin="brutal"] .page--readings .items::before,
+  html[data-skin="brutal"] .page--readings .items::after {
+    right: -3rem;
+  }
+
+  html[data-skin="brutal"] .page--posts .items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem 2.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  /* The middle column hangs lower. */
+  html[data-skin="brutal"] .page--posts .item:nth-child(3n + 2) {
+    top: 1.25rem;
+  }
+
+  html[data-skin="brutal"] .page--projects .items {
+    gap: 3rem 2.5rem;
+  }
+
+  html[data-skin="brutal"] .page--projects .item:nth-child(even) {
+    top: 2rem;
+  }
+
+  html[data-skin="brutal"] .page--projects .item-title {
+    padding: 1.5rem 1.25rem 1rem;
+    font-size: 2.25rem;
+  }
+
+  html[data-skin="brutal"] .page--projects .item-title:has(.item-link) {
+    padding-bottom: 3.25rem;
+  }
+
+  html[data-skin="brutal"] .page--projects .item-link::after {
+    left: 1.25rem;
+  }
+
+  html[data-skin="brutal"] .page--projects .item-lede,
+  html[data-skin="brutal"] .page--projects .item-text,
+  html[data-skin="brutal"] .page--projects .item-links {
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+  }
+
+  html[data-skin="brutal"] .page--readings .page-head,
+  html[data-skin="brutal"] .page--readings .items {
+    max-width: 50rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  html[data-skin="brutal"] .page--readings .items {
+    gap: 3rem;
+  }
+
+  html[data-skin="brutal"] .page--not-found .page-head,
+  html[data-skin="brutal"] .page--error .page-head {
+    align-items: center;
+  }
+
+  html[data-skin="brutal"] .page--not-found .page-action,
+  html[data-skin="brutal"] .page--error .page-action {
+    text-align: center;
+  }
+
+  html[data-skin="brutal"] .page--readings .item-title {
+    padding: 1.5rem 1.5rem 1rem;
+    font-size: 1.75rem;
+  }
+
+  html[data-skin="brutal"] .page--readings .item-quote {
+    margin: 1.75rem 1.5rem 1.25rem;
+    padding: 1.5rem 1.5rem 1.25rem;
+  }
+
+  html[data-skin="brutal"] .page--readings .item-meta {
+    margin: 1.25rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  html[data-skin="brutal"] .page--about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 4rem;
+  }
+
+  html[data-skin="brutal"] .page--about .page-head,
+  html[data-skin="brutal"] .page--about .page-status,
+  html[data-skin="brutal"] .about-bio {
+    grid-column: 1;
+  }
+
+  html[data-skin="brutal"] .about-bio {
+    grid-row: 2;
+    align-self: start;
+    margin-bottom: 2.5rem;
+    padding: 1.75rem;
+    font-size: 1.3125rem;
+  }
+
+  html[data-skin="brutal"] .about-links {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    margin: 0;
+  }
+
+  html[data-skin="brutal"] .about-picture {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+    width: 100%;
+    margin: 1rem 0 0;
+  }
+}
+
+/* ---------- 15. Narrow ---------- */
+
+@media (max-width: 23.99em) {
+  html[data-skin="brutal"] .site {
+    --s-side: min(0.75rem, 4vw);
+  }
+
+  html[data-skin="brutal"] .site .site-nav-link {
+    padding: 0 0.125rem;
+    font-size: 0.8125rem;
+  }
+
+  html[data-skin="brutal"] .site-nav-list {
+    gap: 0.375rem;
+  }
+
+  html[data-skin="brutal"] .skin-picker {
+    gap: 0.375rem;
+  }
+
+  html[data-skin="brutal"] .skin-picker-step {
+    width: 2.25rem;
+  }
+}
+
+@media (max-width: 21.99em) {
+  html[data-skin="brutal"] .site .site-nav-link {
+    font-size: 0.6875rem;
+  }
+
+  /* No room for the word, but a screen reader still reads it. */
+  html[data-skin="brutal"] .skin-picker-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  html[data-skin="brutal"] .skin-picker-button {
+    padding-left: 0.625rem;
+  }
+}
+
+/* ---------- 16. Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin="brutal"] .item,
+  html[data-skin="brutal"] .site-title,
+  html[data-skin="brutal"] .site-logout,
+  html[data-skin="brutal"] .mode-toggle,
+  html[data-skin="brutal"] .site-nav-link,
+  html[data-skin="brutal"] .page .link,
+  html[data-skin="brutal"] .skin-picker-button,
+  html[data-skin="brutal"] .skin-picker-step,
+  html[data-skin="brutal"] .skin-picker-link,
+  html[data-skin="brutal"] .page-keys-switch {
+    transition: translate 80ms linear, box-shadow 80ms linear;
+  }
+
+  html[data-skin="brutal"] .ornament--site-top::before,
+  html[data-skin="brutal"] .ornament--site-top::after {
+    animation: brutal-ticker 90s linear infinite;
+  }
+
+  html[data-skin="brutal"] .ornament--site-top:hover::before,
+  html[data-skin="brutal"] .ornament--site-top:hover::after {
+    animation-play-state: paused;
+  }
+
+  html[data-skin="brutal"] .page .ornament--status::before {
+    animation: brutal-step 1s steps(5, end) infinite;
+  }
+
+  html[data-skin="brutal"] .ornament--busy {
+    animation: brutal-turn 1.2s steps(4, end) infinite;
+  }
+}
+
+@keyframes brutal-ticker {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes brutal-step {
+  to {
+    transform: translateX(500%);
+  }
+}
+
+@keyframes brutal-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

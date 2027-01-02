@@ -1,0 +1,11 @@
+{
+  "contract": 1,
+  "id": "plain",
+  "name": "Plain HTML 1.0",
+  "era": "First web",
+  "year": 1993,
+  "modes": ["light"],
+  "status": "draft",
+  "fonts": [],
+  "notes": "A document of the first graphical web, about 1993, in the browser of a workstation. The browser chose everything: a gray ground, a serif face, blue underlined links and an etched rule. The author typed headings, lists and links in a text editor. On a large screen, the browser is a window with beveled bars and the address of the document."
+}

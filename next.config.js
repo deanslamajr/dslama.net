@@ -22,11 +22,24 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'",
 ].join('; ');
 
+// The skins can show the day of the build (skins/CONTRACT.md, section 7.5).
+// Next writes NEXT_PUBLIC_ variables into the code, for the server and the
+// browser. The skin tests set a fixed day.
+process.env.NEXT_PUBLIC_BUILD_DATE ||= new Date().toISOString().slice(0, 10);
+
 // server.js does not load this file. It uses the copy that next build writes
 // to .next/required-server-files.json, and it checks the session secret.
 module.exports = phase => {
   return {
     poweredByHeader: false,
+    // next dev only. Next refuses its hot reload connection from another
+    // host, and the page then reloads itself about once a minute. To test
+    // from a phone, name the address that the phone uses, such as
+    // ALLOWED_DEV_ORIGINS=192.168.1.20 (a comma separates several).
+    allowedDevOrigins: (process.env.ALLOWED_DEV_ORIGINS || '')
+      .split(',')
+      .map(origin => origin.trim())
+      .filter(Boolean),
     // The image copies .next/standalone, which holds only the files the server
     // loads, instead of all production dependencies. The image replaces the
     // generated server.js with ours, which loads env-config.js and dotenv.
@@ -52,7 +65,11 @@ module.exports = phase => {
           source: '/(.*)',
           headers: [
             { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
-            { key: 'X-Frame-Options', value: 'DENY' },
+            // The skin lab (development only) shows the pages in iframes.
+            {
+              key: 'X-Frame-Options',
+              value: phase === PHASE_DEVELOPMENT_SERVER ? 'SAMEORIGIN' : 'DENY',
+            },
             { key: 'X-Content-Type-Options', value: 'nosniff' },
             {
               key: 'Referrer-Policy',

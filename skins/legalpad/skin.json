@@ -1,0 +1,26 @@
+{
+  "contract": 1,
+  "id": "legalpad",
+  "name": "Yellow legal pad",
+  "era": "Skeuomorphic",
+  "year": 2011,
+  "modes": ["light"],
+  "status": "draft",
+  "fonts": [
+    {
+      "family": "legalpad-hand",
+      "file": "assets/kalam-regular.woff2",
+      "weight": "400",
+      "style": "normal",
+      "license": "OFL-1.1"
+    },
+    {
+      "family": "legalpad-hand",
+      "file": "assets/kalam-bold.woff2",
+      "weight": "700",
+      "style": "normal",
+      "license": "OFL-1.1"
+    }
+  ],
+  "notes": "The skeuomorphic years around 2011, when an app looked like the object that it replaced. This one is a yellow legal pad on a wooden desk: ruled lines, a red margin, a stitched leather binding and colored index tabs. The writing sits on the lines, as on paper. The labels and the patches on the desk change the skin."
+}

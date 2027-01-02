@@ -1,0 +1,1539 @@
+/*
+ * Three-column weblog: a hand-coded personal weblog of about 2003.
+ * A banner on top, a sidebar of small boxes on each side, small sans-serif
+ * type, dotted rules, a date bar above each entry and a "posted" line below.
+ * The switch in the sidebar is the style switcher of the time: it changes the
+ * light slate for a dark one.
+ */
+
+/* ---------- 1. Tokens ---------- */
+
+html[data-skin="weblog"] {
+  --s-desk: #b9c4ce;
+  --s-desk-2: #b2bec9;
+  --s-paper: #ffffff;
+  --s-side: #eef1f4;
+  --s-bar: #dfe6ec;
+  --s-tint: #f6f8fa;
+  --s-text: #333333;
+  --s-strong: #2b3b4b;
+  --s-link: #2b5d8c;
+  --s-visited: #6b4f8a;
+  --s-meta: #55606b;
+  --s-hover: #ad4500;
+  --s-accent: #f07c1e;
+  --s-line: #8a98a5;
+  --s-banner: #3d5166;
+  --s-banner-2: #455b72;
+  --s-box: #4a6079;
+  --s-other-name: "dark slate";
+  --s-other: #232b33;
+  --s-other-text: #ffffff;
+  --s-rule: 1px dotted var(--s-line);
+  --s-sans: Verdana, Geneva, "DejaVu Sans", "Bitstream Vera Sans", "Noto Sans",
+    "Open Sans", Roboto, sans-serif;
+  --s-head-font: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode",
+    "Fira Sans", "Noto Sans", "Open Sans", Roboto, sans-serif;
+  --s-mono: "Courier New", Courier, "Liberation Mono", monospace;
+
+  /* The part of the head that scrolls away on a phone. */
+  --s-banner-height: 5.5rem;
+  /* The strip of page links, and the footer bar. */
+  --s-head-height: 2.75rem;
+  --s-foot-height: 2.875rem;
+
+  color-scheme: light;
+
+  /* A tiled background of thin diagonal lines. */
+  background: repeating-linear-gradient(
+      135deg,
+      var(--s-desk) 0 2px,
+      var(--s-desk-2) 2px 4px
+    )
+    var(--s-desk);
+}
+
+/* The second style. The switch picks it, and the setting of the system does
+   not. */
+html[data-skin="weblog"][data-look="alternate"] {
+  --s-desk: #12171c;
+  --s-desk-2: #171d23;
+  --s-paper: #232b33;
+  --s-side: #1b2229;
+  --s-bar: #313d49;
+  --s-tint: #1d242b;
+  --s-text: #d3d9df;
+  --s-strong: #eef1f4;
+  --s-link: #8fc1ec;
+  --s-visited: #c5a9e6;
+  --s-meta: #a9b5c0;
+  --s-hover: #ffab5e;
+  --s-line: #5d6b78;
+  --s-banner: #2c3c4d;
+  --s-banner-2: #324457;
+  --s-box: #3a4c5f;
+  --s-other-name: "light slate";
+  --s-other: #ffffff;
+  --s-other-text: #2b3b4b;
+  color-scheme: dark;
+}
+
+/* ---------- 2. Ground and wrapper ---------- */
+
+html[data-skin="weblog"] body {
+  background: none;
+}
+
+html[data-skin="weblog"] .site {
+  display: flex;
+  flex-direction: column;
+  max-width: 64rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--s-paper);
+  color: var(--s-text);
+  font-family: var(--s-sans);
+  /* The lower case of Verdana. Another font grows to the same height, and
+     Verdana itself does not change. */
+  font-size-adjust: 0.545;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+/* ---------- 3. Links and focus ---------- */
+
+html[data-skin="weblog"] .site a {
+  color: var(--s-link);
+  text-decoration: none;
+}
+
+/* A link inside a text keeps its line, so that it is not color alone. */
+html[data-skin="weblog"] .about-bio a,
+html[data-skin="weblog"] .item-text a {
+  text-decoration: underline;
+}
+
+html[data-skin="weblog"] .site a:visited {
+  color: var(--s-visited);
+}
+
+html[data-skin="weblog"] .site a:hover {
+  color: var(--s-hover);
+  text-decoration: underline;
+}
+
+html[data-skin="weblog"] .site a:focus-visible,
+html[data-skin="weblog"] .site button:focus-visible,
+html[data-skin="weblog"] .site .page:focus-visible {
+  outline: 2px solid var(--s-hover);
+  outline-offset: 2px;
+}
+
+html[data-skin="weblog"] .site .skip-link:focus {
+  background: var(--s-paper);
+}
+
+/* ---------- 4. Banner ---------- */
+
+/* The banner scrolls away. The strip with the page links stays. */
+html[data-skin="weblog"] .site-head {
+  top: calc(-1 * var(--s-banner-height));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-width: 0;
+  background: var(--s-side);
+  backdrop-filter: none;
+}
+
+/* Back in view for the keyboard. */
+html[data-skin="weblog"] .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+  top: 0;
+}
+
+/* Stripes of two slates on the right, a fine line pattern on the left. */
+html[data-skin="weblog"] .site-title {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  min-height: var(--s-banner-height);
+  margin: 0;
+  padding: 1rem 1rem 0.75rem;
+  border: 0;
+  border-bottom: 0.3125rem solid var(--s-accent);
+  border-radius: 0;
+  background:
+    linear-gradient(
+        90deg,
+        rgb(255 255 255 / 4%) 0 1rem,
+        transparent 1rem 1.5rem,
+        rgb(255 255 255 / 8%) 1.5rem 3.5rem,
+        transparent 3.5rem 3.75rem,
+        rgb(255 255 255 / 14%) 3.75rem 4rem,
+        transparent 4rem 5rem,
+        rgb(255 255 255 / 6%) 5rem 8rem,
+        transparent 8rem 8.25rem,
+        var(--s-accent) 8.25rem 8.5rem,
+        transparent 8.5rem
+      )
+      100% 0 / 10rem 100% no-repeat,
+    repeating-linear-gradient(
+      0deg,
+      var(--s-banner) 0 2px,
+      var(--s-banner-2) 2px 4px
+    );
+  color: #ffffff;
+  font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
+  font-size: 1.875rem;
+  font-weight: bold;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: left;
+  cursor: pointer;
+}
+
+html[data-skin="weblog"] .site-title::after {
+  content: "a weblog of posts, projects and readings" / "";
+  display: block;
+  margin-top: 0.125rem;
+  font-family: var(--s-sans);
+  font-size-adjust: 0.545;
+  font-size: 0.6875rem;
+  font-weight: normal;
+  letter-spacing: 0;
+}
+
+html[data-skin="weblog"] .site-title:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--s-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+html[data-skin="weblog"] .site-logout {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 1.75rem;
+  margin: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid #ffffff;
+  background: var(--s-banner);
+  color: #ffffff;
+  font-size: 0.6875rem;
+  cursor: pointer;
+}
+
+/* The orange outline does not show on the banner, so it is white there. */
+html[data-skin="weblog"] .site .site-title:focus-visible,
+html[data-skin="weblog"] .site .site-logout:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -5px;
+}
+
+/* ---------- 5. Page links and the style switch ---------- */
+
+html[data-skin="weblog"] .site-nav {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border-bottom: 1px solid var(--s-line);
+  font-size: 0.8125rem;
+}
+
+html[data-skin="weblog"] .site-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="weblog"] .site-nav-item + .site-nav-item::before {
+  content: "|" / "";
+  color: var(--s-line);
+}
+
+html[data-skin="weblog"] .site-nav-link {
+  display: inline-block;
+  min-height: 2rem;
+  padding: 0.3125rem min(0.5rem, 1.5vw);
+}
+
+html[data-skin="weblog"] .site .site-nav-link:visited,
+html[data-skin="weblog"] .site .skin-picker-link:visited {
+  color: var(--s-link);
+}
+
+html[data-skin="weblog"] .site .site-nav-link:hover,
+html[data-skin="weblog"] .site .skin-picker-link:hover {
+  color: var(--s-hover);
+}
+
+html[data-skin="weblog"] .site .site-nav-link[aria-current="page"] {
+  color: var(--s-strong);
+  font-weight: bold;
+}
+
+html[data-skin="weblog"] .mode-toggle {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--s-line);
+  border-left: var(--s-rule);
+  border-radius: 0;
+  background: none;
+  color: var(--s-link);
+  cursor: pointer;
+}
+
+html[data-skin="weblog"] .site .mode-toggle:focus-visible {
+  outline-offset: -3px;
+}
+
+/* The swatch shows the other style. */
+html[data-skin="weblog"] .mode-toggle-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--s-meta);
+  background: linear-gradient(
+    var(--s-accent) 0 0.25rem,
+    var(--s-other) 0.25rem
+  );
+}
+
+html[data-skin="weblog"] .mode-toggle-icon::before {
+  content: "a" / "";
+  display: block;
+  padding-top: 0.25rem;
+  color: var(--s-other-text);
+  font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
+  font-size: 0.75rem;
+  font-weight: bold;
+  line-height: 0.75rem;
+  text-align: center;
+}
+
+html[data-skin="weblog"] .mode-toggle-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- 6. The picker ---------- */
+
+html[data-skin="weblog"] .site-foot {
+  padding: 0.625rem;
+  border-top: 1px solid var(--s-line);
+  background: var(--s-side);
+  font-size: 0.75rem;
+}
+
+/* On a phone the footer is a thin bar, and the last part of the page. */
+html[data-skin="weblog"] .site-foot:has(.skin-picker-button) {
+  order: 4;
+  margin-top: auto;
+  padding: 0.375rem;
+  backdrop-filter: none;
+}
+
+html[data-skin="weblog"] .skin-picker {
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+html[data-skin="weblog"] .skin-picker-button,
+html[data-skin="weblog"] .skin-picker-step {
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  color: var(--s-link);
+  background: var(--s-paper);
+  border: 1px solid var(--s-line);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+html[data-skin="weblog"] .skin-picker-step {
+  min-width: min(2.25rem, 10vw);
+  padding: 0;
+}
+
+html[data-skin="weblog"] .skin-picker-button:hover,
+html[data-skin="weblog"] .skin-picker-step:hover {
+  color: var(--s-hover);
+  border-color: var(--s-hover);
+}
+
+html[data-skin="weblog"] .site .skin-picker-button:focus-visible,
+html[data-skin="weblog"] .site .skin-picker-step:focus-visible {
+  outline-offset: -3px;
+}
+
+html[data-skin="weblog"] .skin-picker-label {
+  color: var(--s-meta);
+}
+
+html[data-skin="weblog"] .skin-picker-label::after {
+  content: ":" / "";
+}
+
+html[data-skin="weblog"] .skin-picker-current {
+  font-weight: bold;
+}
+
+html[data-skin="weblog"] .skin-picker-button::after {
+  flex: none;
+  content: "\25B4" / "";
+}
+
+html[data-skin="weblog"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-button::after {
+  content: "\25BE" / "";
+}
+
+/* The open panel: a sidebar box with a title strip. */
+html[data-skin="weblog"] .skin-picker-panel {
+  width: min(100%, 36rem);
+  padding: 0;
+  color: var(--s-text);
+  background: var(--s-paper);
+  border: 1px solid var(--s-line);
+  font-family: var(--s-sans);
+  font-size: 0.75rem;
+}
+
+html[data-skin="weblog"] .skin-picker-panel::before {
+  display: block;
+  padding: 0.375rem 0.625rem;
+  content: "blogroll: the other skins" / "";
+  color: #ffffff;
+  background: var(--s-box);
+  border-left: 0.3125rem solid var(--s-accent);
+  font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+html[data-skin="weblog"] .skin-picker-groups {
+  columns: 14rem;
+  column-gap: 1rem;
+  padding: 0.25rem 0.625rem 0.625rem;
+}
+
+html[data-skin="weblog"] .skin-picker-group {
+  break-inside: avoid;
+  padding-top: 0.375rem;
+}
+
+html[data-skin="weblog"] .skin-picker-era {
+  margin: 0;
+  border-bottom: var(--s-rule);
+  color: var(--s-meta);
+  font-size: 0.6875rem;
+  font-weight: bold;
+}
+
+html[data-skin="weblog"] .skin-picker-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-skin="weblog"] .skin-picker-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  min-height: 1.75rem;
+  padding: 0.3125rem 0.125rem;
+}
+
+html[data-skin="weblog"] .skin-picker-link::before {
+  content: "\BB" / "";
+  color: var(--s-meta);
+}
+
+html[data-skin="weblog"] .skin-picker-year {
+  flex: none;
+  margin-left: auto;
+  color: var(--s-meta);
+  font-weight: normal;
+}
+
+html[data-skin="weblog"] .site .skin-picker-link:focus-visible,
+html[data-skin="weblog"] .site .page-keys-switch:focus-visible {
+  outline-offset: -2px;
+}
+
+html[data-skin="weblog"] .skin-picker-link[aria-current="true"] {
+  background: var(--s-bar);
+  font-weight: bold;
+}
+
+html[data-skin="weblog"] .page-keys-switch {
+  border-top: var(--s-rule);
+  background: var(--s-side);
+  color: var(--s-link);
+}
+
+html[data-skin="weblog"] .page-keys-switch:hover {
+  color: var(--s-hover);
+}
+
+/* ---------- 7. Page frame ---------- */
+
+/* The container is not the list: the list would lose its counter. */
+html[data-skin="weblog"] .page {
+  container-type: inline-size;
+  flex: none;
+  min-width: 0;
+  padding: 1rem 0.875rem 1.25rem;
+}
+
+html[data-skin="weblog"] .page-head {
+  margin: 0 0 1.25rem;
+}
+
+html[data-skin="weblog"] .page-title {
+  margin: 0;
+  color: var(--s-strong);
+  font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
+  font-size: 1.375rem;
+  font-weight: bold;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+html[data-skin="weblog"] .page-title::before {
+  content: "" / "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  background: var(--s-accent);
+  vertical-align: 0.125rem;
+}
+
+html[data-skin="weblog"] .page-summary {
+  margin: 0.125rem 0 0;
+  color: var(--s-meta);
+  font-size: 0.8125rem;
+}
+
+/* ---------- 8. Entries ---------- */
+
+html[data-skin="weblog"] .items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: s-entries var(--n);
+}
+
+/* How much there is, as the index page of an archive says it. */
+html[data-skin="weblog"] .items[data-latest]::before {
+  content: counter(s-entries) " entries, the latest from " attr(data-latest) /
+    "";
+  display: block;
+  margin: 0 0 1.25rem;
+  padding: 0.25rem 0;
+  border-top: var(--s-rule);
+  border-bottom: var(--s-rule);
+  color: var(--s-meta);
+  font-size: 0.75rem;
+}
+
+/*
+ * The last row holds the "posted" line. The link to the source is a part of
+ * the title link, so it is a real link. It sits at the end of that row.
+ */
+html[data-skin="weblog"] .item {
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+  margin: 0 0 1.75rem;
+  border-bottom: var(--s-rule);
+}
+
+html[data-skin="weblog"] :is(.item-title, .item-lede, .item-text, .item-meta, .item-found) {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* The date bar */
+html[data-skin="weblog"] .item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  order: -1;
+  column-gap: 0.375rem;
+  margin: 0 0 0.625rem;
+  padding: 0.1875rem 0.5rem;
+  border-left: 0.3125rem solid var(--s-accent);
+  background: var(--s-bar);
+  color: var(--s-strong);
+  font-size: 0.75rem;
+}
+
+html[data-skin="weblog"] .item-date {
+  font-weight: bold;
+}
+
+html[data-skin="weblog"] .page--readings .item-date {
+  margin-left: auto;
+}
+
+html[data-skin="weblog"] .item-author,
+html[data-skin="weblog"] .item-publication {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="weblog"] .item-sep {
+  color: var(--s-meta);
+}
+
+/* A strip for each year, as in the archives of a weblog. */
+html[data-skin="weblog"] .page--readings .item[data-first-of-year]::before {
+  content: "archive: " attr(data-year) / "";
+  order: -2;
+  grid-column: 1 / -1;
+  margin-bottom: 1rem;
+  padding: 0.1875rem 0.5rem;
+  background: var(--s-box);
+  color: #ffffff;
+  font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+html[data-skin="weblog"] .item-title {
+  margin: 0 0 0.375rem;
+  font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
+  font-size: 1.1875rem;
+  font-weight: bold;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="weblog"] .item-link::after {
+  content: "permalink: " attr(data-host) / "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: calc(100% - 10.25rem);
+  overflow: hidden;
+  font-family: var(--s-sans);
+  font-size-adjust: 0.545;
+  font-size: 0.75rem;
+  font-weight: normal;
+  line-height: 2rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-skin="weblog"] .page--projects .item-link::after {
+  content: "visit: " attr(data-host) / "";
+}
+
+/* The word of the time for the place where a link was found. */
+html[data-skin="weblog"] .page--readings .item-link::after {
+  content: "via " attr(data-host) / "";
+}
+
+/* No room for two texts on one line (a narrow phone, or large text): the link
+   gets its own line. */
+@container (max-width: 21.5rem) {
+  html[data-skin="weblog"] .item {
+    padding-bottom: 1.75rem;
+  }
+
+  html[data-skin="weblog"] .item-link::after {
+    right: auto;
+    left: 0;
+    max-width: 100%;
+  }
+}
+
+html[data-skin="weblog"] .item-lede {
+  margin: 0 0 0.5rem;
+  color: var(--s-meta);
+  font-weight: bold;
+}
+
+html[data-skin="weblog"] .item-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The "posted" line */
+html[data-skin="weblog"] .ornament--item-bottom,
+html[data-skin="weblog"] .item-found,
+html[data-skin="weblog"] .item-links {
+  order: 2;
+  margin: 0.5rem 0 0;
+  color: var(--s-meta);
+  font-size: 0.75rem;
+  line-height: 2rem;
+  white-space: nowrap;
+}
+
+html[data-skin="weblog"] .item > .ornament--item-bottom {
+  display: block;
+  grid-column: 1;
+}
+
+html[data-skin="weblog"] .ornament--item-bottom::before {
+  content: "posted by dean" / "";
+}
+
+/* A reading has its own line: the day on which it was found. */
+html[data-skin="weblog"] .page--readings .item > .ornament--item-bottom {
+  display: none;
+}
+
+html[data-skin="weblog"] .item > .item-links {
+  order: 3;
+  grid-column: 2;
+}
+
+html[data-skin="weblog"] .item-links::before {
+  content: "|" / "";
+  padding: 0 0.25rem;
+}
+
+html[data-skin="weblog"] .item-links .link {
+  display: inline-block;
+  min-width: 1.5rem;
+}
+
+/* ---------- 9. The blocks in an item text and in the bio ---------- */
+
+html[data-skin="weblog"] .item-text :is(p, pre),
+html[data-skin="weblog"] .about-bio :is(p, ul, ol, pre, blockquote, table) {
+  margin: 0 0 0.75rem;
+}
+
+html[data-skin="weblog"] .item-text > :last-child,
+html[data-skin="weblog"] .about-bio > :last-child {
+  margin-bottom: 0;
+}
+
+html[data-skin="weblog"] .item-quote,
+html[data-skin="weblog"] .about-bio blockquote {
+  padding: 0.625rem 0.75rem;
+  border-left: 3px solid var(--s-line);
+  background: var(--s-tint);
+}
+
+html[data-skin="weblog"] .item-quote {
+  margin-left: 0.5rem;
+}
+
+/* A quote arrives as text. Keep its line breaks. */
+html[data-skin="weblog"] .item-quote p {
+  white-space: pre-line;
+}
+
+html[data-skin="weblog"] .item-text .item-subhead {
+  margin: 1rem 0 0.375rem;
+  color: var(--s-strong);
+  font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
+  font-size: 1em;
+}
+
+html[data-skin="weblog"] .item-text .item-subhead:first-child {
+  margin-top: 0;
+}
+
+html[data-skin="weblog"] .item-text code,
+html[data-skin="weblog"] .about-bio code {
+  padding: 0 0.1875rem;
+  background: var(--s-bar);
+  color: var(--s-strong);
+  font-family: var(--s-mono);
+  font-size-adjust: none;
+}
+
+html[data-skin="weblog"] .item-text pre,
+html[data-skin="weblog"] .about-bio pre {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--s-line);
+  background: var(--s-paper);
+  color: var(--s-strong);
+  font-family: var(--s-mono);
+  font-size-adjust: none;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="weblog"] .about-bio pre code {
+  padding: 0;
+  background: none;
+}
+
+html[data-skin="weblog"] .about-bio :is(h2, h3, h4, h5, h6) {
+  margin: 1.25rem 0 0.375rem;
+  color: var(--s-strong);
+  font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
+  font-size: 1.0625rem;
+}
+
+html[data-skin="weblog"] .about-bio :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+html[data-skin="weblog"] .about-bio table {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border-collapse: collapse;
+}
+
+html[data-skin="weblog"] .about-bio :is(th, td) {
+  padding: 0.125rem 0.375rem;
+  border: var(--s-rule);
+}
+
+/* ---------- 10. About ---------- */
+
+/* The photo and the list of links side by side, and the text below. */
+html[data-skin="weblog"] .page--about[data-state="ready"] {
+  display: grid;
+  grid-template-columns: min(11rem, 52%) minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  align-content: start;
+  column-gap: 1rem;
+}
+
+html[data-skin="weblog"] .page--about .page-head,
+html[data-skin="weblog"] .page--about .about-bio,
+html[data-skin="weblog"] .page--about .ornament--page-bottom {
+  grid-column: 1 / -1;
+}
+
+html[data-skin="weblog"] .about-picture {
+  grid-column: 1;
+  align-self: start;
+  margin: 0 0 1rem;
+  padding: 0.3125rem;
+  border: 1px solid var(--s-line);
+  background: #ffffff;
+}
+
+html[data-skin="weblog"] .about-picture-img {
+  display: block;
+  width: 100%;
+}
+
+html[data-skin="weblog"] .about-links {
+  align-self: start;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 1px solid var(--s-line);
+  background: var(--s-side);
+  list-style: none;
+  font-size: 0.8125rem;
+}
+
+html[data-skin="weblog"] .about-links::before {
+  content: "elsewhere" / "";
+  display: block;
+}
+
+html[data-skin="weblog"] .about-link .link {
+  display: block;
+  min-height: 2rem;
+  padding: 0.375rem 0.625rem;
+}
+
+html[data-skin="weblog"] .about-link .link::before {
+  content: "\BB\A0" / "";
+  color: var(--s-meta);
+}
+
+html[data-skin="weblog"] .about-link + .about-link {
+  border-top: var(--s-rule);
+}
+
+/* ---------- 11. The 404 page and the error page ---------- */
+
+html[data-skin="weblog"] :is(.page--not-found, .page--error) .ornament--page-top {
+  display: block;
+  margin-bottom: 0.625rem;
+  padding: 0.1875rem 0.5rem;
+  border-left: 0.3125rem solid var(--s-accent);
+  background: var(--s-bar);
+  color: var(--s-strong);
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+html[data-skin="weblog"] .page--not-found .ornament--page-top::before {
+  content: "404: entry not found" / "";
+}
+
+html[data-skin="weblog"] .page--error .ornament--page-top::before {
+  content: "server trouble" / "";
+}
+
+html[data-skin="weblog"] .page--not-found .page-head {
+  margin-bottom: 0.5rem;
+}
+
+html[data-skin="weblog"] .page--not-found .page-head::after {
+  content: "There is no entry at this address. Maybe it moved, or maybe nobody ever wrote it." /
+    "";
+  display: block;
+  margin-top: 0.375rem;
+}
+
+html[data-skin="weblog"] .page-action {
+  margin: 0;
+  border-bottom: var(--s-rule);
+  color: var(--s-meta);
+  font-size: 0.75rem;
+  line-height: 2rem;
+}
+
+html[data-skin="weblog"] .page--not-found .page-action::before {
+  content: "posted by nobody | " / "";
+}
+
+/* ---------- 12. Loading and error states ---------- */
+
+html[data-skin="weblog"] .page-status {
+  margin: 0;
+  color: var(--s-meta);
+}
+
+html[data-skin="weblog"] .page-status--error {
+  padding: 0.625rem;
+  border: 1px dotted var(--s-hover);
+  background: var(--s-tint);
+  color: var(--s-text);
+}
+
+html[data-skin="weblog"] .page-status-detail {
+  display: block;
+  font-family: var(--s-mono);
+  font-size-adjust: none;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="weblog"] .page-status .ornament--status {
+  display: inline;
+}
+
+html[data-skin="weblog"] .ornament--status::before {
+  content: "..." / "";
+}
+
+html[data-skin="weblog"] .page-status--error .ornament--status {
+  display: none;
+}
+
+html[data-skin="weblog"] .site-busy {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 10;
+}
+
+html[data-skin="weblog"] .ornament--busy {
+  display: block;
+  padding: 0.125rem 0.5rem;
+  background: #ad4500;
+  color: #ffffff;
+  font-size: 0.6875rem;
+  font-weight: bold;
+}
+
+html[data-skin="weblog"] .ornament--busy::before {
+  content: "loading" / "";
+}
+
+/* ---------- 13. Sidebar boxes ---------- */
+
+/* The title strip of a box */
+html[data-skin="weblog"] .about-links::before,
+html[data-skin="weblog"] .page > .ornament--page-bottom::before,
+html[data-skin="weblog"] .site-nav::before,
+html[data-skin="weblog"] .mode-toggle::before,
+html[data-skin="weblog"] .ornament--head::before,
+html[data-skin="weblog"] .ornament--site-top::before,
+html[data-skin="weblog"] .site-foot:has(.skin-picker-button)::before {
+  padding: 0 0.5rem;
+  border-left: 0.3125rem solid var(--s-accent);
+  background: var(--s-box);
+  color: #ffffff;
+  font-family: var(--s-head-font);
+  font-size-adjust: 0.523;
+  font-size: 0.75rem;
+  font-weight: bold;
+  line-height: 1.5rem;
+  text-align: left;
+}
+
+/* On a phone the box about the site is at the end of the page. */
+html[data-skin="weblog"] .page > .ornament--page-bottom {
+  display: block;
+  align-self: start;
+  margin-top: 1.5rem;
+  border: 1px solid var(--s-line);
+  background: var(--s-side);
+  color: var(--s-meta);
+  font-size: 0.75rem;
+}
+
+html[data-skin="weblog"] .page > .ornament--page-bottom::before {
+  content: "about this site" / "";
+  display: block;
+}
+
+html[data-skin="weblog"] .page > .ornament--page-bottom::after {
+  content: "Written and marked up by hand." /
+    "";
+  display: block;
+  padding: 0.5rem 0.625rem;
+}
+
+html[data-skin="weblog"] .site[data-build-date] .page > .ornament--page-bottom::after {
+  content: "Written and marked up by hand. Last built on " var(--build-date)
+    "." / "";
+}
+
+/* Two badges of 80 by 15 pixels. They say only what is true. */
+html[data-skin="weblog"] .ornament--foot::before,
+html[data-skin="weblog"] .ornament--foot::after,
+html[data-skin="weblog"] .ornament--site-bottom::before,
+html[data-skin="weblog"] .ornament--site-bottom::after {
+  flex: none;
+  width: 80px;
+  height: 15px;
+  border: 1px solid #55606b;
+  outline: 1px solid #ffffff;
+  outline-offset: -2px;
+  color: #ffffff;
+  font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+  font-size: 9px;
+  font-size-adjust: none;
+  font-weight: bold;
+  line-height: 13px;
+  white-space: pre;
+  overflow: hidden;
+}
+
+html[data-skin="weblog"] .ornament--foot::before,
+html[data-skin="weblog"] .ornament--site-bottom::before {
+  content: "CSS  hand made" / "";
+  padding-left: 4px;
+  background: linear-gradient(90deg, #b84a00 25px, #55697d 25px);
+}
+
+html[data-skin="weblog"] .ornament--foot::after,
+html[data-skin="weblog"] .ornament--site-bottom::after {
+  content: "HTML  no tables" / "";
+  padding-left: 3px;
+  background: linear-gradient(90deg, #b84a00 30px, #55697d 30px);
+}
+
+/* In one column, the boxes of the sidebars are at the end of the page: the
+   site, the colophon, the badges. The footer bar comes last. */
+html[data-skin="weblog"] .site > .ornament--site-top {
+  display: block;
+  order: 1;
+  margin: 0 0.875rem;
+  border: 1px solid var(--s-line);
+  background: var(--s-side);
+  color: var(--s-meta);
+  font-size: 0.75rem;
+}
+
+html[data-skin="weblog"] .ornament--site-top::before {
+  content: "colophon" / "";
+  display: block;
+}
+
+html[data-skin="weblog"] .ornament--site-top::after {
+  content: "Small type and dotted lines. Best viewed in any browser, at any size." /
+    "";
+  display: block;
+  padding: 0.5rem 0.625rem;
+}
+
+html[data-skin="weblog"] .ornament--site-bottom {
+  display: flex;
+  order: 2;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 1.25rem 0.875rem 0;
+  padding: 0.75rem 0.5rem 0.25rem;
+  border: 1px solid var(--s-line);
+  border-bottom: 0;
+  background: var(--s-side);
+}
+
+html[data-skin="weblog"] .site::after {
+  content: "powered by hand" / "";
+  order: 3;
+  margin: 0 0.875rem 1.25rem;
+  padding: 0 0.5rem 0.5rem;
+  border: 1px solid var(--s-line);
+  border-top: 0;
+  background: var(--s-side);
+  color: var(--s-meta);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/*
+ * ---------- 14. Three columns ----------
+ *
+ * They need subgrid. A browser without it keeps one column with the two bars.
+ * The boxes in both sidebars stick to the top of the window.
+ */
+
+@media (min-width: 48em) {
+  @supports (grid-template-rows: subgrid) {
+    html[data-skin="weblog"] {
+      /* Nothing covers the middle column. */
+      --s-head-height: 0rem;
+      --s-foot-height: 0rem;
+      --s-left: 12rem;
+      --s-right: 14rem;
+      --s-gap: 0.625rem;
+      --s-nav-height: 8.875rem;
+      --s-toggle-height: 3.75rem;
+      --s-foot-box: 8rem;
+      --s-banner-height: 6.5rem;
+    }
+
+    /* The colored columns are a background of the wrapper, so that they run
+       to the end of the page. */
+    html[data-skin="weblog"] .site {
+      display: grid;
+      grid-template-columns: var(--s-left) minmax(0, 1fr) var(--s-right);
+      grid-template-rows: auto 1fr auto;
+      min-height: calc(100vh - 1.25rem);
+      margin: 0.625rem auto;
+      border: 1px solid var(--s-line);
+      background:
+        linear-gradient(var(--s-side), var(--s-side)) 0 0 / var(--s-left) 100%
+          no-repeat,
+        linear-gradient(var(--s-side), var(--s-side)) 100% 0 / var(--s-right)
+          100% no-repeat,
+        var(--s-paper);
+      font-size: 0.8125rem;
+    }
+
+    /* The head only places its parts here. */
+    html[data-skin="weblog"] .site-head {
+      position: static;
+      z-index: auto;
+      display: grid;
+      grid-column: 1 / -1;
+      grid-row: 1 / 3;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      background: none;
+    }
+
+    html[data-skin="weblog"] .site-title {
+      padding: 1.25rem 1.25rem 0.875rem;
+      font-size: 2.25rem;
+    }
+
+    html[data-skin="weblog"] .site-logout {
+      position: static;
+      z-index: 1;
+      grid-column: 3;
+      grid-row: 1;
+      align-self: start;
+      justify-self: end;
+    }
+
+    /* Left: the pages, the style switch, a word about the site. */
+    html[data-skin="weblog"] .site-nav,
+    html[data-skin="weblog"] .mode-toggle,
+    html[data-skin="weblog"] .ornament--head {
+      position: sticky;
+      z-index: 5;
+      display: block;
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+      min-height: 0;
+      margin: var(--s-gap) var(--s-gap) 0;
+      padding: 0;
+      border: 1px solid var(--s-line);
+      background: var(--s-paper);
+      font-size: 0.75rem;
+    }
+
+    html[data-skin="weblog"] .site-nav {
+      top: var(--s-gap);
+      min-height: var(--s-nav-height);
+    }
+
+    html[data-skin="weblog"] .site-nav::before {
+      content: "pages" / "";
+      display: block;
+    }
+
+    html[data-skin="weblog"] .site-nav-list {
+      display: block;
+    }
+
+    html[data-skin="weblog"] .site-nav-item + .site-nav-item::before {
+      content: none;
+    }
+
+    html[data-skin="weblog"] .site-nav-item + .site-nav-item {
+      border-top: var(--s-rule);
+    }
+
+    html[data-skin="weblog"] .site-nav-link {
+      display: block;
+      min-height: 1.75rem;
+      padding: 0.25rem 0.5rem;
+    }
+
+    html[data-skin="weblog"] .site-nav-link::before {
+      content: "\BB\A0" / "";
+      color: var(--s-meta);
+    }
+
+    html[data-skin="weblog"] .site-nav-link[aria-current="page"] {
+      background: var(--s-bar);
+    }
+
+    html[data-skin="weblog"] .site .site-nav-link:focus-visible {
+      outline-offset: -2px;
+    }
+
+    html[data-skin="weblog"] .mode-toggle {
+      top: calc(var(--s-nav-height) + 2 * var(--s-gap));
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-content: start;
+      align-items: center;
+      min-height: var(--s-toggle-height);
+      margin-top: calc(var(--s-nav-height) + 2 * var(--s-gap));
+      text-align: left;
+    }
+
+    html[data-skin="weblog"] .mode-toggle::before {
+      content: "style" / "";
+      grid-column: 1 / -1;
+    }
+
+    html[data-skin="weblog"] .mode-toggle-icon {
+      margin: 0.4375rem 0.375rem 0 0.5rem;
+    }
+
+    html[data-skin="weblog"] .mode-toggle::after {
+      content: "try " var(--s-other-name) / "";
+      margin-top: 0.4375rem;
+    }
+
+    html[data-skin="weblog"] .mode-toggle:hover::after {
+      color: var(--s-hover);
+      text-decoration: underline;
+    }
+
+    html[data-skin="weblog"] .ornament--head {
+      top: calc(
+        var(--s-nav-height) + var(--s-toggle-height) + 3 * var(--s-gap)
+      );
+      z-index: 4;
+      margin-top: calc(
+        var(--s-nav-height) + var(--s-toggle-height) + 3 * var(--s-gap)
+      );
+      color: var(--s-meta);
+      font-size: 0.6875rem;
+    }
+
+    html[data-skin="weblog"] .ornament--head::before {
+      content: "about this site" / "";
+      display: block;
+    }
+
+    html[data-skin="weblog"] .ornament--head::after {
+      content: "Written and marked up by hand." / "";
+      display: block;
+      padding: 0.375rem 0.5rem;
+    }
+
+    html[data-skin="weblog"] .site[data-build-date] .ornament--head::after {
+      content: "Written and marked up by hand. Last built on "
+        var(--build-date) "." / "";
+    }
+
+    html[data-skin="weblog"] .page > .ornament--page-bottom {
+      display: none;
+    }
+
+    html[data-skin="weblog"] .page {
+      grid-column: 2;
+      grid-row: 2;
+      padding: 1.25rem 1.5rem 2rem;
+      border-right: var(--s-rule);
+      border-left: var(--s-rule);
+    }
+
+    /* Right: the picker as the blogroll, and the badges under it. */
+    html[data-skin="weblog"] .site-foot,
+    html[data-skin="weblog"] .site-foot:has(.skin-picker-button) {
+      top: var(--s-gap);
+      bottom: auto;
+      order: 0;
+      grid-column: 3;
+      grid-row: 2;
+      align-self: start;
+      margin: var(--s-gap);
+      padding: 0;
+      border: 1px solid var(--s-line);
+      background: var(--s-paper);
+      font-size: 0.6875rem;
+    }
+
+    html[data-skin="weblog"] .site-foot {
+      display: flex;
+      flex-direction: column;
+    }
+
+    html[data-skin="weblog"] .site-foot:has(.skin-picker-button) {
+      position: sticky;
+    }
+
+    html[data-skin="weblog"] .site-foot:has(.skin-picker-button)::before {
+      content: "blogroll: other skins" / "";
+      display: block;
+    }
+
+    html[data-skin="weblog"] .site-foot::after {
+      order: 2;
+      content: "powered by hand" / "";
+      padding: 0 0.5rem 0.5rem;
+      color: var(--s-meta);
+      text-align: center;
+    }
+
+    /* The badges are first in the markup, and they come below the picker. */
+    html[data-skin="weblog"] .ornament--foot {
+      display: flex;
+      order: 1;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      justify-content: center;
+      padding: 0.625rem 0.25rem 0.375rem;
+      border-top: var(--s-rule);
+    }
+
+    /* The second box on the right, under the picker. */
+    html[data-skin="weblog"] .site > .ornament--site-top {
+      order: 0;
+      position: sticky;
+      top: calc(var(--s-foot-box) + 2 * var(--s-gap));
+      z-index: 4;
+      display: block;
+      grid-column: 3;
+      grid-row: 2;
+      align-self: start;
+      margin: calc(var(--s-foot-box) + 2 * var(--s-gap)) var(--s-gap) 0;
+      border: 1px solid var(--s-line);
+      background: var(--s-paper);
+      color: var(--s-meta);
+      font-size: 0.6875rem;
+    }
+
+    html[data-skin="weblog"] .ornament--site-top::after {
+      content: "Small type, dotted lines and two sidebars. Best viewed in any browser, at any size." /
+        "";
+      padding: 0.375rem 0.5rem;
+    }
+
+    html[data-skin="weblog"] .site-foot {
+      min-height: var(--s-foot-box);
+    }
+
+    html[data-skin="weblog"] .skin-picker {
+      gap: 0.125rem;
+      padding: 0.5rem 0.25rem;
+    }
+
+    html[data-skin="weblog"] .skin-picker-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    html[data-skin="weblog"] .skin-picker-button {
+      flex: 1;
+      justify-content: center;
+      min-height: 1.75rem;
+      padding: 0 0.125rem;
+    }
+
+    html[data-skin="weblog"] .skin-picker-current {
+      font-weight: normal;
+      letter-spacing: -0.03em;
+    }
+
+    html[data-skin="weblog"] .skin-picker-step {
+      min-width: 1.5rem;
+      min-height: 1.75rem;
+    }
+
+    /* The name needs the room. The panel does not open upward here. */
+    html[data-skin="weblog"] .skin-picker-button::after,
+    html[data-skin="weblog"] .skin-picker:has(.skin-picker-panel:popover-open) .skin-picker-button::after {
+      content: none;
+    }
+
+    /* The panel opens to the left of its box. */
+    html[data-skin="weblog"] .skin-picker-panel {
+      inset: 0.625rem calc(max(0px, 50% - 32rem) + var(--s-right)) auto auto;
+      width: 19rem;
+      max-height: calc(100dvh - 1.25rem);
+    }
+
+    html[data-skin="weblog"] .ornament--site-bottom {
+      display: block;
+      order: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      grid-column: 1 / -1;
+      grid-row: 3;
+      border-top: 1px solid var(--s-line);
+      background: var(--s-bar);
+      color: var(--s-strong);
+      font-size: 0.6875rem;
+      line-height: 2rem;
+      text-align: center;
+    }
+
+    html[data-skin="weblog"] .ornament--site-bottom::before {
+      content: attr(data-title) " | a weblog, written and marked up by hand" /
+        "";
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+    }
+
+    html[data-skin="weblog"] .ornament--site-bottom::after,
+    html[data-skin="weblog"] .site::after {
+      content: none;
+    }
+
+    /* About: the photo and the links on the left, the text beside them. */
+    html[data-skin="weblog"] .about-picture {
+      margin-bottom: 0.75rem;
+    }
+
+    html[data-skin="weblog"] .page--about .about-links {
+      grid-column: 1;
+    }
+
+    html[data-skin="weblog"] .page--about .about-bio {
+      grid-column: 2;
+      grid-row: 3 / span 2;
+    }
+
+    html[data-skin="weblog"] .page--about .about-picture {
+      grid-row: 3;
+    }
+
+    html[data-skin="weblog"] .page--about .about-links {
+      grid-row: 4;
+    }
+
+    html[data-skin="weblog"] .page--about .page-head {
+      grid-row: 2;
+    }
+  }
+}
+
+/* A small tablet: the middle column needs the room. */
+@media (min-width: 48em) and (max-width: 61.99em) {
+  html[data-skin="weblog"] {
+    --s-left: 10.5rem;
+  }
+
+  html[data-skin="weblog"] .page {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+}
+
+/* Room for the whole name of the skin in the right sidebar. */
+@media (min-width: 62em) {
+  html[data-skin="weblog"] {
+    --s-right: 15rem;
+  }
+}
+
+/* ---------- 15. Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin="weblog"] .ornament--status::before,
+  html[data-skin="weblog"] .ornament--busy {
+    animation: weblog-pulse 1s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="weblog"] .ornament--status::before,
+  html[data-skin="weblog"] .ornament--busy {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes weblog-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}

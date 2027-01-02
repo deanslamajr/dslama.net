@@ -36,7 +36,7 @@ html[data-skin="brutal"] {
   --s-heavy: "brutal-black", "Arial Black", "Helvetica Neue", "Segoe UI Black", "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
   --s-mono: Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
   /* The heights of the two bars as they stay on screen. */
-  --s-head-height: 3.25rem;
+  --s-head-height: 3.5rem;
   --s-foot-height: 3.125rem;
   background: var(--s-ground);
   color-scheme: light;
@@ -60,7 +60,10 @@ html[data-skin="brutal"] .site {
   --s-drop: 6px;
   --s-page: var(--s-pink);
   --s-word: "about";
-  --s-side: max(1rem, calc((100% - 74rem) / 2));
+  /* With very large text, the width of the screen limits the two bars. */
+  --s-key: min(2.125rem, 11vw);
+  --s-key-text: min(0.875rem, 4.6vw);
+  --s-side: max(min(1rem, 4.2vw), calc((100% - 74rem) / 2));
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -260,8 +263,8 @@ html[data-skin="brutal"] .site-logout {
 html[data-skin="brutal"] .mode-toggle {
   display: block;
   grid-area: toggle;
-  width: 2.125rem;
-  height: 2.125rem;
+  width: var(--s-key);
+  height: var(--s-key);
   margin-right: 3px;
   padding: 0;
   background: var(--s-other);
@@ -300,7 +303,7 @@ html[data-skin="brutal"] .site-nav {
 html[data-skin="brutal"] .site-nav-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.375rem 0.5rem;
   margin: 0;
   padding: 0.3125rem 3px 0.5rem 0;
   list-style: none;
@@ -316,10 +319,10 @@ html[data-skin="brutal"] .site .site-nav-link {
   flex: 1;
   align-items: center;
   justify-content: center;
-  min-height: 2.125rem;
+  min-height: var(--s-key);
   padding: 0 0.25rem;
   background: var(--s-pink);
-  font-size: 0.875rem;
+  font-size: var(--s-key-text);
   line-height: 1;
 }
 
@@ -956,10 +959,10 @@ html[data-skin="brutal"] .skin-picker {
 
 html[data-skin="brutal"] .skin-picker-button,
 html[data-skin="brutal"] .skin-picker-step {
-  height: 2.125rem;
+  height: var(--s-key);
   padding: 0;
   background: var(--s-card);
-  font-size: 0.875rem;
+  font-size: var(--s-key-text);
   line-height: 1;
 }
 
@@ -968,7 +971,7 @@ html[data-skin="brutal"] .skin-picker-button {
   gap: 0.5rem;
   align-items: stretch;
   padding-right: 0.625rem;
-  line-height: 1.75rem;
+  line-height: calc(var(--s-key) - 6px);
 }
 
 /* The word is a black label at the start of the button. */
@@ -1002,7 +1005,7 @@ html[data-skin="brutal"] .skin-picker-step {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
+  width: min(2.75rem, 12vw);
 }
 
 html[data-skin="brutal"] .skin-picker-step--previous {
@@ -1266,10 +1269,25 @@ html[data-skin="brutal"] .page-keys-switch {
     margin-right: 1.25rem;
   }
 
+  html[data-skin="brutal"] .page--readings .page-head,
   html[data-skin="brutal"] .page--readings .items {
     max-width: 50rem;
-    margin: 0 auto;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  html[data-skin="brutal"] .page--readings .items {
     gap: 3rem;
+  }
+
+  html[data-skin="brutal"] .page--not-found .page-head,
+  html[data-skin="brutal"] .page--error .page-head {
+    align-items: center;
+  }
+
+  html[data-skin="brutal"] .page--not-found .page-action,
+  html[data-skin="brutal"] .page--error .page-action {
+    text-align: center;
   }
 
   html[data-skin="brutal"] .page--readings .item-title {
@@ -1328,7 +1346,7 @@ html[data-skin="brutal"] .page-keys-switch {
 
 @media (max-width: 23.99em) {
   html[data-skin="brutal"] .site {
-    --s-side: 0.75rem;
+    --s-side: min(0.75rem, 4vw);
   }
 
   html[data-skin="brutal"] .site .site-nav-link {
@@ -1352,6 +1370,21 @@ html[data-skin="brutal"] .page-keys-switch {
 @media (max-width: 21.99em) {
   html[data-skin="brutal"] .site .site-nav-link {
     font-size: 0.6875rem;
+  }
+
+  /* No room for the word, but a screen reader still reads it. */
+  html[data-skin="brutal"] .skin-picker-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  html[data-skin="brutal"] .skin-picker-button {
+    padding-left: 0.625rem;
   }
 }
 

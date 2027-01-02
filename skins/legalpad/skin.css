@@ -711,6 +711,10 @@ html[data-skin="legalpad"] .item-author:has(~ .item-publication)::after {
   content: "," / "";
 }
 
+html[data-skin="legalpad"] .item-author ~ .item-publication {
+  margin-left: 0;
+}
+
 html[data-skin="legalpad"] .item-date {
   white-space: nowrap;
 }

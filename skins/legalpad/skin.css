@@ -1,18 +1,45 @@
 /*
- * Yellow legal pad, about 2011. A ruled yellow pad on a dark desk.
+ * Yellow legal pad, about 2011. A ruled yellow pad on a wooden desk, held by a
+ * strip of stitched leather, with index tabs.
  *
  * The line grid: inside main every text line is var(--s-line) high, every
  * vertical space is a whole number of lines, and no box adds a border to the
- * height. The faces below give each local font the same ascent and descent, so
- * that the base line does not depend on which font the machine has:
+ * height. All faces get the same ascent and descent, so the base line does not
+ * depend on the font that the machine shows:
  * base line = line / 2 + 0.345em. --s-shift puts a rule just under it. A
  * larger or smaller text size gets a `top` correction of 0.345 x the
- * difference in size.
+ * difference in size. Inline boxes of another size get `line-height: 1`, so
+ * that they never make their line higher.
  */
+
+/* ---------- 1. Faces ---------- */
 
 @font-face {
   font-family: "legalpad-hand";
+  src: url("assets/kalam-regular.woff2") format("woff2");
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "legalpad-hand";
+  src: url("assets/kalam-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* Until the hand arrives, and for letters that it does not have. */
+@font-face {
+  font-family: "legalpad-spare";
+  font-weight: 400 700;
   src:
     local("Noteworthy Light"),
     local("Noteworthy-Light"),
@@ -27,32 +54,12 @@
 }
 
 @font-face {
-  font-family: "legalpad-hand";
-  font-weight: 700;
+  font-family: "legalpad-mono";
+  font-weight: 400;
   src:
-    local("Noteworthy Bold"),
-    local("Noteworthy-Bold"),
-    local("Segoe Print Bold"),
-    local("Comic Sans MS Bold"),
-    local("Comic Neue Bold"),
-    local("DejaVu Sans Bold"),
-    local("Liberation Sans Bold");
-  ascent-override: 93%;
-  descent-override: 24%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "legalpad-marker";
-  font-weight: 400 700;
-  src:
-    local("MarkerFelt-Wide"),
-    local("Marker Felt Wide"),
-    local("Segoe Print Bold"),
-    local("Comic Sans MS Bold"),
-    local("Comic Neue Bold"),
-    local("DejaVu Sans Bold"),
-    local("Liberation Sans Bold");
+    local("Courier New"),
+    local("Liberation Mono"),
+    local("DejaVu Sans Mono");
   ascent-override: 93%;
   descent-override: 24%;
   line-gap-override: 0%;
@@ -60,11 +67,13 @@
 
 @font-face {
   font-family: "legalpad-mono";
-  font-weight: 400 700;
+  font-weight: 700;
   src:
-    local("Courier New"),
-    local("Liberation Mono"),
-    local("DejaVu Sans Mono");
+    local("Courier New Bold"),
+    local("CourierNewPS-BoldMT"),
+    local("Liberation Mono Bold"),
+    local("LiberationMono-Bold"),
+    local("DejaVu Sans Mono Bold");
   ascent-override: 93%;
   descent-override: 24%;
   line-gap-override: 0%;
@@ -79,58 +88,80 @@
   }
 }
 
+/* ---------- 2. Tokens and the desk ---------- */
+
 html[data-skin="legalpad"] {
   --s-paper: #fdf3a7;
+  --s-sheet: #f1e48f;
+  --s-sheet-edge: #b9a94f;
   --s-ink: #1c2a4a;
-  --s-marker: #111111;
+  --s-marker: #14161c;
   --s-link: #0b3d91;
   --s-visited: #5b2a86;
   --s-pencil: #4a5370;
-  --s-red: #b3261e;
+  --s-red: #a8201a;
+  --s-rule: #9cc3d8;
+  --s-margin-line: #d9534f;
   --s-pink: #ffb3c7;
-  --s-desk: #3b2a20;
-  --s-hand: "legalpad-hand", "Noteworthy", "Segoe Print", "Comic Sans MS", "Comic Neue", "DejaVu Sans", cursive;
-  --s-marker-face: "legalpad-marker", "Marker Felt", "Segoe Print", "Comic Sans MS", "Comic Neue", "DejaVu Sans", fantasy;
+  --s-blue: #a9d5ee;
+  --s-green: #bfe69f;
+  --s-orange: #ffcf85;
+  --s-thread: #ecd9ae;
+  --s-hand: "legalpad-hand", "legalpad-spare", "Comic Sans MS", "DejaVu Sans", cursive;
   --s-mono: "legalpad-mono", "Courier New", Courier, "Liberation Mono", monospace;
-  --s-wood: repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 9px);
-  /* The bars: on a phone only the index tabs of the header stay. */
-  --s-head-height: 3.25rem;
+  --s-desk: #5d3720;
+  --s-wood: url("assets/wood.svg") 50% 0 / 40rem 40rem;
+  --s-leather:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent 25%, transparent 60%, rgba(0, 0, 0, 0.4)),
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.09) 0 1px, transparent 1.5px) 0 0 / 5px 5px,
+    radial-gradient(circle at 60% 60%, rgba(0, 0, 0, 0.25) 0 1px, transparent 1.5px) 2px 3px / 7px 6px,
+    #6d2119;
+  /* The bars: on a phone only the index tabs and the binding stay. */
+  --s-head-height: 3.75rem;
   --s-foot-height: 3.5rem;
   background: var(--s-desk);
 }
 
 html[data-skin="legalpad"] body {
-  background: var(--s-desk)
-    repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 9px);
+  background: var(--s-desk) var(--s-wood);
   min-height: 100vh;
   color-scheme: light;
 }
 
-/* Shell */
+/* ---------- 3. Shell ---------- */
 
 html[data-skin="legalpad"] .site {
   --s-line: 1.75rem;
-  --s-shift: 1.375rem;
-  --s-margin: 3.5rem;
-  --s-pad-left: 4.5rem;
-  --s-pad-right: 1.5rem;
+  --s-size: 1.125rem;
+  --s-shift: calc(var(--s-line) / 2 + 0.345 * var(--s-size) + 2px);
+  --s-margin: 2rem;
+  --s-pad-left: 2.75rem;
+  --s-pad-right: 1rem;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   width: 100%;
-  max-width: 46rem;
   margin: 0 auto;
-  padding: 1.5rem 0 0;
   font-family: var(--s-hand);
-  font-size: 1.0625rem;
+  font-size: var(--s-size);
   line-height: var(--s-line);
   color: var(--s-ink);
   text-align: left;
 }
 
+/* A browser draws a background tile in whole pixels. If the line is not a
+   whole number of pixels, the rules drift away from the text. */
+@supports (width: round(1rem, 1px)) {
+  html[data-skin="legalpad"] .site {
+    --s-line: round(1.75rem, 1px);
+    --s-shift: round(calc(var(--s-line) / 2 + 0.345 * var(--s-size) + 1.5px), 1px);
+  }
+}
+
 html[data-skin="legalpad"] .site a {
   color: var(--s-link);
   text-decoration: underline;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.15em;
 }
 
@@ -153,56 +184,87 @@ html[data-skin="legalpad"] .site .skip-link:focus {
   outline-offset: -5px;
 }
 
-/* Head: a paper label and index tabs on the desk */
+/* ---------- 4. Head: a strip of tape, index tabs and the binding ---------- */
 
 html[data-skin="legalpad"] .site-head {
+  top: -3.5rem;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: flex-end;
   column-gap: 0.75rem;
-  row-gap: 0.75rem;
   padding-top: 0.5rem;
   background: var(--s-desk) var(--s-wood);
   backdrop-filter: none;
 }
 
+/* Back in view for the keyboard. */
+html[data-skin="legalpad"]
+  .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
+  top: 0;
+}
+
 html[data-skin="legalpad"] .site-title {
-  min-height: 1.75rem;
+  position: relative;
+  height: 2.5rem;
+  min-width: 0;
+  max-width: 100%;
   margin: 0 0 0.75rem;
-  padding: 0.25rem 1rem;
-  font-family: var(--s-marker-face);
-  font-size: 1.75rem;
-  line-height: 1.3;
+  padding: 0 1.5rem;
+  overflow: hidden;
+  font-size: min(1.75rem, 9vw);
+  font-weight: 700;
+  line-height: 2.5rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: var(--s-marker);
-  background: #ffffff;
-  border: 1px solid #cfcfcf;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  background: none;
+  border: 0;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
   transform: rotate(-1.2deg);
   cursor: pointer;
 }
 
+/* The tape, with two torn ends. */
+html[data-skin="legalpad"] .site-title::before {
+  content: "" / "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, rgba(150, 120, 50, 0.1) 0 1px, transparent 1px 4px),
+    linear-gradient(to bottom, #fbf5df, #efe3bd);
+  clip-path: polygon(0 0, 100% 0, 98.5% 12%, 100% 25%, 98.5% 38%, 100% 50%, 98.5% 62%, 100% 75%, 98.5% 88%, 100% 100%, 0 100%, 1.5% 88%, 0 75%, 1.5% 62%, 0 50%, 1.5% 38%, 0 25%, 1.5% 12%);
+}
+
 html[data-skin="legalpad"] .site-logout {
-  min-height: 1.75rem;
-  margin: 0 0 0.75rem;
-  padding: 0 0.625rem;
-  font-size: 0.875rem;
+  height: 2rem;
+  margin: 0 0 1rem;
+  padding: 0 0.75rem;
+  font-size: 1rem;
+  line-height: 2rem;
   color: var(--s-ink);
-  background: #ffffff;
-  border: 1px solid #cfcfcf;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  background: var(--s-pink);
+  border: 0;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+  transform: rotate(1.2deg);
   cursor: pointer;
 }
 
 /* The desk is dark, so controls on it take a pale focus ring. */
-
 html[data-skin="legalpad"] .site .site-title:focus-visible,
-html[data-skin="legalpad"] .site .site-logout:focus-visible,
+html[data-skin="legalpad"] .site .site-logout:focus-visible {
+  outline: 3px solid var(--s-paper);
+}
+
 html[data-skin="legalpad"] .site .site-nav-link:focus-visible {
-  outline-color: var(--s-paper);
+  outline: 2px solid var(--s-ink);
+  outline-offset: -4px;
 }
 
 html[data-skin="legalpad"] .site-nav {
-  margin-left: auto;
+  flex-basis: 100%;
+  padding: 0 0.375rem;
 }
 
 html[data-skin="legalpad"] .site-nav-list {
@@ -215,85 +277,133 @@ html[data-skin="legalpad"] .site-nav-list {
   list-style: none;
 }
 
+html[data-skin="legalpad"] .site-nav-item {
+  --s-tab: var(--s-pink);
+  flex: 1 1 auto;
+}
+
+html[data-skin="legalpad"] .site-nav-item:nth-child(2) {
+  --s-tab: var(--s-blue);
+}
+
+html[data-skin="legalpad"] .site-nav-item:nth-child(3) {
+  --s-tab: var(--s-green);
+}
+
+html[data-skin="legalpad"] .site-nav-item:nth-child(4) {
+  --s-tab: var(--s-orange);
+}
+
+/* A tab goes down behind the binding, so its foot is in the shade. */
 html[data-skin="legalpad"] .site .site-nav-link {
   display: block;
-  min-height: 1.75rem;
-  padding: 0.375rem 0.875rem;
+  min-height: 2rem;
+  padding: 0.125rem 0.25rem;
+  font-size: 1.0625rem;
   text-align: center;
+  text-decoration: none;
   color: var(--s-ink);
-  background: #ffffff;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.45), transparent 35%, transparent 70%, rgba(60, 30, 0, 0.22)),
+    var(--s-tab);
   border-radius: 0.5rem 0.5rem 0 0;
-  box-shadow: inset 0 4px 0 var(--s-pink);
+  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.45);
 }
 
-html[data-skin="legalpad"] .site-nav-item:nth-child(2) .site-nav-link {
-  box-shadow: inset 0 4px 0 #9cc3d8;
-}
-
-html[data-skin="legalpad"] .site-nav-item:nth-child(3) .site-nav-link {
-  box-shadow: inset 0 4px 0 #b8e0a5;
-}
-
-html[data-skin="legalpad"] .site-nav-item:nth-child(4) .site-nav-link {
-  box-shadow: inset 0 4px 0 #ffd27a;
+html[data-skin="legalpad"] .site .site-nav-link:hover {
+  text-decoration: underline;
 }
 
 html[data-skin="legalpad"] .site .site-nav-link[aria-current="page"] {
-  padding-bottom: 0.625rem;
+  padding-bottom: 0.5rem;
   font-weight: 700;
-  background: var(--s-paper);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.6), transparent 45%),
+    var(--s-tab);
 }
 
-/* The pad */
+/* The binding: leather with two seams. */
+html[data-skin="legalpad"] .ornament--head {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: 0 0 100%;
+  height: 0.875rem;
+  background: var(--s-leather);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+html[data-skin="legalpad"] .ornament--head::before {
+  content: "" / "";
+  position: absolute;
+  inset: 50% 0.375rem auto;
+  height: 2px;
+  margin-top: -1px;
+  background: repeating-linear-gradient(90deg, var(--s-thread) 0 0.4375rem, transparent 0.4375rem 0.6875rem);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- 5. The pad ---------- */
 
 html[data-skin="legalpad"] main.page {
   display: flow-root;
   position: relative;
+  flex: 1 0 auto;
   margin-bottom: 1.5rem;
   min-height: calc(var(--s-line) * 16);
   padding: 0 var(--s-pad-right) calc(var(--s-line) * 2) var(--s-pad-left);
   overflow-wrap: anywhere;
   background-color: var(--s-paper);
   background-image:
-    linear-gradient(to right, transparent var(--s-margin), #d9534f var(--s-margin), #d9534f calc(var(--s-margin) + 1px), transparent calc(var(--s-margin) + 1px), transparent calc(var(--s-margin) + 4px), #d9534f calc(var(--s-margin) + 4px), #d9534f calc(var(--s-margin) + 5px), transparent calc(var(--s-margin) + 5px)),
-    linear-gradient(to bottom, transparent calc(var(--s-line) - 1px), #9cc3d8 calc(var(--s-line) - 1px));
-  background-size: 100% 100%, 100% var(--s-line);
-  background-position: 0 0, 0 var(--s-shift);
+    linear-gradient(to right, transparent var(--s-margin), var(--s-margin-line) var(--s-margin), var(--s-margin-line) calc(var(--s-margin) + 1px), transparent calc(var(--s-margin) + 1px), transparent calc(var(--s-margin) + 4px), var(--s-margin-line) calc(var(--s-margin) + 4px), var(--s-margin-line) calc(var(--s-margin) + 5px), transparent calc(var(--s-margin) + 5px)),
+    linear-gradient(var(--s-paper), var(--s-paper)),
+    linear-gradient(to bottom, transparent calc(var(--s-line) - 1px), var(--s-rule) calc(var(--s-line) - 1px));
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: 100% 100%, 100% calc(var(--s-line) * 2), 100% var(--s-line);
+  background-position: 0 0, 0 0, 0 var(--s-shift);
   box-shadow:
-    0 1px 0 #e6da8a,
-    0 3px 0 var(--s-paper),
-    0 4px 0 #e6da8a,
-    0 6px 0 var(--s-paper),
-    0 7px 0 #d9cd7f,
-    0 12px 24px rgba(0, 0, 0, 0.45);
+    0 2px 0 var(--s-sheet),
+    0 3px 0 var(--s-sheet-edge),
+    0 5px 0 var(--s-sheet),
+    0 6px 0 var(--s-sheet-edge),
+    0 10px 22px rgba(0, 0, 0, 0.55);
+}
+
+html[data-skin="legalpad"] .site:has(.skin-picker-button) main.page {
+  margin-bottom: 0;
 }
 
 html[data-skin="legalpad"] main.page:focus-visible {
-  outline: 2px solid var(--s-paper);
-  outline-offset: 0.75rem;
+  outline: 3px solid var(--s-red);
+  outline-offset: -3px;
 }
 
+/* The perforation: a row of small holes, in the shade of the binding. */
 html[data-skin="legalpad"] .ornament--page-top {
   display: block;
-  height: calc(var(--s-line) * 2);
-  margin: 0 calc(-1 * var(--s-pad-right)) var(--s-line) calc(-1 * var(--s-pad-left));
-  background: linear-gradient(to bottom, #7a1f1a, #5c1512);
-  border-bottom: 2px dashed rgba(255, 255, 255, 0.35);
+  height: var(--s-line);
+  margin: 0 calc(-1 * var(--s-pad-right)) 0 calc(-1 * var(--s-pad-left));
+  background:
+    radial-gradient(circle at 50% 50%, rgba(96, 72, 10, 0.75) 0 1.25px, transparent 1.9px) 0 0.625rem / 0.5rem 0.375rem repeat-x,
+    linear-gradient(to bottom, rgba(80, 55, 0, 0.35), rgba(80, 55, 0, 0.08) 0.625rem, transparent 1rem);
 }
 
+/* A corner that curls up from the next sheet. */
 html[data-skin="legalpad"] .ornament--page-bottom {
   display: block;
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  background: linear-gradient(135deg, #e6da8a 0 50%, var(--s-desk) 50%);
-  box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.2);
-  border-top-left-radius: 0.375rem;
+  width: 2rem;
+  height: 2rem;
+  background: linear-gradient(135deg, #fffbd6 0, #eadb86 46%, #8f7f33 50%, #d9cb78 54%, var(--s-sheet) 75%);
+  border-top-left-radius: 0.5rem;
+  box-shadow: -2px -2px 4px rgba(80, 55, 0, 0.3);
 }
 
-/* Page head in marker */
+/* ---------- 6. Page head ---------- */
 
 html[data-skin="legalpad"] .page-head {
   margin: 0 0 var(--s-line);
@@ -301,69 +411,84 @@ html[data-skin="legalpad"] .page-head {
 
 html[data-skin="legalpad"] .page-title {
   position: relative;
-  top: -0.1rem;
+  top: calc(var(--s-line) / 2 - 0.345 * (2.25rem - var(--s-size)));
   width: fit-content;
   max-width: 100%;
-  margin: 0;
-  padding: 0 0.375rem;
-  left: -0.375rem;
-  font-family: var(--s-marker-face);
-  font-size: 1.5rem;
-  line-height: var(--s-line);
+  margin: 0 0 0 -0.375rem;
+  padding: 0 0.75rem 0 0.375rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: calc(var(--s-line) * 2);
   color: var(--s-marker);
-  background: linear-gradient(to bottom, transparent 55%, var(--s-pink) 55%, var(--s-pink) 90%, transparent 90%);
-  background-size: 100% var(--s-line);
-  transform: rotate(-1.2deg);
+  background: url("assets/swash.svg") 0 0.58em / 100% 0.66em no-repeat;
+  transform: rotate(-1deg);
   transform-origin: left;
 }
 
-html[data-skin="legalpad"] .page-summary {
+html[data-skin="legalpad"] .page-summary,
+html[data-skin="legalpad"] .page-action {
   margin: 0;
+}
+
+html[data-skin="legalpad"] .page-summary {
   color: var(--s-pencil);
 }
 
-html[data-skin="legalpad"] .page-action {
-  margin: 0;
+/* Links with a drawn arrow */
+
+html[data-skin="legalpad"] .site .about-links .link,
+html[data-skin="legalpad"] .site .item-links .link,
+html[data-skin="legalpad"] .site .page-action .link {
+  position: relative;
+  display: inline-block;
+  min-width: 1.5rem;
+  min-height: var(--s-line);
+  padding-left: 2.125rem;
 }
 
 html[data-skin="legalpad"] .about-links .link::before,
 html[data-skin="legalpad"] .item-links .link::before,
 html[data-skin="legalpad"] .page-action .link::before {
-  content: "\2192\00a0" / "";
+  content: "" / "";
+  position: absolute;
+  top: calc(var(--s-line) / 2 - 0.375rem);
+  left: 0;
+  width: 1.625rem;
+  height: 1rem;
+  background: url("assets/arrow.svg") 50% 50% / contain no-repeat;
 }
 
-html[data-skin="legalpad"] .site .about-links .link,
-html[data-skin="legalpad"] .site .item-links .link,
-html[data-skin="legalpad"] .site .page-action .link {
-  display: inline-block;
-  min-width: 1.5rem;
-  min-height: var(--s-line);
-}
-
-/* About: a taped photo, links and the bio */
+/* ---------- 7. About: a taped photo, links and the bio ---------- */
 
 html[data-skin="legalpad"] .about-picture {
   position: relative;
   float: right;
-  width: 11rem;
-  height: calc(var(--s-line) * 7);
-  margin: 0 0 var(--s-line) 1rem;
-  padding: 0.375rem;
-  background: #ffffff;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
-  transform: rotate(2deg);
+  width: 8.5rem;
+  height: calc(var(--s-line) * 6);
+  margin: 0 0.375rem var(--s-line) 0.75rem;
+  padding: 0.5rem 0.5rem 1.5rem;
+  background: linear-gradient(160deg, #ffffff, #f1efe8);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 5px 10px rgba(70, 45, 0, 0.4);
+  transform: rotate(2.2deg);
 }
 
-html[data-skin="legalpad"] .about-picture::before {
+html[data-skin="legalpad"] .about-picture::before,
+html[data-skin="legalpad"] .about-picture::after {
   content: "" / "";
   position: absolute;
-  top: -0.625rem;
-  left: calc(50% - 1.75rem);
-  width: 3.5rem;
-  height: 1.25rem;
-  background: rgba(255, 255, 255, 0.55);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  transform: rotate(-4deg);
+  top: -0.375rem;
+  left: -1.125rem;
+  width: 3.25rem;
+  height: 1.125rem;
+  background: rgba(250, 244, 220, 0.8);
+  box-shadow: 0 1px 2px rgba(70, 45, 0, 0.3);
+  transform: rotate(-38deg);
+}
+
+html[data-skin="legalpad"] .about-picture::after {
+  right: -0.875rem;
+  left: auto;
+  transform: rotate(36deg);
 }
 
 html[data-skin="legalpad"] .about-picture-img {
@@ -400,21 +525,16 @@ html[data-skin="legalpad"] .about-bio ol {
   padding-left: 1.5rem;
 }
 
-html[data-skin="legalpad"] .about-bio blockquote {
-  padding-left: 1rem;
-  box-shadow: inset 2px 0 0 #9aa0b5;
-}
-
 html[data-skin="legalpad"] .about-bio h2,
 html[data-skin="legalpad"] .about-bio h3,
 html[data-skin="legalpad"] .about-bio h4,
 html[data-skin="legalpad"] .about-bio h5,
 html[data-skin="legalpad"] .about-bio h6 {
   position: relative;
-  top: -0.04rem;
+  top: calc(-0.345 * (1.375rem - var(--s-size)));
   margin: 0;
-  font-family: var(--s-marker-face);
-  font-size: 1.1875rem;
+  font-size: 1.375rem;
+  font-weight: 700;
   line-height: var(--s-line);
   color: var(--s-marker);
 }
@@ -443,21 +563,7 @@ html[data-skin="legalpad"] .about-bio td {
   text-align: left;
 }
 
-/* Code, in the bio and in quotes */
-
-html[data-skin="legalpad"] .site code,
-html[data-skin="legalpad"] .site pre {
-  font-family: var(--s-mono);
-  font-size: 1em;
-  line-height: var(--s-line);
-}
-
-html[data-skin="legalpad"] .site pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-/* Items */
+/* ---------- 8. Items ---------- */
 
 html[data-skin="legalpad"] .items {
   margin: 0;
@@ -470,54 +576,82 @@ html[data-skin="legalpad"] .item {
   margin: 0 0 var(--s-line);
 }
 
-html[data-skin="legalpad"] .item[data-first-of-year]::before {
-  content: attr(data-year) / "";
-  position: absolute;
-  top: 0.125rem;
-  left: calc(0.5rem - var(--s-pad-left));
-  font-size: 0.8125rem;
-  line-height: var(--s-line);
-  color: var(--s-red);
-}
-
 html[data-skin="legalpad"] .item-title {
   position: relative;
-  top: -0.04rem;
+  top: calc(-0.345 * (1.375rem - var(--s-size)));
   margin: 0;
-  font-size: 1.1875rem;
+  font-size: 1.375rem;
   font-weight: 700;
   line-height: var(--s-line);
   color: var(--s-marker);
 }
 
+/* The mark in the margin: a star for a thing made, a tick for a thing read. */
 html[data-skin="legalpad"] .item-title::before {
-  content: "\2731" / "";
+  content: "" / "";
   position: absolute;
-  top: 0;
-  left: -0.7rem;
-  font-size: 0.6875rem;
-  line-height: var(--s-line);
-  color: var(--s-red);
+  top: calc(var(--s-line) / 2 - 0.5rem);
+  left: calc(0.4375rem - var(--s-pad-left));
+  width: 1.125rem;
+  height: 1.125rem;
+  background: url("assets/star.svg") 50% 50% / contain no-repeat;
 }
 
+html[data-skin="legalpad"] .page--readings .item-title::before {
+  background-image: url("assets/tick.svg");
+}
+
+/* The pen stroke under each line of the title. */
 html[data-skin="legalpad"] .site .item-link {
-  text-decoration-style: wavy;
-  text-decoration-thickness: 1px;
+  text-decoration: none;
+  background: url("assets/stroke.svg") 0 100% / 100% 0.3em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
+html[data-skin="legalpad"] .site .item-link:hover {
+  background-color: rgba(255, 179, 199, 0.55);
+}
+
+/* The host of a post, marked with a highlighter. */
+html[data-skin="legalpad"] .page--posts .item-link[data-host]::after {
+  content: attr(data-host) / "";
+  display: block;
+  position: relative;
+  top: calc(0.345 * (1.375rem - 1rem));
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 0.375rem;
+  margin-left: -0.375rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--s-ink);
+  background: linear-gradient(to bottom, transparent 24%, var(--s-green) 24%, var(--s-green) 84%, transparent 84%);
+}
+
+/* The highlighter on a run of text. */
+html[data-skin="legalpad"] .item-lede,
+html[data-skin="legalpad"] .item-publication {
+  color: var(--s-ink);
+  background: linear-gradient(to bottom, transparent 18%, var(--s-green) 18%, var(--s-green) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.25rem;
+  margin: 0 0.125rem 0 -0.25rem;
+}
+
+/* A block has one background for all its lines. An inline box has one per line. */
 html[data-skin="legalpad"] .item-lede {
+  display: inline;
   margin: 0;
-  font-family: var(--s-marker-face);
-  color: var(--s-marker);
+  background-image: linear-gradient(to bottom, transparent 18%, var(--s-orange) 18%, var(--s-orange) 92%, transparent 92%);
+  font-weight: 700;
 }
 
-html[data-skin="legalpad"] .item-text {
+html[data-skin="legalpad"] .item-text,
+html[data-skin="legalpad"] .item-meta,
+html[data-skin="legalpad"] .item-links {
   margin: 0;
-}
-
-html[data-skin="legalpad"] .item-quote {
-  padding: 0 0 0 1rem;
-  box-shadow: inset 2px 0 0 #9aa0b5;
 }
 
 html[data-skin="legalpad"] .item-text p,
@@ -527,25 +661,41 @@ html[data-skin="legalpad"] .item-text pre {
   margin: 0 0 var(--s-line);
 }
 
+html[data-skin="legalpad"] .item-text .item-subhead {
+  margin: 0;
+}
+
+html[data-skin="legalpad"] .item-subhead strong {
+  text-decoration: underline double var(--s-red) 1.5px;
+  text-underline-offset: 0.2em;
+  color: var(--s-marker);
+}
+
 html[data-skin="legalpad"] .item-text > :last-child {
   margin-bottom: 0;
 }
 
-html[data-skin="legalpad"] .item-quote ul,
-html[data-skin="legalpad"] .item-quote ol {
-  padding-left: 1.25rem;
+/* A quote: a bracket in pencil holds it. */
+html[data-skin="legalpad"] .item-quote,
+html[data-skin="legalpad"] .about-bio blockquote {
+  position: relative;
+  padding: 0 0 0 1.125rem;
 }
 
-html[data-skin="legalpad"] .item-quote h2,
-html[data-skin="legalpad"] .item-quote h3,
-html[data-skin="legalpad"] .item-quote h4 {
-  margin: 0;
-  font-size: 1em;
-  font-weight: 700;
+html[data-skin="legalpad"] .item-quote::before,
+html[data-skin="legalpad"] .about-bio blockquote::before {
+  content: "" / "";
+  position: absolute;
+  top: 0.4375rem;
+  bottom: 0.1875rem;
+  left: 0;
+  width: 0.5rem;
+  border: 2px solid #7b8299;
+  border-right: 0;
+  border-radius: 0.75rem 0 0 0.5rem / 1.25rem 0 0 0.875rem;
 }
 
 html[data-skin="legalpad"] .item-meta {
-  margin: 0;
   color: var(--s-pencil);
 }
 
@@ -554,22 +704,73 @@ html[data-skin="legalpad"] .item-found {
   display: none;
 }
 
-html[data-skin="legalpad"] .item-author ~ .item-publication::before {
-  content: ", " / "";
+html[data-skin="legalpad"] .item-author ~ .item-publication {
+  margin-left: 0.125rem;
 }
 
-/* The markup has a space before the date, so the comma goes after the name. */
-
-html[data-skin="legalpad"] .item-publication:has(~ .item-date)::after,
-html[data-skin="legalpad"] .item-author:has(+ .item-date)::after {
-  content: "," / "";
+html[data-skin="legalpad"] .item-date {
+  white-space: nowrap;
 }
 
-html[data-skin="legalpad"] .item-links {
-  margin: 0;
+/* ---------- 9. Code ---------- */
+
+html[data-skin="legalpad"] .site code {
+  padding: 0 0.25em;
+  font-family: var(--s-mono);
+  font-size: 0.9375em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--s-ink);
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 0.1875rem;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-/* Loading and error */
+/* A slip of graph paper under a strip of tape. What the padding adds to the
+   height, the margins take away. */
+html[data-skin="legalpad"] .site pre {
+  --s-graph: calc(var(--s-line) / 4);
+  position: relative;
+  margin: -0.25rem 0 calc(var(--s-line) - 0.25rem);
+  padding: 0.25rem 0.75rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-family: var(--s-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: var(--s-line);
+  color: var(--s-ink);
+  background:
+    linear-gradient(to right, rgba(120, 170, 200, 0.28) 1px, transparent 1px) 0 0 / var(--s-graph) var(--s-graph),
+    linear-gradient(to bottom, rgba(120, 170, 200, 0.28) 1px, transparent 1px) 0 0 / var(--s-graph) var(--s-graph),
+    #fcfdfb;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.25), 0 3px 6px rgba(70, 45, 0, 0.3);
+}
+
+html[data-skin="legalpad"] .site pre:last-child {
+  margin-bottom: -0.25rem;
+}
+
+html[data-skin="legalpad"] .site pre::before {
+  content: "" / "";
+  position: absolute;
+  top: -0.5rem;
+  right: 1rem;
+  width: 3.25rem;
+  height: 0.9375rem;
+  background: rgba(240, 226, 180, 0.85);
+  box-shadow: 0 1px 2px rgba(70, 45, 0, 0.3);
+  transform: rotate(4deg);
+}
+
+html[data-skin="legalpad"] .site pre code {
+  padding: 0;
+  font-size: 1em;
+  background: none;
+}
+
+/* ---------- 10. Loading, error and 404 ---------- */
 
 html[data-skin="legalpad"] .page-status {
   position: relative;
@@ -598,13 +799,12 @@ html[data-skin="legalpad"] .page[data-state="loading"] .ornament--status::after 
   transform-origin: left;
 }
 
+/* Circled in red pen */
 html[data-skin="legalpad"] .page-status--error {
-  margin: 0 0.75rem;
-  padding: 0 0.75rem;
+  padding: 0 1.5rem;
+  margin-left: -0.5rem;
   color: var(--s-red);
-  outline: 2px solid var(--s-red);
-  outline-offset: 0.25rem;
-  border-radius: 50% 40% 55% 45%;
+  background: url("assets/ring.svg") 50% 50% / 100% 100% no-repeat;
 }
 
 html[data-skin="legalpad"] .page-status-detail {
@@ -634,7 +834,61 @@ html[data-skin="legalpad"] .ornament--busy::before {
   content: "\2026" / "";
 }
 
-/* Footer: sticky notes on the desk, and an index card for the skins */
+/* The 404 and the error page are a sheet that somebody tore off and crumpled.
+   The sheet is a layer of its own, so that its torn edge still has a shadow. */
+html[data-skin="legalpad"] main.page--not-found,
+html[data-skin="legalpad"] main.page--error {
+  flex: 0 0 auto;
+  min-height: 0;
+  margin: 1.25rem 0.75rem 2rem;
+  padding-bottom: calc(var(--s-line) * 4);
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+  transform: rotate(-1deg);
+}
+
+html[data-skin="legalpad"] .site:has(.skin-picker-button) main.page--not-found,
+html[data-skin="legalpad"] .site:has(.skin-picker-button) main.page--error {
+  margin-bottom: 2rem;
+}
+
+html[data-skin="legalpad"] main.page--not-found::before,
+html[data-skin="legalpad"] main.page--error::before {
+  content: "" / "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(112deg, transparent 22%, rgba(255, 255, 255, 0.6) 22.300%, transparent 34%),
+    linear-gradient(68deg, transparent 41%, rgba(110, 80, 0, 0.26) 41.300%, transparent 53%),
+    linear-gradient(158deg, transparent 52%, rgba(255, 255, 255, 0.55) 52.300%, transparent 63%),
+    linear-gradient(24deg, transparent 27%, rgba(110, 80, 0, 0.24) 27.300%, transparent 40%),
+    linear-gradient(131deg, transparent 66%, rgba(110, 80, 0, 0.24) 66.300%, transparent 76%),
+    linear-gradient(83deg, transparent 72%, rgba(255, 255, 255, 0.5) 72.300%, transparent 82%),
+    linear-gradient(to right, transparent var(--s-margin), var(--s-margin-line) var(--s-margin), var(--s-margin-line) calc(var(--s-margin) + 1px), transparent calc(var(--s-margin) + 1px), transparent calc(var(--s-margin) + 4px), var(--s-margin-line) calc(var(--s-margin) + 4px), var(--s-margin-line) calc(var(--s-margin) + 5px), transparent calc(var(--s-margin) + 5px)),
+    linear-gradient(to bottom, transparent calc(var(--s-line) - 1px), var(--s-rule) calc(var(--s-line) - 1px)) 0 var(--s-shift) / 100% var(--s-line),
+    var(--s-paper);
+  clip-path: polygon(0 1%, 3% 0, 6% 1.500%, 10% 0.200%, 15% 1.800%, 21% 0.300%, 28% 1.500%, 34% 0, 41% 1.700%, 49% 0.300%, 56% 1.600%, 63% 0.100%, 71% 1.800%, 78% 0.400%, 86% 1.600%, 93% 0, 100% 1.400%, 99% 30%, 100% 62%, 99.300% 91%, 95% 94%, 90% 92%, 85% 96%, 79% 93.500%, 72% 98%, 66% 95%, 59% 99%, 51% 95.500%, 44% 98.500%, 37% 94.500%, 30% 97.500%, 22% 93.500%, 15% 97%, 8% 94%, 3% 96.500%, 0.500% 93%, 1% 55%, 0 28%);
+}
+
+html[data-skin="legalpad"] .page--not-found .page-head::after {
+  content: "Looked on every sheet, can't find that page." / "";
+  display: block;
+  color: var(--s-red);
+}
+
+html[data-skin="legalpad"] .page--not-found .ornament--page-top,
+html[data-skin="legalpad"] .page--error .ornament--page-top {
+  background: none;
+}
+
+html[data-skin="legalpad"] .page--not-found .ornament--page-bottom,
+html[data-skin="legalpad"] .page--error .ornament--page-bottom {
+  display: none;
+}
+
+/* ---------- 11. Foot: the front edge of the pad, then the desk ---------- */
 
 html[data-skin="legalpad"] .site-foot {
   margin-top: auto;
@@ -642,10 +896,29 @@ html[data-skin="legalpad"] .site-foot {
 }
 
 html[data-skin="legalpad"] .site-foot:has(.skin-picker-button) {
-  padding: 0.5rem 0.5rem 0.625rem;
+  padding: 0.8125rem 0.5rem 0.4375rem;
   background: var(--s-desk) var(--s-wood);
-  box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.35);
   backdrop-filter: none;
+}
+
+/* The sheets under the top one. The edge stays on screen with the bar, so the
+   pad looks whole at every scroll position. */
+html[data-skin="legalpad"] .site-foot:has(.skin-picker-button) .ornament--foot {
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: repeating-linear-gradient(to bottom, var(--s-sheet-edge) 0 1px, var(--s-sheet) 1px 3px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+}
+
+html[data-skin="legalpad"] .site[data-page="not-found"] .site-foot .ornament--foot,
+html[data-skin="legalpad"] .site[data-page="error"] .site-foot .ornament--foot {
+  height: 0;
+  background: none;
+  box-shadow: none;
 }
 
 html[data-skin="legalpad"] .skin-picker {
@@ -655,37 +928,63 @@ html[data-skin="legalpad"] .skin-picker {
 
 html[data-skin="legalpad"] .site .skin-picker-button,
 html[data-skin="legalpad"] .site .skin-picker-step {
-  min-height: 2.25rem;
+  position: relative;
+  height: 2.25rem;
   border: 0;
-  color: var(--s-ink);
-  background: var(--s-paper);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
-  line-height: var(--s-line);
   cursor: pointer;
 }
 
+/* The steps: small patches of the same leather. */
 html[data-skin="legalpad"] .site .skin-picker-step {
-  min-width: 2.25rem;
-  padding: 0 0.5rem;
-  transform: rotate(1.2deg);
+  min-width: min(2.5rem, 11vw);
+  padding: 0;
+  font-size: 1.125rem;
+  line-height: 1;
+  color: #fff3d0;
+  background: var(--s-leather);
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
 }
 
-html[data-skin="legalpad"] .site .skin-picker-step--previous,
-html[data-skin="legalpad"] .site .skin-picker-step--random {
-  transform: rotate(-1.2deg);
+html[data-skin="legalpad"] .skin-picker-step::before {
+  content: "" / "";
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed rgba(236, 217, 174, 0.75);
+  border-radius: 0.3125rem;
 }
 
+html[data-skin="legalpad"] .site .skin-picker-step:hover {
+  color: #ffffff;
+}
+
+html[data-skin="legalpad"] .site .skin-picker-step:active,
+html[data-skin="legalpad"] .site .skin-picker-button:active {
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+/* The name: a strip from a label maker. */
 html[data-skin="legalpad"] .site .skin-picker-button {
   flex: 0 1 18rem;
   justify-content: center;
-  padding: 0 0.75rem;
-  background: #ffffff;
-  box-shadow: inset 0 4px 0 var(--s-pink), 0 2px 3px rgba(0, 0, 0, 0.5);
+  padding: 0 min(0.75rem, 2vw);
+  font-family: var(--s-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background: linear-gradient(to bottom, #3a5f9e, #1f4079 18%, #1a3566 85%, #122549);
+  border-radius: 0.125rem;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
 }
 
+/* With large text the word "skin" gives its room to the name. */
 html[data-skin="legalpad"] .skin-picker-label {
-  color: var(--s-red);
-  font-family: var(--s-marker-face);
+  flex: 0 100 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: #ffd993;
 }
 
 html[data-skin="legalpad"] .skin-picker-label::after {
@@ -697,49 +996,50 @@ html[data-skin="legalpad"] .site .skin-picker-step:focus-visible {
   outline-color: var(--s-paper);
 }
 
-/* With large text the word "skin" gives its room to the name. */
-html[data-skin="legalpad"] .skin-picker-label {
-  flex: 0 100 auto;
-  min-width: 0;
-  overflow: hidden;
-}
+/* ---------- 12. The list of skins: an index card with a paper clip ---------- */
 
-html[data-skin="legalpad"] .site .skin-picker-step {
-  min-width: min(2.25rem, 11vw);
-  padding: 0;
-}
-
-html[data-skin="legalpad"] .site .skin-picker-button {
-  padding: 0 min(0.75rem, 2vw);
-}
-
-/* The index card: a red head rule and blue lines. */
 html[data-skin="legalpad"] .site .skin-picker-panel {
-  width: min(100% - 1.5rem, 24rem);
-  padding: 0 1rem 1rem;
-  border: 1px solid #cfcfcf;
+  width: min(100% - 1.5rem, 25rem);
+  padding: 0 1rem 0.5rem;
+  border: 0;
   border-radius: 0.375rem 0.375rem 0 0;
-  background: #ffffff;
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.5);
+  background: #fffef8;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.6);
   color: var(--s-ink);
 }
 
 html[data-skin="legalpad"] .skin-picker-panel::before {
   content: "other pads" / "";
   display: block;
-  margin: 0 -1rem 0.5rem;
-  padding: 0.5rem 1rem 0.25rem;
-  border-bottom: 2px solid #d9534f;
-  font-family: var(--s-marker-face);
-  font-size: 1.1875rem;
+  margin: 0 -1rem 0.25rem;
+  padding: 0.625rem 1rem 0.125rem;
+  border-bottom: 2px solid var(--s-margin-line);
+  font-size: 1.5rem;
+  font-weight: 700;
   color: var(--s-marker);
 }
 
+html[data-skin="legalpad"] .skin-picker-groups {
+  position: relative;
+}
+
+html[data-skin="legalpad"] .skin-picker-groups::before {
+  content: "" / "";
+  position: absolute;
+  top: -3.375rem;
+  right: 0.75rem;
+  width: 1.375rem;
+  height: 3.5rem;
+  background: url("assets/clip.svg") 50% 0 / contain no-repeat;
+  transform: rotate(4deg);
+}
+
 html[data-skin="legalpad"] .skin-picker-era {
-  margin: 0.5rem 0 0;
+  margin: 0;
+  padding-top: 0.5rem;
   color: var(--s-red);
-  font-family: var(--s-marker-face);
-  font-size: 0.875rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
 }
 
 html[data-skin="legalpad"] .skin-picker-list {
@@ -753,9 +1053,9 @@ html[data-skin="legalpad"] .site .skin-picker-link {
   justify-content: space-between;
   align-items: baseline;
   gap: 0.75rem;
-  min-height: 1.75rem;
-  padding: 0.125rem 0.375rem;
-  border-bottom: 1px solid #9cc3d8;
+  min-height: 2rem;
+  padding: 0.1875rem 0.5rem 0;
+  box-shadow: inset 0 -1px 0 var(--s-rule);
   color: var(--s-ink);
   text-decoration: none;
 }
@@ -767,7 +1067,6 @@ html[data-skin="legalpad"] .skin-picker-name {
 html[data-skin="legalpad"] .skin-picker-year {
   flex: none;
   color: var(--s-pencil);
-  font-size: 0.875rem;
 }
 
 html[data-skin="legalpad"] .site .skin-picker-link:hover {
@@ -775,12 +1074,14 @@ html[data-skin="legalpad"] .site .skin-picker-link:hover {
 }
 
 html[data-skin="legalpad"] .site .skin-picker-link[aria-current="true"] {
-  background: var(--s-pink);
   font-weight: 700;
 }
 
-html[data-skin="legalpad"] .skin-picker-link[aria-current="true"] .skin-picker-year {
-  color: var(--s-ink);
+/* The pad in use has a red pen circle. */
+html[data-skin="legalpad"] .skin-picker-link[aria-current="true"] .skin-picker-name {
+  margin: -0.125rem 0 -0.125rem -0.75rem;
+  padding: 0.125rem 1.25rem 0.125rem 0.75rem;
+  background: url("assets/ring.svg") 50% 50% / 100% 100% no-repeat;
 }
 
 html[data-skin="legalpad"] .site .skin-picker-link:focus-visible {
@@ -788,21 +1089,167 @@ html[data-skin="legalpad"] .site .skin-picker-link:focus-visible {
   outline-offset: -2px;
 }
 
+html[data-skin="legalpad"] .site .page-keys-switch {
+  margin-top: 0.75rem;
+  border-top: 0;
+  color: var(--s-pencil);
+}
+
+/* ---------- 13. Wide screens: the pad lies on the desk ---------- */
+
 @media (min-width: 48em) {
   html[data-skin="legalpad"] {
-    --s-head-height: 4.25rem;
+    --s-head-height: 6rem;
+  }
+
+  /* The wood stays still, so that the bars and the desk are one surface. */
+  html[data-skin="legalpad"] body,
+  html[data-skin="legalpad"] .site-head,
+  html[data-skin="legalpad"] .site-foot:has(.skin-picker-button) {
+    background-attachment: fixed;
+  }
+
+  html[data-skin="legalpad"] .site {
+    --s-margin: 6.75rem;
+    --s-pad-left: 9rem;
+    --s-pad-right: 2.25rem;
+    max-width: 53rem;
+    padding: 0 1.25rem;
+  }
+
+  html[data-skin="legalpad"] .site-head {
+    top: 0;
+    justify-content: flex-start;
+    margin: 0 -1.25rem;
+    padding: 1rem 1.25rem 0;
+  }
+
+  html[data-skin="legalpad"] .site-title {
+    font-size: 2rem;
+  }
+
+  html[data-skin="legalpad"] .site-nav {
+    flex: 0 1 auto;
+    margin-left: auto;
+    padding: 0 0.75rem 0 0;
+  }
+
+  html[data-skin="legalpad"] .site .site-nav-link {
+    min-height: 2.25rem;
+    padding: 0.25rem 1.125rem;
+  }
+
+  html[data-skin="legalpad"] .site .site-nav-link[aria-current="page"] {
+    padding-bottom: 0.625rem;
+  }
+
+  /* A little wider than the paper, because it folds around the pad. */
+  html[data-skin="legalpad"] .ornament--head {
+    flex-basis: calc(100% + 0.5rem);
+    height: 1.625rem;
+    margin: 0 -0.25rem;
+    border-radius: 0.1875rem 0.1875rem 0.125rem 0.125rem;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+  }
+
+  html[data-skin="legalpad"] .ornament--head::before {
+    inset: 0.3125rem 0.5rem auto;
+    height: calc(100% - 0.625rem);
+    margin: 0;
+    background:
+      repeating-linear-gradient(90deg, var(--s-thread) 0 0.5rem, transparent 0.5rem 0.75rem) 0 0 / 100% 2px no-repeat,
+      repeating-linear-gradient(90deg, var(--s-thread) 0 0.5rem, transparent 0.5rem 0.75rem) 0 100% / 100% 2px no-repeat;
+    box-shadow: none;
+  }
+
+  /* The edges of the sheets below show at the right too. */
+  html[data-skin="legalpad"] main.page {
+    box-shadow:
+      1px 2px 0 var(--s-sheet),
+      2px 3px 0 var(--s-sheet-edge),
+      3px 5px 0 var(--s-sheet),
+      4px 6px 0 var(--s-sheet-edge),
+      2px 10px 24px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  html[data-skin="legalpad"] .site-foot:has(.skin-picker-button) {
+    margin-right: -1.25rem;
+    margin-left: -1.25rem;
+  }
+
+  html[data-skin="legalpad"] .site-foot:has(.skin-picker-button) .ornament--foot {
+    right: calc(1.25rem - 4px);
+    left: 1.25rem;
+  }
+
+  html[data-skin="legalpad"] main.page--not-found,
+  html[data-skin="legalpad"] main.page--error {
+    margin: 2.5rem 1.5rem 3rem;
+    box-shadow: none;
+  }
+
+  html[data-skin="legalpad"] .about-picture {
+    width: 12rem;
+    height: calc(var(--s-line) * 8);
+    margin-left: 1.5rem;
+  }
+
+  html[data-skin="legalpad"] .site .skin-picker-button {
+    font-size: 1rem;
+  }
+
+  html[data-skin="legalpad"] .item-title::before {
+    left: -1.625rem;
+  }
+
+  /* The date stands in the margin, in red. */
+  html[data-skin="legalpad"] .item-date {
+    position: absolute;
+    top: calc(0.345 * (var(--s-size) - 1rem));
+    left: calc(-1 * var(--s-pad-left));
+    width: var(--s-margin);
+    padding: 0 0.5rem 0 0.375rem;
+    font-size: 1rem;
+    white-space: normal;
+    text-align: right;
+    color: var(--s-red);
   }
 }
 
-/* Motion */
+/* A phone on its side: thin bars, so that the pad keeps its room. */
+@media (min-width: 48em) and (max-height: 30em) {
+  html[data-skin="legalpad"] {
+    --s-head-height: 4rem;
+    --s-foot-height: 3.25rem;
+  }
+
+  html[data-skin="legalpad"] .site-head {
+    padding-top: 0.25rem;
+  }
+
+  html[data-skin="legalpad"] .site-title {
+    height: 2rem;
+    margin-bottom: 0.375rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  html[data-skin="legalpad"] .ornament--head {
+    height: 0.875rem;
+  }
+
+  html[data-skin="legalpad"] .ornament--head::before {
+    inset: 50% 0.5rem auto;
+    height: 2px;
+    margin-top: -1px;
+  }
+}
+
+/* ---------- 14. Motion ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
   html[data-skin="legalpad"] .site-nav-link {
-    transition: transform 120ms;
-  }
-
-  html[data-skin="legalpad"] .site-nav-link:hover {
-    transform: translateY(-0.125rem);
+    transition: padding-bottom 120ms;
   }
 
   html[data-skin="legalpad"] .page[data-state="loading"] .ornament--status::after {
@@ -810,88 +1257,10 @@ html[data-skin="legalpad"] .site .skin-picker-link:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html[data-skin="legalpad"] .site-nav-link,
-  html[data-skin="legalpad"] .ornament--status::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
+/* ---------- 15. High contrast ---------- */
 
-/* Phone */
-
-@media (max-width: 47.99em) {
-  html[data-skin="legalpad"] .site {
-    --s-margin: 2rem;
-    --s-pad-left: 2.75rem;
-    --s-pad-right: 1rem;
-    padding: 0.75rem 0 0;
-  }
-
-  /* The name label scrolls away. The index tabs stay on the pad. */
-  html[data-skin="legalpad"] .site-head {
-    top: -3.625rem;
-    justify-content: center;
-  }
-
-  /* Back in view for the keyboard. */
-  html[data-skin="legalpad"]
-    .site-head:has(.site-title:focus-visible, .site-logout:focus-visible) {
-    top: 0;
-  }
-
-  html[data-skin="legalpad"] .site-title,
-  html[data-skin="legalpad"] .site-logout {
-    height: 2.75rem;
-    margin-bottom: 0;
-  }
-
-  html[data-skin="legalpad"] .site-title {
-    min-width: 0;
-    max-width: 100%;
-    overflow: hidden;
-    font-size: min(1.75rem, 10vw);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  html[data-skin="legalpad"] .site-nav {
-    flex-basis: 100%;
-    margin: 0;
-    padding: 0 0.25rem;
-  }
-
-  html[data-skin="legalpad"] .site-nav-item {
-    flex: 1 1 auto;
-  }
-
-  html[data-skin="legalpad"] .site .site-nav-link {
-    padding-right: 0.25rem;
-    padding-left: 0.25rem;
-    font-size: 0.9375rem;
-  }
-
-  html[data-skin="legalpad"] .site .site-nav-link[aria-current="page"] {
-    padding-bottom: 0.625rem;
-  }
-
-  html[data-skin="legalpad"] .about-picture {
-    width: 8rem;
-    height: calc(var(--s-line) * 5);
-    margin-left: 0.75rem;
-  }
-
-  html[data-skin="legalpad"] .item[data-first-of-year]::before {
-    content: none;
-  }
-
-  html[data-skin="legalpad"] .item-title::before {
-    left: -0.5rem;
-    font-size: 0.5rem;
-  }
-
-  html[data-skin="legalpad"] .ornament--page-bottom {
-    width: 1.75rem;
-    height: 1.75rem;
+@media (forced-colors: active) {
+  html[data-skin="legalpad"] .site .item-link {
+    text-decoration: underline;
   }
 }
